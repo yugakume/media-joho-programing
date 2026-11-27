@@ -1,0 +1,938 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML//EN">
+<!-- saved from url=(0039)https://mm.cs.uec.ac.jp/pro/text/6.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-2022-JP">
+
+<title>プログラミング演習 第6回目</title>
+<link rel="stylesheet" href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第6回目_files/oop.css" type="text/css">
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第6回目_files/ans.js"></script>
+
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第6回目_files/shCore.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第6回目_files/shBrushJava.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第6回目_files/shBrushCpp.js"></script>
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第6回目_files/shCore.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第6回目_files/shCoreDefault2.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第6回目_files/shThemeDefault2.css" rel="stylesheet" type="text/css">
+<script type="text/javascript">
+     SyntaxHighlighter.all()
+</script>
+
+</head>
+
+<body>
+<h1>プログラミング演習 (第6回目)</h1>
+
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/text/6code.zip" style="font-size:x-large; font-weight: bold;">今日の全サンプルコード</a><br>
+右クリックでダウンロードして，
+</p>
+<pre class="ref">unzip 6code.zip
+cd 6
+./make_sample
+</pre>
+<p>
+で実行してみてください．
+コンパイルも，実行も全自動で行われます．<br>
+</p>
+
+<p>
+前回はGUIでしたので，今回はまた「オブジェクト指向」の
+話の続きを説明します．第4回目では，「継承」「インタフェース」
+について学びました．そして，4回目の最後には，「インタフェース型の変数」
+「親クラス型の変数」にそれぞれ，インタフェースを実装したクラスのオブジェ
+クト，親クラスを継承した子クラスのオブジェクトが代入できることを
+説明しました．
+</p>
+<p>
+今回はまず，「親クラス型の変数」に子クラスのオブジェクトを代入した場合に，
+親と子のどちらのメソッドが呼ばれるかを学んで，オブジェクト指向の中で唯一
+まだ説明していなかった重要な概念である「ポリモーフィズム」について
+説明していきます．
+</p>
+<p>
+<!--さらに，Javaの基本事項で，まだ説明していなかった，
+キャスト，コレクションとジェネリクス，
+staticフィールドとメソッド について説明します．-->
+さらに，知っていると便利な，可変長の配列であるArrayList
+クラスについても説明します．
+</p>
+<p>
+最後にGUIについても，少しだけ説明します．
+今回はタイマーを使った簡単なアニメーションです．
+</p>
+<!-- 次回は，ファイル出力(ストリーム出力)，ネットワークを学びます．
+お絵かきプログラムの拡張(始点，終点), 
+ファイル出力(描画内容の出力(画像,ストリーム)) (サンプルのみ), 
+ネットワーク(サーバとクライアント) (サンプルのみ) (ポート番号とマシン名)
+-->
+
+<h2>継承の続き</h2>
+
+<h3>親クラスと子クラスのどちらのメソッドが呼ばれるか？</h3>
+<p>前々回は「継承」「インターフェース」の話をしました．
+最後に，親クラスの型の変数に継承した子クラスのオブジェクトを代入できるという話をしたと思います．
+また，同様にインタフェースの型の変数にそのインタフェースをimplementsしたクラスのオブジェクトを
+代入できるという話もしました．
+</p>
+<p>
+では今回は，そのように親クラスの型の変数に子クラスのオブジェクトを代入していた場合，
+メソッドの呼び出しはどうなるかを勉強しましょう．
+</p>
+<p>
+親クラスSと子クラスCがあり，
+どちらでもf()というメソッドを定義しているとしましょう．
+すなわち，子クラスでf()を再定義(オーバーライド)したというわけです．
+</p>
+<p>
+プログラムは以下の様になります．</p>
+<pre class="ref">  class Oya {
+    void f() { /* 省略 */ }
+  }
+  class Kodomo extends Oya {
+    void f() { /* 省略 */ }
+  }
+</pre><p>
+というわけです．
+</p><p>
+そうすると，
+</p><p>
+</p><pre class="ref">  Oya o = new Oya();
+  o.f();
+</pre>
+<p>
+というのがあれば，これは，親クラスのf()が呼び出されます．
+</p><p>
+一方，</p>
+<pre class="ref">  Kodomo k = new Kodomo();
+  k.f();
+</pre><p>
+ならば，子クラスのf()が呼び出されます．
+ここまでは問題ありません．
+さて，</p>
+<pre class="ref">  Oya o = new Kodomo();
+  o.f();
+</pre><p>
+の場合はどうでしょうか．
+oという変数の型は親クラスOyaなので，o.f() では
+親クラスのf() が呼び出されるような気もします．
+一方，oという変数に入っているオブジェクトは，
+new Kodomo()で作った子クラスKodomoのオブジェクトなので，
+その f() を呼ぶということは，
+子クラスの f() が呼び出されるような気もします．
+</p>
+<p>
+これは，変数の型に基づいて呼び出すメソッドを決めるのか，
+その変数に入っている実際のオブジェクトの型に基づいて
+メソッドを決めるのかという違いです．
+</p><p>
+Javaでは，後者です．
+すなわち，
+<font color="red"><b>
+変数の型ではなく，実際に入っているオブジェクトの型に基づいてメソッドを決めます．</b></font>
+</p><p>
+オブジェクト指向では，オブジェクト自身が
+自分の振る舞いを決めるというのが自然なので，
+変数の型ではなく，実際のオブジェクトによって
+メソッドが決まる方が自然なのです．
+</p><p>
+ここで，少し複雑な例を考えてみましょう．
+</p><pre class="ref">  class Oya {
+    void f() { /* 省略 */ }
+    void g() {
+      f();  // ★
+    }
+  }
+  class Kodomo extends Oya {
+    void f() { /* 省略 */ }
+  }
+</pre>
+<p>
+g() というメソッドが親クラスで定義されていて，
+その中の★で f() を呼び出しているとします．
+</p><p>
+まず，
+</p><pre class="ref">  Oya o1 = new Oya();
+  o1.g();
+</pre>
+<p>
+という場合には，★では親クラスの f() が呼び出されます．
+これは問題ないでしょう．
+</p><p>
+ところが，
+</p>
+<pre class="ref">  Oya o2 = new Kodomo();
+  o2.g();
+</pre>
+<p>とした場合，★では子クラスCの f() が呼び出されます．
+</p><p>
+o2.g() で呼び出した場合，o2には子クラスのオブジェクトが入っています．
+その中で f() を呼び出す場合，
+それはあくまで，子クラスオブジェクトの f() を呼び出すことになります．
+</p><p>
+親クラスSのプログラムだけを見ていると，
+その中の★の部分は，当然，自分のメソッドを呼び出すように思えてしまいます．
+それが実際には，変数の中身が子クラスのオブジェクトである場合は，
+子クラスのメソッドを呼び出すことになります．
+</p><p>
+g() は，親クラスで定義されてはいるけれど，継承して，
+子クラスで定義されているのと同じになっていると考えても結構です．
+子クラスで定義されているのとまったく同じだとすれば，
+子クラスのオブジェクトに対して g() を呼び出せば，
+その中の f() が子クラスの f() になるのも納得できるでしょう．
+</p>
+<p class="sub">
+あるいは，f() の前には，自分自身のオブジェクトを指し示すthisが省略されていて，
+this.f() なのだと考えても結構です．
+c.g() で呼び出した場合，
+thisには子クラスオブジェクトが入っているので，
+子クラスの f() を呼び出すことになります．
+</p>
+<p>
+上で説明した
+「親クラスで定義されているメソッドの中から
+子クラスのメソッドが呼び出されることがある」
+という仕組みは，
+プログラムの再利用という観点からは，大きな意味を持っています．
+</p><p>
+親クラスの定義は変更しない（つまり，プログラムを作り直さない，再コンパイルもしない）
+のに，子クラスを新たに定義し，そこで f() を再定義するだけで，
+親クラスで定義したメソッド g() の動作が変更できます．
+すなわち，親クラスで定義されたメソッドの動作を，
+親クラスのプログラムを変更することなく
+カスタマイズできるわけです．
+この結果，プログラムを柔軟に再利用できることになります．
+</p><p>
+この，変数の型ではなく，
+実際のオブジェクトの中味によって，呼び出されるメソッドが決まる性質のことを 
+<font size="+1" color="red"><b>ポリモーフィズム (polymorphism, 多態性)</b></font> といいます．
+</p>
+<p>
+実は，前回のpaintComponentメソッドのオーバーライドや，(これは継承でなくて，インタフェースですが)
+ボタンを押した時の処理のactionPerformedメソッドも，このポリモーフィズムを利用してライブラリから
+ユーザが定義したメソッドを呼び出すことによって，ライブラリの振る舞いをユーザが変更可能に
+なっていました．</p>
+
+<div class="rep">
+<h1>練習問題1
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(6,1)" style="font-size:large;">
+</h1>
+<p>次のプログラムを実行すると，何がプリントされるでしょうか．</p>
+<ol>
+  <li>まず，実行せずに何がプリントされるか予想してください．
+  </li><li>実際に実行してみて，予想とあっているかチェックしてください．
+  </li><li>なぜそのようにプリントされるのか説明してください．
+</li></ol>
+
+<div><div id="highlighter_684442" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div><div class="line number24 index23 alt1">24</div><div class="line number25 index24 alt2">25</div><div class="line number26 index25 alt1">26</div><div class="line number27 index26 alt2">27</div><div class="line number28 index27 alt1">28</div><div class="line number29 index28 alt2">29</div><div class="line number30 index29 alt1">30</div><div class="line number31 index30 alt2">31</div><div class="line number32 index31 alt1">32</div><div class="line number33 index32 alt2">33</div><div class="line number34 index33 alt1">34</div><div class="line number35 index34 alt2">35</div><div class="line number36 index35 alt1">36</div><div class="line number37 index36 alt2">37</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">class</code> <code class="java plain">TestPolymorph {</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">A a; B b; C c;</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a = </code><code class="java keyword">new</code> <code class="java plain">A(); a.g();</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b = </code><code class="java keyword">new</code> <code class="java plain">B(); b.g();</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">c = </code><code class="java keyword">new</code> <code class="java plain">C(); c.g();</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a = </code><code class="java keyword">new</code> <code class="java plain">B(); a.g();</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a = </code><code class="java keyword">new</code> <code class="java plain">C(); a.g();</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number10 index9 alt1"><code class="java plain">}</code></div><div class="line number11 index10 alt2">&nbsp;</div><div class="line number12 index11 alt1"><code class="java keyword">class</code> <code class="java plain">A {</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">f1() {</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println(</code><code class="java string">"f1 A"</code><code class="java plain">);</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">f2() {</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println(</code><code class="java string">"f2 A"</code><code class="java plain">);</code></div><div class="line number18 index17 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number19 index18 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">g() {</code></div><div class="line number20 index19 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">f1();</code></div><div class="line number21 index20 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">f2();</code></div><div class="line number22 index21 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number23 index22 alt2"><code class="java plain">}</code></div><div class="line number24 index23 alt1">&nbsp;</div><div class="line number25 index24 alt2"><code class="java keyword">class</code> <code class="java plain">B </code><code class="java keyword">extends</code> <code class="java plain">A {</code></div><div class="line number26 index25 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">f1() {</code></div><div class="line number27 index26 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println(</code><code class="java string">"f1 B"</code><code class="java plain">);</code></div><div class="line number28 index27 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number29 index28 alt2"><code class="java plain">}</code></div><div class="line number30 index29 alt1">&nbsp;</div><div class="line number31 index30 alt2"><code class="java keyword">class</code> <code class="java plain">C </code><code class="java keyword">extends</code> <code class="java plain">B {</code></div><div class="line number32 index31 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">f2() {</code></div><div class="line number33 index32 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println(</code><code class="java string">"f2 C"</code><code class="java plain">);</code></div><div class="line number34 index33 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number35 index34 alt2"><code class="java plain">}</code></div><div class="line number36 index35 alt1">&nbsp;</div><div class="line number37 index36 alt2"><code class="java comments">// ソースコードは 6code.zip の中に入っています．</code></div></div></td></tr></tbody></table></div></div>
+
+</div>
+
+<div class="rep">
+<h1>練習問題2
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(6,2)" style="font-size:large;">
+</h1><p>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/io/PrintStream.html#println(java.lang.Object)">System.out.println</a>は，オブジェクトを渡すと，そのオブジェクトのtoStringメソッドを呼び出して，
+文字列に直してプリントします．
+toString
+は<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Object.html">Objectクラス</a>で定義されているので，
+実はどのオブジェクトでも使えます．(Objectクラスは，すべてのクラスの大元の祖先でしたね．)</p>
+<p>
+まず，次のプログラムはどのようにプリントされるでしょうか．
+(ヒント: オンラインマニュアルでObjectクラスのtoStringの説明を見てみましょう．)
+</p>
+<div><div id="highlighter_3146" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">class</code> <code class="java plain">ToStringTest1 {</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">A1 a = </code><code class="java keyword">new</code> <code class="java plain">A1();</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println(a);</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number6 index5 alt1"><code class="java plain">}</code></div><div class="line number7 index6 alt2">&nbsp;</div><div class="line number8 index7 alt1"><code class="java keyword">class</code> <code class="java plain">A1 {</code></div><div class="line number9 index8 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+また，次のプログラムはどのようにプリントされるでしょうか．</p>
+<div><div id="highlighter_781011" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">class</code> <code class="java plain">ToStringTest2 {</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">A2 a = </code><code class="java keyword">new</code> <code class="java plain">A2();</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println(a);</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number6 index5 alt1"><code class="java plain">}</code></div><div class="line number7 index6 alt2">&nbsp;</div><div class="line number8 index7 alt1"><code class="java keyword">class</code> <code class="java plain">A2 {</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">String toString() {</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">return</code> <code class="java string">"Hey, I'm class A2"</code><code class="java plain">;</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number12 index11 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+変更したのはクラスAのプログラムです．System.out.printlnのプログラムはまったく変更していないのに，
+System.out.printlnの動作が変わりました．これはなぜでしょうか．
+</p>
+
+</div>
+
+<!--
+<h3>キャストとinstanceof</h3>
+<P>
+代入のところで説明したように，
+あるクラスの変数に，実際にはそのクラスのサブクラスのオブジェクトが
+セットされている場合があります．
+</P>
+<p>
+例えば，
+</P>
+<pre class=ref>
+  Object o = "abc";
+</pre>
+<P>
+という場合，Object型の変数oに，ObjectのサブクラスであるStringクラスの
+オブジェクトがセットされています．
+</P>
+<p>
+このように，変数の型とオブジェクトの型が異なる場合があるので，
+これを実行時に変換したり，調べたりする機能が用意されています．
+</P>
+<p>
+実行時に型を変換する機能をキャストと言います．
+例えば，
+</P>
+<pre class=ref>
+  Object o = "abc";
+  String s;
+  s = o;
+</pre>
+<P>
+というプログラムはコンパイルエラーになります．
+なぜなら，Object型の変数oの内容をString型の変数sに
+入れることはできないからです．
+しかし，実際にはoにはString型のオブジェクトが入っているので，
+本当は代入しても大丈夫なはずです．
+</P>
+<p>
+そこで，次のように書きます．
+</P>
+<pre class=ref>
+  Object o = "abc";
+  String s;
+  s = (String)o;
+</pre>
+<P>
+Object型のoに入っているオブジェクトを(String)でStringに変換して
+sに代入するというわけです．
+(String)のように，前にクラスの名前を書いて
+変換することをキャストと言います．
+</p>
+<p>
+キャストを行なうと実行時に変換ができるかどうかを
+テストします．
+上の例ではたまたま実際に入っているオブジェクトがStringだったので，
+実行時にエラーは出ませんが，
+</P>
+<pre class=ref>
+  Object o = new Integer(100);
+  String s;
+  s = (String)o;
+</pre>
+<P>
+というような場合は，実行時にキャストできないという例外が発生します．
+</P>
+<p>
+キャストはコンパイル時ではなく，実行時にエラーになるので，
+なるべく使わない方がよいですが，
+時には必要になります．
+</p>
+<p>
+次は，実行時にオブジェクトの型を調べるinstanceofです．
+例えば，
+</p>
+<pre class=ref>
+  Object o = "abc";
+  if (o instanceof String) {
+    System.out.println("String");
+  } else {
+    System.out.println("Not String");
+  }
+</pre>
+</P>
+というプログラムは，「String」と表示されます．
+このように，instanceofで，
+oがStringのインスタンスであるかどうかを調べることができます．
+</P>
+<p>
+キャストを使うときに，instanceofと組み合わせれば，
+実行時エラーを防ぐことができます．
+こんな感じです．
+</p>
+<pre class=ref>
+Object o = "abc";
+String s;
+if (o instanceof String) {
+    s = (String)o;
+    ...
+}
+</pre>
+-->
+
+<h3>コレクション と ジェネリクス</h3>
+
+<p>
+Javaには，
+可変長配列<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html">ArrayList</a>をはじめとして，
+スタック<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/Stack.html">Stack</a>,
+ハッシュ<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/HashMap.html">HashMap</a>,
+順位付きキュー<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/PriorityQueue.html">PriorityQueue</a>
+など，型を限定しない汎用データクラスが
+多数存在しています．これらの汎用データクラスは，<b>「コレクション」</b>と呼ばれています．
+なお，汎用データクラスはjava.utilパッケージに属していますので，
+使う場合は，プログラムの最初にimport java.util.*; が必要なので，忘れないように
+しましょう．
+</p>
+<p class="sub">
+【補足説明】
+可変長配列ArrayListは，array(配列)とlist(リスト)の中間的な性質を持っています．
+ArrayListでは，内部ではデータは配列に記録されていて，データの数が配列の要素数と同じに
+なると，自動的に内部で使われている配列が拡大されます．ですので，配列と違って事前に最大の
+要素数を与える必要がありません．そういう意味で，リストのように使うことが可能です．
+リストでもあるので，配列の途中にデータを挿入する
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#add(int,%20E)">
+add</a>や，途中のデータを削除する<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#remove(int)">
+remove</a>
+もあります．ただし，1つずつデータをずらすことを内部で行うので，データが大量にある場合に
+インデックスの最初の方の要素を挿入・削除すると時間が掛かるとがあります．<br>
+頻繁に挿入・削除を行う場合は，
+リストによって実現された可変長配列<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/LinkedList.html">LinkedList</a>
+を使うべきです．使い方は同じですが，内部はリストで表現されていますので，挿入・削除はリンクの
+つなぎ替えだけで実現できます．ただし，データを順番に取り出すような操作が多い場合は，
+リンクをたどるオーバヘッドがあるので，配列によって実現されたArrayListの方が高速に処理できます．
+このように利用の仕方によって，使い分けることが重要です．
+</p>
+<p class="sub">
+可変長配列には，他にも
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/Vector.html">Vector</a>
+があります．こちらは内部の実装に配列を使っていて，ArrayListとほとんど同じですが，
+VectorはJava1.0から存在する古いクラスで，一般にはArrayListの利用が推奨されていますので，
+本授業ではArrayListの方で説明します．</p>
+
+<p>
+こうしたコレクションクラスでは，ユーザが，自由に扱うデータ型を指定することが
+できるようになっています．
+それが，<font color="red"><b>ジェネリクス (generics)</b></font>と呼ばれる記述の仕方です．
+<!--JDK 5.0から導入された機能です．-->
+C++のテンプレートとほぼ同じで，以下のように
+クラス名の後に&lt;データのクラス名&gt;をつけて利用します．
+オンラインマニュアルで E と書かれている箇所が，&lt; と &gt; で囲まれた
+型に置き換えられます．
+<!--ジェネリクスが導入される以前(JDK 4.0以前)は，汎用データ型では
+すべてのデータをObjectクラスのオブジェクトと見なして
+データ構造に格納していたために，
+取り出すときにキャストによって型変換をして元に型に戻す必要がありましたが，
+ジェネリクスによってその必要がなくなりました．-->
+なお，データの型にはクラスしか指定できないので，
+intやdoubleなどの基本データ型の場合は，対応するラッパークラス(wrapper class)
+を利用する必要があります．
+<a href="https://mm.cs.uec.ac.jp/pro/text/6.html#primitive">ラッパークラス</a>については，次のセクションで説明します．
+</p>
+
+<div><div id="highlighter_334497" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">java.util.*;</code></div><div class="line number2 index1 alt1">&nbsp;</div><div class="line number3 index2 alt2"><code class="java keyword">class</code> <code class="java plain">TestArrayList {</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String ARGV[]){</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">ArrayList&lt;String&gt; a;</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a = </code><code class="java keyword">new</code> <code class="java plain">ArrayList&lt;String&gt;();</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a.add(</code><code class="java string">"abc"</code><code class="java plain">);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a.add(</code><code class="java string">"bcd"</code><code class="java plain">);</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a.add(</code><code class="java string">"cde"</code><code class="java plain">);</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">for</code> <code class="java plain">(</code><code class="java keyword">int</code> <code class="java plain">i = </code><code class="java value">0</code><code class="java plain">; i &lt; a.size(); i++) {</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">String s = a.get(i);</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println(s);</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number15 index14 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+
+<p>
+5行目で ArrayList クラス型の変数を宣言します．ArrayListなどの
+コレクションはジェネリクスを使っているので，必ずデータ構造に
+代入するクラスの型を &lt;データのクラス名&gt; として指定する必要があります．
+6行目は，ArrayList型のオブジェクトを生成します．ここでも，ArrayListの後に
+&lt;データのクラス名&gt;を付ける必要があります．
+とりあえず，ArrayList&lt;データのクラス名&gt;
+で一つのクラス名と考えてしまっても差し支えないでしょう．
+</p>
+<p>
+7, 8, 9行目で
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#add(E)">add</a>
+で，ArrayListオブジェクトに文字列を追加します．そして，11行目で
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#get(int)">get</a>でi番目(最初が0番目)の文字列を取り出します．このgetメソッドの返り値の方は，ジェネリクスで
+指定したクラスの型になります．ここでは，Stringということになりますので，String型のsに
+代入しています．</p>
+<p>なお，10行目の
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#size%28%29"></a>
+は，ArrayListの要素数を示します．getで指定できるインデックス番号は，配列と同様で，0〜(要素数-1)
+となります．</p>
+
+<p>
+このようにArrayListクラスは最初に配列の大きさを決める必要がなく，可変長配列として
+利用することができます．実際には配列を用いて実現されていますが，
+内部構造はオブジェクト指向によってカプセル化されているため，
+ユーザは知る必要はありません．名前にListが付いていることから
+分かるようにリスト的な性質も持ち合わせているので，
+挿入位置のインデックス番号を第一引数に指定する
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#add(int,%20E)">add</a>で配列の途中に要素を挿入したり，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#remove(int)">remove</a>によって途中の要素を削除したりすることができます．
+</p>
+
+<p>ジェネリクスはJava5 (JDK1.5)から導入された比較的新しいJavaの文法です
+が，同時に<b>「拡張for文」</b>というものも導入されました．
+「拡張for文」を利用することによって，10〜11行目
+</p><div><div id="highlighter_429429" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number10 index0 alt1">10</div><div class="line number11 index1 alt2">11</div></td><td class="code"><div class="container"><div class="line number10 index0 alt1"><code class="java keyword">for</code> <code class="java plain">(</code><code class="java keyword">int</code> <code class="java plain">i = </code><code class="java value">0</code><code class="java plain">; i &lt; a.size(); i++) {</code></div><div class="line number11 index1 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">String s = a.get(i);</code></div></div></td></tr></tbody></table></div></div>
+<p>
+は以下のように書くことができます．</p>
+<div><div id="highlighter_154272" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number10 index0 alt1">10</div></td><td class="code"><div class="container"><div class="line number10 index0 alt1"><code class="java keyword">for</code> <code class="java plain">(String s: a) {</code></div></div></td></tr></tbody></table></div></div>
+<p>
+このように書くことで，ArrayList型のオブジェクト aに入っているすべての
+要素が sに1つずつ代入されて，要素の数だけforループが実行されます．
+sizeやgetメソッドを使わずに簡単に記述できるようになっています．</p>
+<p>なお「拡張for文」は，ArrayList以外のコレクションクラスの汎用データク
+ラスに加えて，通常の配列に対して利用することも可能です．</p>
+	
+<h3>基本データ型とラッパークラス</h3>
+<p>
+先ほど説明したArrayListなどのジェネリクスを利用したコレクションで
+扱えるデータ型はクラスに限定されていました．
+</p>
+<p>
+<!--Object型の変数はどんなクラスのオブジェクトでも代入できる便利な
+クラス変数ですが，-->先ほどのサンプルはString型でクラスでしたので
+問題ありませんでしたが，
+int型の整数やdouble型の数値など，予めJavaに用意されている
+基本データ型は，クラスではないのでジェネリクスで指定することができません．
+<!--(ただし，文字列はString型オブジェクトなので代入できます)．-->
+そこで，javaでは，int, double などのすべての基本データ型には対応する
+ラッパークラスが存在しています．以下に基本データ型と対応するラッパークラスを示します．</p>
+
+<a name="primitive"></a>
+<table border="1" cellpadding="5">
+<tbody><tr><th colspan="3">基本データ型</th><th>サイズ</th><th align="LEFT">値の範囲</th>
+<th>ラッパークラス</th></tr>
+<tr> <td rowspan="7">数値</td><td rowspan="4">整数</td><td>byte</td><td>８ビット</td><td>-128 〜 +127</td>
+<td><a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Byte.html">Byte</a></td>
+</tr>
+<tr>  <td>short</td><td>１６ビット</td><td>-32768 〜 +32767</td><td><a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Short.html">Short</a></td>
+</tr>
+<tr>  <td>int</td><td>３２ビット</td><td>-2147483648 〜 +2147483647</td><td><a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Integer.html">Integer</a></td>
+</tr>
+
+<tr>  <td>long</td><td>６４ビット</td><td>-9223372036854775808 〜
++9223372036854775807</td><td><a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Long.html">Long</a></td>
+</tr>
+<tr> <td>文字</td><td>char</td><td>１６ビット</td><td>0 〜 65535</td><td><a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Character.html">Character</a></td>
+</tr>
+<tr> <td rowspan="2">浮動小数点</td><td>float</td><td>３２ビット</td><td>±3.40282347E+38
+〜 ±1.40239846E-45</td><td><a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Float.html">Float</a></td>
+</tr>
+
+<tr>  <td>double</td><td>６４ビット</td><td>±1.79769313486231570E+308 〜
+±4.94065645841246544E-324</td><td><a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Double.html">Double</a></td>
+</tr>
+<tr><td colspan="2">真偽値</td><td>boolean</td><td align="CENTER">-</td><td>true / false</td><td><a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Boolean.html">Boolean</a></td>
+</tr>
+</tbody></table>
+<br>
+
+<p>
+先程のArrayListのサンプルコードを，Stringの代わりに整数値を扱うように少し変更してみましょう．
+ArrayListでは，プリミティブ型は直接扱えないので，
+代わりにint型のラッパークラスの
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Integer.html">Integer</a>
+クラスを利用します．</p>
+
+<p>整数値をIntergerオブジェクトに変換してArrayListに格納し，ArrayListから取り出したIntergerオブジェクトを整数値に逆変換して再度利用します．Intergerオブジェクト同士の演算はサポートされていませんので，注意してください．Interger オブジェクトは，コンストラクタで生成します．
+</p>
+
+<div><div id="highlighter_458117" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">java.util.*;</code></div><div class="line number2 index1 alt1">&nbsp;</div><div class="line number3 index2 alt2"><code class="java keyword">class</code> <code class="java plain">TestBoxing {</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]){</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">int</code> <code class="java plain">sum=</code><code class="java value">0</code><code class="java plain">;</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">ArrayList&lt;Integer&gt; a = </code><code class="java keyword">new</code> <code class="java plain">ArrayList&lt;Integer&gt;();</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a.add(</code><code class="java value">10</code><code class="java plain">);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a.add(</code><code class="java value">100</code><code class="java plain">);</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">a.add(</code><code class="java value">1000</code><code class="java plain">);</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">for</code> <code class="java plain">(</code><code class="java keyword">int</code> <code class="java plain">v: a) { </code><code class="java comments">// 「拡張for文」を使っています．</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">sum += v;</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println(sum);</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number15 index14 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+ジェネリクスを使うコレクションクラスで基本データ型を使うには，上記の様に，
+<b>&lt;クラス名&gt; </b>のクラス名にラッパー型のクラス名を書きます．
+あとは，通常の配列を使うように，addの引数に基本データ型の変数もしくは定数を
+記述して，getの返り値は基本データ型の変数に代入することができます．ですので，
+ラッパークラスを意識するのは，6行目のコレクションクラスの変数を宣言して，
+そのオブジェクトを生成する時にのみです．(実際には，以下の補足説明で述べるように，
+オートボクシング機能によって，基本データ型とラッパーオブジェクトの相互変換が
+自動的に行われるようになっています．)</p>
+
+<p class="sub">
+【補足説明】
+古いJava(JDK1.4までのJava)では，
+ラッパークラスをジェネリクスを用いたコレクションクラスで利用する場合は，
+明示的にラッパーオブジェクトを生成して，明示的にラッパーオブジェクトを基本データ型に
+変換してやる必要がありました．例えば，int 型の100をラッパーオブジェクトにするには，
+コンストラクタを用いて，new Integer(100) として，逆にInteger型のラッパーオブジェクトobjを
+整数値に戻すには<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Integer.html#intValue%28%29">intValueメソッド</a>
+を利用して，obj.intValue() などとする必要がありました．
+<br>
+Java5(JDK1.5)以降では，<b>オートボクシング(auto boxing)</b>と<b>アンボクシング(unboxing)</b>
+によって，ラッパークラスオブジェクトと基本データ型の間の変換は自動的に行われます．
+コレクションクラスにデータを渡すときに直接引数に基本データ型を記述して，
+受け取るときには基本データ型に代入することが可能になっています．
+ジェネリクスでIntergerクラスを指定した場合，
+int型の引数を渡すと内部では自動的にIntegerオブジェクトが生成されます．
+逆に，Integer型のオブジェクトの返り値をint型の変数に代入すると，
+自動的にint型の基本データ型の数値に変換されます．
+</p>
+
+<div class="rep">
+<h1>練習問題3
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(6,3)" style="font-size:large;">
+</h1>
+<p>
+第2回目の <a href="https://mm.cs.uec.ac.jp/pro/text/2.html#lesson">Lesson クラス</a> を可変長配列の
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html">ArrayList</a>
+クラスを用いて改良しましょう．
+<input type="button" value="ヒント１" onclick="appear('hide1')">
+</p>
+<div id="hide1" class="hide">
+<pre class="ref">   private Student st[];   // Student class の配列
+</pre><p>
+をまずArrayListに書き換えます．Studentクラスを使うので，
+ArrayList&lt;Student&gt; ですね．さらに，
+</p>
+<pre class="ref">   st=new Student[max];    // 配列の確保(オブジェクトは別に生成する必要がある)
+</pre><p>
+も書き換える必要があります．そして，もう一つLessonクラスのaddメソッドも中身も
+ArrayListのデータ追加メソッドのaddを使うように変更しましょう．
+</p><pre class="ref">   st[num++] = s; 
+</pre>
+</div>
+
+<p>
+そして，メソッド add(Student s) をさらに改良して，
+addした結果が常に学籍番号の小さい順に並ぶようにしましょう．
+ただし，Studentクラスには，学籍番号を外部から取得できるように，
+getId メソッド
+</p><pre class="ref">  public String getId(){
+    return id;
+  }
+</pre>
+<p>
+を追加して下さい．
+</p>
+
+<p>ヒント：<br>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#get(int)">get</a>で0番目から順番にStudent オブジェクトを取得して，getIdメソッドで各Studentオブジェクトの学籍番号を調べて，新規に登録する Studentオブジェクトの学籍番号と比較します．文字列の
+比較には，<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/String.html">Stringクラス</a> の 
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/String.html#compareTo(java.lang.String)">compareTo</a>メソッド を用いて比較します．例えば，String型のオブジェクトa, b を比較するときは，a.compareTo(b) とします．C言語のstrcmpと同じで，辞書順で a&lt;bなら負の数，a==bなら0，a&gt;bなら正の数 の数が返り値で帰ってきます．</p>
+<p>
+新規登録する Studentオブジェクトのフィールドidよりも，大きいフィールドidの値をもつStudentオブジェクトが見付かったら，そのオブジェクトの位置に
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#add(int,%20E)">引数が2つのadd</a>で新しいStudentオブジェクトを挿入します．
+そうすると元々入っていたオブジェクトは一つインデックス番号が後ろに交代して，以下のデータがすべて1つずつ後ろにずれます．
+<input type="button" value="もっとヒントが欲しい人ためのヒント" onclick="appear('hide2')">
+(まずは自力で考えてみてから押しましょう．)
+<br>
+【発展課題】余裕のある人は，単純な線形探索でなくて(おそらく前期で習った)２分探索で行ってみましょう．
+<br>
+</p><div id="hide2" class="hide">
+<p>
+上記に書いてあるように，Studentの配列をまずはArrayList&lt;Student&gt;に置き換えます．
+次にLessonクラスのaddを書き換えます．単純に新しく追加するStudentオブジェクトを
+ArrayListの最後に追加していくなら，以下のようになります．
+</p>
+<pre class="ref">    public void add(Student s) {
+      st.add(s);
+      num++; 
+    }
+</pre>
+<p>
+addした結果が常に学籍番号の小さい順に並ぶようにするためには，
+新規登録する Studentオブジェクトのフィールドidよりも，大きいフィールドidの値をもつStudentオブジェクトが見付かったら，そのオブジェクトの位置に
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/ArrayList.html#add(int,%20E)">引数が2つのadd</a>で新しいStudentオブジェクトを挿入すればいいので，</p>
+<div><div id="highlighter_233227" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">add(Student s) {</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">String id0=s.getId();</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">num++;</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">for</code><code class="java plain">(</code><code class="java keyword">int</code> <code class="java plain">i=</code><code class="java value">0</code><code class="java plain">;i&lt;st.size();i++){</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">Student s0=st.get(i);</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">if</code> <code class="java plain">(id0.compareTo(s0.getId())&lt;</code><code class="java value">0</code><code class="java plain">){&nbsp; </code><code class="java comments">// id0より大きいIDを発見</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// ★ 引数が2つのaddで，i番目にsを挿入．</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">return</code><code class="java plain">;</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java comments">// ★ id0が一番大きい場合は，通常のaddを実行．</code></div><div class="line number12 index11 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>となります．では，あとは2ヶ所の★を穴埋めして下さい．</p>
+</div>
+
+<p>
+なお，ArrayListクラスを使う場合は，AWTやSwingなどと同様に，
+プログラムの最初に import 文が必要です．
+ArrayListクラスは java.utilに属するので，
+import java.util.*; をプログラムの最初に追加するのを
+忘れないようにしましょう．
+</p>
+
+</div>
+
+<h3>ポリモーフィズム と コレクションを使ったGUIサンプルプログラム</h3>
+
+<p>
+では，今まで学んだ
+「継承」「ポリモーフィズム」「コレクション」
+をGUIプログラミングに応用してみましょう．
+複数の種類の図形を画面上に描画する時に，これらの
+「継承」「ポリモーフィズム」「コレクション」を
+利用することでプログラムが簡潔に表現できます．
+</p>
+<p>
+では，赤い丸と，青い正方形を画面上にランダムに表示するプログラムを考えてみましょう．
+</p>
+<p>前回，学んだように「再描画」のために描いた図形はすべて記録しておく必要があります．
+その場合，1つの図形の情報（X座標，Y座標，大きさ）を1つのクラスで表現すると便利です．
+ここでは，Figureクラスを以下の様に定義してみます．</p>
+<div><div id="highlighter_184119" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">class</code> <code class="java plain">Figure {</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">protected</code> <code class="java keyword">int</code> <code class="java plain">x,y,size;</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">Figure() {</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">x = (</code><code class="java keyword">int</code><code class="java plain">)(Math.random()*</code><code class="java value">450</code><code class="java plain">);</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">y = (</code><code class="java keyword">int</code><code class="java plain">)(Math.random()*</code><code class="java value">450</code><code class="java plain">);</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">size=(</code><code class="java keyword">int</code><code class="java plain">)(Math.random()*</code><code class="java value">30</code><code class="java plain">+</code><code class="java value">20</code><code class="java plain">);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">void</code> <code class="java plain">draw(Graphics g) {}</code></div><div class="line number9 index8 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+このクラスは継承を前提とします．
+つまり，実際にはこれを継承した赤丸を描画するCircleクラスと，
+青の正方形を描画するBoxクラスを作成して，それらを使います．</p><p>
+Figureクラスには，まずBox, Circleで共通して利用する
+情報（X座標，Y座標，大きさ）を 継承したクラスからも参照できるように
+protected のフィールドとして宣言します．</p><p>
+次に，コンストラクタで，ランダムに座標とサイズを決定します．
+なお，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Math.html#random()">関数Math.random()</a>は
+double型を返すので，C言語と同様に (int) でキャストしてint型の数値に変換しています．
+</p>
+<p>
+メソッドdrawは，Circle, Boxでオーバライドすることとして，
+中身が空のメソッドvoid draw(Graphics g) として定義おきます．
+drawは，paintComponent の中で，実際に図形を描画するので，
+Graphics g を引数として渡します．
+</p>
+<p>次に，Circle, Box です．
+</p>
+<div><div id="highlighter_852427" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number11 index0 alt2">11</div><div class="line number12 index1 alt1">12</div><div class="line number13 index2 alt2">13</div><div class="line number14 index3 alt1">14</div><div class="line number15 index4 alt2">15</div><div class="line number16 index5 alt1">16</div><div class="line number17 index6 alt2">17</div><div class="line number18 index7 alt1">18</div><div class="line number19 index8 alt2">19</div><div class="line number20 index9 alt1">20</div><div class="line number21 index10 alt2">21</div><div class="line number22 index11 alt1">22</div><div class="line number23 index12 alt2">23</div></td><td class="code"><div class="container"><div class="line number11 index0 alt2"><code class="java keyword">class</code> <code class="java plain">Circle </code><code class="java keyword">extends</code> <code class="java plain">Figure {</code></div><div class="line number12 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">void</code> <code class="java plain">draw(Graphics g) {</code></div><div class="line number13 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.setColor(Color.RED);</code></div><div class="line number14 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.drawOval(x,y,size,size);</code></div><div class="line number15 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number16 index5 alt1"><code class="java plain">}</code></div><div class="line number17 index6 alt2">&nbsp;</div><div class="line number18 index7 alt1"><code class="java keyword">class</code> <code class="java plain">Box </code><code class="java keyword">extends</code> <code class="java plain">Figure {</code></div><div class="line number19 index8 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">void</code> <code class="java plain">draw(Graphics g) {</code></div><div class="line number20 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.setColor(Color.BLUE);</code></div><div class="line number21 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.drawRect(x,y,size,size);</code></div><div class="line number22 index11 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number23 index12 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+図形の位置，サイズのランダムの生成はFigureの
+コンストラクタで行なうので，子クラスで
+記述する必要があるのは，drawメソッドの中身だけです．
+それぞれ，色をsetColorメソッドでセットして，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics.html#drawOval(int,%20int,%20int,%20int)">drawOvalメソッド</a>と
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics.html#drawRect(int,%20int,%20int,%20int)">drawRectメソッド</a>
+で，図形を描画します．
+</p>
+<p>これで，Figure, Circle, Boxが完成です．あとは，Figure型のListArrayに図形(CircleもしくはBox)を次々追加して，JPanelを継承したクラスのpaintComponentからポリモーフィズムを使ってdrawを呼べば，色々な大きさの
+赤い円や青い四角形が表示されます．</p>
+<p>では，残りの部分を見てみましょう．</p>
+<div><div id="highlighter_453399" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number25 index0 alt2">25</div><div class="line number26 index1 alt1">26</div><div class="line number27 index2 alt2">27</div><div class="line number28 index3 alt1">28</div><div class="line number29 index4 alt2">29</div><div class="line number30 index5 alt1">30</div><div class="line number31 index6 alt2">31</div><div class="line number32 index7 alt1">32</div><div class="line number33 index8 alt2">33</div><div class="line number34 index9 alt1">34</div><div class="line number35 index10 alt2">35</div><div class="line number36 index11 alt1">36</div><div class="line number37 index12 alt2">37</div><div class="line number38 index13 alt1">38</div><div class="line number39 index14 alt2">39</div><div class="line number40 index15 alt1">40</div><div class="line number41 index16 alt2">41</div></td><td class="code"><div class="container"><div class="line number25 index0 alt2"><code class="java keyword">class</code> <code class="java plain">RandomPanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel {</code></div><div class="line number26 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java keyword">final</code> <code class="java keyword">static</code> <code class="java keyword">int</code> <code class="java plain">NUM=</code><code class="java value">50</code><code class="java plain">;&nbsp; </code><code class="java comments">// 定数の定義</code></div><div class="line number27 index2 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">ArrayList&lt;Figure&gt; fig;</code></div><div class="line number28 index3 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">RandomPanel(){</code></div><div class="line number29 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">fig=</code><code class="java keyword">new</code> <code class="java plain">ArrayList&lt;Figure&gt;();</code></div><div class="line number30 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">for</code><code class="java plain">(</code><code class="java keyword">int</code> <code class="java plain">i=</code><code class="java value">0</code><code class="java plain">;i&lt;NUM;i++){</code></div><div class="line number31 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">fig.add(</code><code class="java keyword">new</code> <code class="java plain">Box());</code></div><div class="line number32 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">fig.add(</code><code class="java keyword">new</code> <code class="java plain">Circle());</code></div><div class="line number33 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number34 index9 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number35 index10 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">paintComponent(Graphics g) {</code></div><div class="line number36 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">super</code><code class="java plain">.paintComponent(g);</code></div><div class="line number37 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">for</code><code class="java plain">(Figure f: fig){ </code><code class="java comments">// 拡張for文 for(int i=0;i&lt;fig.size();i++); f=fig.get(i); と等価．</code></div><div class="line number38 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">f.draw(g); </code></div><div class="line number39 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number40 index15 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number41 index16 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+前回のOOOPanelと似ていると思いますが，ここでは配列の代わりにFigure型のArrayListを
+使っています．コンストラクタでは，まず ArrayList&lt;Figure&gt; オブジェクト生成して，
+それにBoxとCircleオブジェクトを交互にそれぞれ50個ずつaddしています．
+</p>
+<p>
+paintComponentでは，前回と同様にforループで次々に記録した図形を描画しています．
+ここでは，通常のfor文の代わりに「拡張for文」を用いて，figの全要素の
+drawメソッドを呼び出します．
+<!--fig.get(i).draw(i) は，fig.get(i) で i番目のFigureオブジェクトを取り出して，
+そのオブジェクトのメソッドのdrawを g を引数として呼び出すという意味になります．
+この様にメソッドが連続する場合は，左から評価しますので，(fig.get(i)).draw(i) と
+等価になりますので，覚えておきましょう．--></p>
+<p>
+ここでは，
+拡張for文でFigure型のローカル変数 f に取り出されたオブジェクトが，
+Circle型でも，Box型でも，drawメソッドを
+呼び出しますが，実際には<b>「ポリモーフィズム」</b>によって，それぞれのオブジェクトの
+型に対応したメソッドが呼ばれることになります．
+</p>
+<p>
+共通するフィールド，メソッドを持ったFigureクラスを定義して，具体的な図形は
+それを継承してdrawメソッドのようなそれぞれ個別の動作が必要なメソッドのみを
+オーバライドする．そして，それを ListArrayに記録する．paintComponentでは，
+次々にdraw を呼び出すと，ポリモーフィズムによって個別の子クラスのdrawが
+呼び出される．以上が，まさに，「継承」「ポリモーフィズム」「コレクション」
+を活用したGUIプログラミングの典型例となります．</p>
+
+<p>なお，mainメソッドを含むFrame部分は以下の様になります．
+</p>
+<div><div id="highlighter_374760" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number43 index0 alt2">43</div><div class="line number44 index1 alt1">44</div><div class="line number45 index2 alt2">45</div><div class="line number46 index3 alt1">46</div><div class="line number47 index4 alt2">47</div><div class="line number48 index5 alt1">48</div><div class="line number49 index6 alt2">49</div><div class="line number50 index7 alt1">50</div><div class="line number51 index8 alt2">51</div><div class="line number52 index9 alt1">52</div><div class="line number53 index10 alt2">53</div><div class="line number54 index11 alt1">54</div></td><td class="code"><div class="container"><div class="line number43 index0 alt2"><code class="java keyword">class</code> <code class="java plain">RandomFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number44 index1 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">RandomFrame(){</code></div><div class="line number45 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"Random Frame"</code><code class="java plain">);</code></div><div class="line number46 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">500</code><code class="java plain">,</code><code class="java value">530</code><code class="java plain">);</code></div><div class="line number47 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(</code><code class="java keyword">new</code> <code class="java plain">RandomPanel());</code></div><div class="line number48 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number49 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number50 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number51 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number52 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">RandomFrame();</code></div><div class="line number53 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number54 index11 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+
+<div class="rep">
+<h1>練習問題4
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(6,4)" style="font-size:large;">
+</h1>
+<p>
+まず，上記のRandomFrameのプログラムを理解してから，以下のことを両方行なって下さい．</p>
+<ul>
+<li> 図形を追加する．
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics.html#drawLine(int,%20int,%20int,%20int)">drawLineメソッド</a>を2回もしくは3回用いて×か△，もしくは両方を追加して下さい．
+</li><li> 色の設定をランダムにする．事前に用意した5色程度の中から選びましょう．
+<input type="button" value="ランダムに色を選ぶ方法のヒント" onclick="appear('hide3')">
+</li></ul>
+<div id="hide3" class="hide">
+<p>色は，<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Color.html">Color クラス</a>
+の中で定数として定義されていますので，ここから5種類くらい選びましょう．</p>
+<p>
+そして，
+Figureクラスの中で，配列定数を
+</p><pre class="ref">  private final static Color cl[]={Color.RED, Color.BLUE, Color.GREEN, Color.BLACK};
+</pre>
+<p>の様に定義します．
+</p><p>
+さらにFigureクラスに，色情報を記録するための
+Colorクラスのインスタンス変数を追加する必要があります．
+次の一行をFigureに追加しましょう．</p>
+<pre class="ref">  protected Color color;
+</pre>
+<p>この変数にFigureのコンストラクタでランダムに色を設定します．
+</p>
+<pre class="ref">  color=cl[(int)(Math.random() * cl.length)];
+</pre>
+<p>とします．
+cl.length は配列 cl の要素数を表します．</p>
+</div>
+
+</div>
+<!---->
+
+<h2>アニメーション</h2>
+<h3>javax.Swing.timer クラスの利用</h3>
+
+<p>では，最後にGUIでアニメーションを実現する方法を説明して，終わりにしましょう．
+アニメーションができれば，Javaでオリジナルのシューティングゲームを作るのも
+そう難しくはないでしょう．
+</p>
+<p>
+Javaでのアニメーションの実現にはいろいろな方法がありますが，最も簡単なのは，
+Swing
+(javax.swingパッケージ)
+に含まれる
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/Timer.html">
+Timerクラス</a>を利用することです．
+</p>
+<p class="sub">
+【注意】Timerクラスは，java.utilパッケージ
+(<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/Timer.html">java.util.Timer</a>)
+にもあります
+ので，混同しないよ
+うに注意して下さい．必ず，java.utilパッケージとjavax.swingパッケージの両
+方を使うときは，javax.swingのimport文を先に記述して下さい．
+</p>
+<p>
+Timerクラスではイベントを指定した間隔で発生させます．
+つまり，インターバルタイマーです．
+イベントの処理は，
+JButtonなどと同じで，actionListenインターフェースを実装したオブジェクトのactionPerformedメソッドで
+行います．つまり，ほとんど既に習った内容でできるということです．</p>
+
+<p>では，サンプルコードを見てみましょう．
+このプログラムでは，黒い丸が左上から右下に移動していくという
+アニメーション表示を行います．まずは，実行してみてください．</p>
+
+<div><div id="highlighter_104349" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div><div class="line number24 index23 alt1">24</div><div class="line number25 index24 alt2">25</div><div class="line number26 index25 alt1">26</div><div class="line number27 index26 alt2">27</div><div class="line number28 index27 alt1">28</div><div class="line number29 index28 alt2">29</div><div class="line number30 index29 alt1">30</div><div class="line number31 index30 alt2">31</div><div class="line number32 index31 alt1">32</div><div class="line number33 index32 alt2">33</div><div class="line number34 index33 alt1">34</div><div class="line number35 index34 alt2">35</div><div class="line number36 index35 alt1">36</div><div class="line number37 index36 alt2">37</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2"><code class="java keyword">import</code> <code class="java plain">java.awt.event.*;</code></div><div class="line number4 index3 alt1">&nbsp;</div><div class="line number5 index4 alt2"><code class="java keyword">class</code> <code class="java plain">MovingPanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel </code><code class="java keyword">implements</code> <code class="java plain">ActionListener {</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">Timer timer;</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java keyword">int</code> <code class="java plain">x,y;</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">MovingPanel(){</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">x=</code><code class="java value">0</code><code class="java plain">; y=</code><code class="java value">0</code><code class="java plain">;</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">timer = </code><code class="java keyword">new</code> <code class="java plain">Timer(</code><code class="java value">10</code><code class="java plain">, </code><code class="java keyword">this</code><code class="java plain">); </code><code class="java comments">// 10ミリ秒毎にactionPerformedを呼び出し</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">timer.start(); </code><code class="java comments">// タイマーをスタート．一度，スタートすると，stopメソッドを</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// 呼ぶまでactionPerformedが定期的に呼ばれ続けます．</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">paintComponent(Graphics g) {</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">super</code><code class="java plain">.paintComponent(g);</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.fillOval(x,y,</code><code class="java value">10</code><code class="java plain">,</code><code class="java value">10</code><code class="java plain">);</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number18 index17 alt1">&nbsp;</div><div class="line number19 index18 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent e){</code></div><div class="line number20 index19 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">x++; y++;</code></div><div class="line number21 index20 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">if</code> <code class="java plain">(x&gt;</code><code class="java value">490</code><code class="java plain">) timer.stop(); </code><code class="java comments">// 端まで移動したら終了．</code></div><div class="line number22 index21 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.repaint();&nbsp;&nbsp; </code></div><div class="line number23 index22 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number24 index23 alt1"><code class="java plain">}</code></div><div class="line number25 index24 alt2">&nbsp;</div><div class="line number26 index25 alt1"><code class="java keyword">class</code> <code class="java plain">MovingFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number27 index26 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">MovingFrame(){</code></div><div class="line number28 index27 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"Random Frame"</code><code class="java plain">);</code></div><div class="line number29 index28 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">500</code><code class="java plain">,</code><code class="java value">530</code><code class="java plain">);</code></div><div class="line number30 index29 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(</code><code class="java keyword">new</code> <code class="java plain">MovingPanel());</code></div><div class="line number31 index30 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number32 index31 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number33 index32 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number34 index33 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number35 index34 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">MovingFrame();</code></div><div class="line number36 index35 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number37 index36 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+まず，JPanelを継承するところは同じですが，ボタンなどの
+イベント処理と同様に ActionListenerをimplementsします．
+</p><div><div id="highlighter_918215" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number5 index0 alt2">5</div></td><td class="code"><div class="container"><div class="line number5 index0 alt2"><code class="java keyword">class</code> <code class="java plain">MovingPanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel </code><code class="java keyword">implements</code> <code class="java plain">ActionListener {</code></div></div></td></tr></tbody></table></div></div><p>
+とします．
+次に，フィールドに
+</p>
+<div><div id="highlighter_215765" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number6 index0 alt1">6</div><div class="line number7 index1 alt2">7</div></td><td class="code"><div class="container"><div class="line number6 index0 alt1"><code class="java keyword">private</code> <code class="java plain">Timer timer;</code></div><div class="line number7 index1 alt2"><code class="java keyword">private</code> <code class="java keyword">int</code> <code class="java plain">x,y;</code></div></div></td></tr></tbody></table></div></div><p>
+として，Timer型の変数と，黒丸の位置を表すint型のx,yを記述します．
+さらにコンストラクタでは，
+</p>
+<div><div id="highlighter_58974" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number8 index0 alt1">8</div><div class="line number9 index1 alt2">9</div><div class="line number10 index2 alt1">10</div><div class="line number11 index3 alt2">11</div><div class="line number12 index4 alt1">12</div><div class="line number13 index5 alt2">13</div></td><td class="code"><div class="container"><div class="line number8 index0 alt1"><code class="java plain">MovingPanel(){</code></div><div class="line number9 index1 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">x=</code><code class="java value">0</code><code class="java plain">; y=</code><code class="java value">0</code><code class="java plain">;</code></div><div class="line number10 index2 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">timer = </code><code class="java keyword">new</code> <code class="java plain">Timer(</code><code class="java value">10</code><code class="java plain">, </code><code class="java keyword">this</code><code class="java plain">); </code><code class="java comments">// 10ミリ秒毎にactionPerformedを呼び出し</code></div><div class="line number11 index3 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">timer.start(); </code><code class="java comments">// タイマーをスタート．一度，スタートすると，stopメソッドを</code></div><div class="line number12 index4 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// 呼ぶまでactionPerformedが定期的に呼ばれ続けます．</code></div><div class="line number13 index5 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div><p>
+x,yを初期化した後，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/Timer.html">Timerクラス</a>
+のオブジェトを生成します．引数では，
+何ミリ秒ごとにイベントを発生させるかと，イベント処理をするactionPerformedを
+するActionListenerをimplementsしたリスナークラスのオブジェクトを指定します．この場合は，
+MovingPanelオブジェクトがリスナーオブジェクトを兼ねているので，thisを指定します．
+addActionListenerと同じ様な感じです．
+Timerオブジェクトを生成しただけでは，timerはスタートしません．
+start()メソッドを呼び出してやる必要があります．start()メソッドを
+呼び出すと，定期的なactionPerformedの呼び出しがスタートします．
+</p><p>
+続いて paintComponent です．
+paintComponentでは，単にフィールドのx,y座標を
+使って，直径10の黒円を描画するだけです．
+</p>
+<div><div id="highlighter_157840" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number14 index0 alt1">14</div><div class="line number15 index1 alt2">15</div><div class="line number16 index2 alt1">16</div><div class="line number17 index3 alt2">17</div></td><td class="code"><div class="container"><div class="line number14 index0 alt1"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">paintComponent(Graphics g) {</code></div><div class="line number15 index1 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">super</code><code class="java plain">.paintComponent(g);</code></div><div class="line number16 index2 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">g.fillOval(x,y,</code><code class="java value">10</code><code class="java plain">,</code><code class="java value">10</code><code class="java plain">);</code></div><div class="line number17 index3 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div><p>
+そして，actionPerformedメソッドです．
+</p>
+<div><div id="highlighter_508859" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number18 index0 alt1">18</div><div class="line number19 index1 alt2">19</div><div class="line number20 index2 alt1">20</div><div class="line number21 index3 alt2">21</div><div class="line number22 index4 alt1">22</div></td><td class="code"><div class="container"><div class="line number18 index0 alt1"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent e){</code></div><div class="line number19 index1 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">x++; y++;</code></div><div class="line number20 index2 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">if</code> <code class="java plain">(x&gt;</code><code class="java value">490</code><code class="java plain">) timer.stop(); </code><code class="java comments">// 端まで移動したら終了．</code></div><div class="line number21 index3 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.repaint();&nbsp;&nbsp; </code></div><div class="line number22 index4 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div><p>
+actionPerformedはtimerによって10ミリ秒毎に呼び出されます．
+ここでは，x, yともに+1して，
+端まで移動したかどうかをx&gt;490をチェックすることに
+よって行います．x&gt;490が満たされたら，
+timer.stop() によってタイマーをストップします．
+逆にいうと，stopするまでは，永久に10ミリ秒間隔で
+actionPerformedが呼ばれ続けます．
+最後に，黒丸の位置を変更したので，this.repaint() で
+再描画を実行します．
+</p>
+<p>
+これでアニメーションの完成です．
+まとめると，
+</p>
+<ul>
+<li>Timerのオブジェクトの生成とスタート．
+</li><li>actionPeformedで，描画図形の位置を変更して，repaintを呼び出し．
+これを定期的に繰り返す．終了条件に達したら，stopでタイマーを停止．
+</li></ul>
+<p>
+ということになります．
+</p>
+
+<div class="rep">
+<h1>練習問題5
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(6,5)" style="font-size:large;">
+</h1>
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/text/3.html#4">3回目の練習問題4</a>を改良して，自動的に1秒間隔で(永久に)
+おみくじボタンが押されるようにしましょう．
+</p>
+<p>【ヒント】
+コンストラクタの public HelloLabelFrame()の中で，
+timerオブジェクトを生成して，startしましょう．
+stopしないので，たったそれだけです．
+</p>
+
+</div>
+
+<div class="rep">
+<h1>練習問題6 (自由課題，提出は任意)
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(6,6)" style="font-size:large;">
+</h1>
+<p>
+RandomFrameのサンプルプログラムを改良して，
+描画した図形が下に落ちるアニメーションを表示するように
+しましょう．呼び出す間隔は各自調整してみてください．</p>
+<p>
+なお，java.utilにもTimerクラスがあるので，
+java.util.* と javax.swing.* をインポートする場合は，
+単に　Timer と書いても候補が2つあるためにエラーになりますので，
+javax.swing.Timer timer; のようにクラス名の前にパッケージ名をつけて書くか，
+import java.util.*; の代わりに，
+import java.util.ArrayList; としてください．
+</p><p>【ヒント】
+Figureクラスには，次のfallメソッドを追加しましょう．</p>
+<pre class="ref">  void fall() { y++; }
+</pre>
+<p>
+そして，actionPerformedの中で，定期的にすべてのFigureの
+fall()を呼び出してから，repaintしましょう．<br>
+</p><p>イベント処理のパッケージが必要ですので，
+import java.awt.event.*; を忘れないようにしましょう．
+</p>
+
+</div>
+
+<hr>
+<a name="grpank"></a>
+<div class="rep">
+<h1>練習問題7 (自由課題，提出は任意)
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(6,7)" style="font-size:large;">
+</h1>
+<p>
+グループアンケートです。一緒にグループになりたい人の学籍番号を1行1人分ず
+つ書いてください。グループは原則3人1グループですので，2行書いて下さい．
+<b>自分の学籍番号は書かないで下さい．2人だけ，もしくは4人以上のグループ
+は認められません．</b><br>
+以下の例の様に必ず半角数字で学籍番号だけ書いてください。
+<b>双方が互いの学籍番号を入力しないと無効</b>ですので、
+番号を間違えないように十分に気をつけてください。つまり，
+メンバー全員が自分以外の2名分を入力するということです．
+自動処理しますので、余計なコメントは書かないようにしてください。
+<b>半角数字以外が書かれていたら、希望なしと見なしますので、注意して下さい。</b>
+特に希望が無ければ、回答しなくて構いません。
+</p>
+<p>
+<font color="red"><b>
+11/12(木) 18:00 
+までに希望を入力して下さい．</b></font>
+その時点で入力がない場合は希望なしとみなします．
+グループは，<ahref="https: mm.cs.uec.ac.jp="" pro="" gprog.html"="">グループワーク情報ページ
+で，11/13(金)の授業時に発表予定です．
+発表後に希望が反映されていないなどの何か不備な点があれば，
+11/13(金)の授業時に，教員に直接申し出てください．
+</ahref="https:></p><pre class="ref">0110333
+0110350
+</pre>
+</div>
+<hr>
+<div class="rep">
+<h1>練習問題8 (自由課題，提出は任意)
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(6,8)" style="font-size:large;">
+</h1>
+<p>
+今日の感想があれば書いて下さい．<br>
+<!--<B>グループ希望のアンケートは７回目です．ここに書いても，希望は反映されま
+せん．</B>-->
+</p>
+</div>
+
+<!--<i>Original by T.Aoyagi (1999/11/29). &nbsp;&nbsp;&nbsp;&nbsp; Modified by K.Yanai <br>-->
+
+<hr><i>電気通信大学 学域I類 メディア情報学プログラム 4学期 プログラミング演習 資料<br>
+Last modified: Friday, 06-Nov-2026 18:09:12 JST</i><br>
+ 
+</body></html>
