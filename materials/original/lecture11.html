@@ -1,0 +1,177 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML//EN">
+<!-- saved from url=(0040)https://mm.cs.uec.ac.jp/pro/text/11.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-2022-JP">
+
+<title>プログラミング演習 第11回目</title>
+<link rel="stylesheet" href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第11回目_files/oop.css" type="text/css">
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第11回目_files/ans.js"></script>
+
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第11回目_files/shCore.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第11回目_files/shBrushJava.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第11回目_files/shBrushCpp.js"></script>
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第11回目_files/shCore.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第11回目_files/shCoreDefault2.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第11回目_files/shThemeDefault2.css" rel="stylesheet" type="text/css">
+<script type="text/javascript">
+     SyntaxHighlighter.all()
+</script>
+
+</head>
+
+<body>
+<h1>プログラミング演習 (第11回目)</h1>
+
+<h2>グループプログラミング演習 (4回目)</h2>
+
+<h3>プレゼンテーションスライドの作成</h3>
+
+<p>
+今回はプレゼンテーションスライドの作成の方法を説明します．
+再来週から始まる「グループプログラミング発表会」では，
+プレゼンテーションソフトを使って
+教室の前方にあるスクリーンを使って
+発表を行ってもらいます．</p>
+
+<p>
+発表会では，プレゼンテーションは，
+MicrosoftのPowerPoint を使います．
+ですので，プレゼンテーションを作成する場合は，
+グループ3人のうち1人がWindowsを起動して，
+PowerPointを使ってください．
+</p>
+<p>
+もちろんノートPCを持っている人がいれば，
+その上でPowerPointを使っても構いません．
+他に，オンライン版の
+<a href="https://office.live.com/start/PowerPoint.aspx">
+PowerPoint</a>(要MicroSoftアカウント)，
+もしくは<a href="https://www.google.com/intl/ja_jp/slides/about/">
+Google Slide</a>(要Googleアカウント)
+を使ってもいいでしょう．オンライン版は Linuxのブラウザ(Firefoxもしくは
+Chromium)で動作可能ですので，Windowsを起動する必要がないというメリットが
+あります．ただし，オンライン版はスタンドアロン版と
+表示が異なる場合がありますので，必ず最後の仕上げは
+スタンドアロン版で行ってください．なお，IEDのLinuxには
+無料版のLibreOfficeがインストールされていますので，
+こちらも利用可能です．ただし，
+MS-OfficeのPowerPointとはフォントが異なったり，
+PowerPointで開くとレイアウトが崩れたりしますので，
+あまりおすすめしません．もちろん，最後にPowerPointで仕上げることを
+前提とするならば，LibreOfficeで利用しても構いません．
+</p>
+
+<p class="sub">
+皆さん，ご存知だとは思いますが，電通大の学生なら誰でも 最新のMicrosoft Office
+(Word, Excel, PowerPointなどを含む)を無料でダウンロードできます．
+詳しくは，
+<a href="https://www.cc.uec.ac.jp/srv/all/lic/license_ms.html#PcOwner1">
+基盤センターの説明ページ
+</a>
+をご覧ください．
+</p>
+
+<p>
+プレゼン作成時にスクリーンショットなどを
+スライドに入れる場合，Linuxで実行画面を
+キャプチャして，それをWindows上
+に持っていくには，
+<a href="https://mm.cs.uec.ac.jp/pro/pdf/IED2018.pdf#page=12">
+初回配布のIED説明資料12ページの説明</a>
+の通りに設定すると Linuxでの &#12316;/WindowEdu 以下を
+IEDのWindowsと共有できます．
+ただし，同一ユーザ内での共有なので，
+Linuxを起動して必要なスクリーンショットをとる，
+その後，Windowsを再起動して共有ディレクトリから
+必要なファイルを取得，という手間の掛かる
+手順が必要となります．
+ですので，複数のユーザ間でのファイル共有は，メール添付で送る，
+Dropbox, Githubなどクラウドファイル共有を利用，
+SlackなどオンラインメッセージWebアプリを利用する，
+などの方法をおすすめします．
+</p>
+
+<!--
+<P>
+無事にPowerPointが実行できたら，PowerPointで同じ資料を見てみましょう．
+<a href="PROpresen.pptx">プレゼン作成説明資料 (PowerPoint版, Windowsのみ, <B>右クリックでダウンロードしてください</b>)</a>
+です．
+F5キー，もしくは「スライドショー」-> 「最初から」で，プレゼンモードにな
+ります．途中で中断するには，ESCキーを押しましょう．
+</P>
+-->
+
+<p>
+プレゼンの中身の作り方については，
+<a href="https://mm.cs.uec.ac.jp/pro/text/PROpresen20.pdf">プレゼン作成説明資料 (PDF版, UNIXでもOK)</a>
+で説明します．
+同じもののPowerPoint版(PPTXファイル)を
+<a href="https://mm.cs.uec.ac.jp/pro/text/PROpresen20.pptx">プレゼンサンプルファイル (PowerPoint版, <b>右クリックでダウンロードしてください)</b></a>
+として置いておきますので，
+ひな型として利用して，
+グループ発表会のプレゼンを作成してください．
+
+</p><p class="sub">
+このサンプルはなるべく図を多様するようにして作成してあります．
+PowerPoint初心者だと，ここまで図をいれるのは難しいかも
+知れませんが，なるべく直感的に visual に理解できるように，
+図をできるだけ使うようにして，プレゼンを作成してみてください．
+自分が聴衆になればわかりますが，文字ばかり(しかも小さい文字)
+のプレゼンは聞いていて楽しくはないと思います．
+過去の優秀プレゼンのサンプルが
+<a href="https://mm.cs.uec.ac.jp/pro/gprog.html">グループプレゼンページ</a>
+にありますので，参考にしてください．
+</p>
+<p>
+他のみんなにもゲームをプレイしてもらいたいときは、
+GitHubやGoogleDriveに
+ソースコード(.java)や.classファイル，
+もしくは.jarファイルをおいて，URLを
+スライドの表紙か最後のページに書いておきましょう．
+github.ioなどの無料HPサイトを使って，ゲームの紹介HP
+を作るのもいいでしょう．
+コードを公開するときは，簡単な操作マニュアルもあるといいでしょう．
+プレゼン終了後に，スライドファイルをアップデートして，
+URLを追加してもらっても構いません．
+</p>
+
+<hr>
+<p>
+今回も時間中にTAが作業状況を各グループ毎に5分程度インタビューに
+巡回してきますので，
+「前回に比べてどの程度進んだか」「何か困ったことはあるか？作業進行は順調
+か？」「困ったことや，質問」などについて，TAに説明して下さい．</p><p>
+<b>さらに，発表の日(1回目 / 2回目 / 3回目)の希望(必ずしも希望
+に添える訳ではありませんが，)
+それも伝えておいてください．</b>
+</p>
+
+<hr>
+<div class="rep">
+<h1>練習問題1 (必須課題)
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(11,1)" style="font-size:large;">
+</h1>
+<p>
+今日の作業内容について書いてください．</p>
+<p>
+特に自分の分担内容はついて詳しく書いて下さい．
+どのような部分についてプログラミングを行ったか書いて下さい．
+</p>
+</div>
+<hr>
+<div class="rep">
+<h1>練習問題2 (自由課題，提出は任意)
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(12,2)" style="font-size:large;">
+</h1>
+<p>
+今日の感想があれば書いて下さい．
+</p>
+</div>
+
+<hr><i>電気通信大学 学域I類 メディア情報学プログラム 4学期 プログラミング演習 資料<br>
+Last modified: Tuesday, 08-Mar-2022 21:59:48 JST</i><br>
+ 
+
+
+</body></html>
