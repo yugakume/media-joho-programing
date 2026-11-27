@@ -1,0 +1,912 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML//EN">
+<!-- saved from url=(0039)https://mm.cs.uec.ac.jp/pro/text/5.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-2022-JP">
+<!-- (C)2011 K.Yanai (UEC) -->
+<meta name="robots" content="noindex,nofellow">
+
+<title>プログラミング演習 第5回目</title>
+<link rel="stylesheet" href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/oop.css" type="text/css">
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/ans.js"></script>
+
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/shCore.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/shBrushJava.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/shBrushCpp.js"></script>
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/shCore.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/shCoreDefault2.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/shThemeDefault2.css" rel="stylesheet" type="text/css">
+<script type="text/javascript">
+     SyntaxHighlighter.all()
+</script>
+
+</head>
+
+<body>
+<h1>プログラミング演習 (第5回目)</h1>
+
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/text/5code.zip" style="font-size:x-large; font-weight: bold;">今日の全サンプルコード</a><br>
+右クリックでダウンロードして，
+</p>
+<pre class="ref">unzip 5code.zip
+cd 5
+./make_sample
+</pre>
+<p>
+で実行してみてください．コンパイルも，実行も全自動で行われます．
+</p>
+
+<p>
+第3回目では，Swingを使った基本的なGUIプログラミングについて勉強しました．
+最も基本的なGUI部品である，画面にウィンドウを表示するクラスJFrameに加えて，
+ボタンを表示するクラスJButtonと，文字を表示するクラスJLabelについて使い方を学びました．
+</p>
+<p>他にもSwingには数多くの部品がありますが，例えば文字入力のJTextField
+やスライダーのJSliderなど，GUI画面の多くはユーザがGUI画面上で操作して
+プログラムに情報を入力するための部品になっています．
+</p>
+<p>では，GUI画面に自由に絵を書くにはどうすればいいでしょうか？
+実は，そのような部品はありませんので，前回説明した「継承」を
+用いて新しい部品を作ってやる必要があります．
+</p>
+<p>
+今回は，まずGUIについて，LayoutManagerと複数のボタンの
+イベントを1つのactionPerformedメソッドで処理する方法など
+補足的な説明を行なってから，その後，GUI部品を自分で
+作る方法を学びます．
+GUI部品の作り方では，最初に四角形を表示するだけの部品の作り方を学んで，
+次にマウスでクリックするとクリックした場所に点を打つ，
+というお絵かきプログラムの第一歩となるような部品の作り方について
+説明していきます．</p>
+
+<p>
+GUI部品を部品が自分で作ることが
+出来れば，GUIプログラミングでは怖いものなしです．
+どんなGUIプログラムでも作れるようになるでしょう．
+では，GUIプログラム中級者を目指して，今日も
+頑張ってテキストに取り組んで下さい．
+</p>
+
+<p class="sub">
+(今回も演習問題は，サンプルの一部変更がメインになりますが，最初は改変が出来れば十分です．
+雛形がないと何もプログラムできないと悩む必要はありません．雛形を積極的に使って，
+それを徐々に拡張していければ，やがてそれがオリジナルなプログラムとなります．プログラミングは
+数学の試験問題を解くこととは違いますので，一からすべて作る必要はありません．テキストや
+教科書，ネット上に出ているサンプルプログラムをうまく組み合わせて，
+新しいものを作ることができれば，それが経験となって，やがて一からプログラムが書けるように
+なるでしょう．最初は，プログラムの書き方の例を多く学ぶことが重要です．）</p>
+
+
+<h2>SWINGライブラリによるGUIプログラミング (2)</h2>
+
+<!--<H2>SWING応用編 （簡易ドローエディタの作成）</H2>-->
+<p>
+第3回目では，基本的なGUIプログラミングについて学習しました．
+JButton, JLabelを使って，簡単なGUIプログラムを作れるように
+なったと思います．</p>
+<p>
+今回は，JPanelを使って複雑な部品のレイアウトを可能にする方法，
+複数のボタンの処理，
+JPanelとGraphicsクラスを使って独自の部品を作る方法を説明し，
+簡易的なお絵書きプログラムを作ってみます．
+まずは，マウスをクリックすると，赤い丸を表示できるプログラムを
+理解してもらって，それを拡張していきます．赤，青，黄色の
+3色と，丸と四角が選べるようにします．
+</p>
+<p>
+では，まずは，自由にGUI画面をレイアウトするためのLayoutManagerについて説明します．
+そして，続いて新しいGUI部品を作るための方法を説明します．
+</p>
+
+<h3>LayoutManager</h3>
+<p>3回目では，BorderLayout と GridLayoutについて学びました．
+ここではその他のLayoutも簡単に説明しておきます．</p>
+<p>
+SWINGには，LayoutManager という仕組みが存在して，GUI部品を
+入れることのできる部品 (例えば，JFrame や 後で説明するJPanel)
+(java.awt.Container クラスを継承したGUI部品はすべて
+他の部品を中に入れることが可能です．この様な部品を Container と呼びます．)
+に，GUI部品を add した場合にどのように配置するか，
+つまり，どの位置にどの大きさで表示するか は，LayoutManagerが
+自動的に計算します．</p>
+<p>GUIプログラムを実行して，マウスでJFrameのウィンドウの右下を
+ドラッグして大きさを変化させると，JFrameの大きさに
+対して個々のGUI部品の大きさも適切に変化します．これは実は，
+内部でLayoutManagerが自動的に適切な部品の大きさを変化させたいたためです．</p>
+<p class="sub">
+各GUI部品には，
+getPreferredSize，getMinimumSize，getMaximumSizeというメソッドがあり，
+それぞれ，その部品の推奨サイズ，最小サイズ，最大サイズを返します．
+LayoutManagerはそれらのサイズを元に配置を計算しています．</p>
+
+<p>標準で提供されているLayoutManagerは9種類あります．</p>
+<ul>
+  <li>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/BorderLayout.html">
+BorderLayout</a>：中央と上下左右に最大5個の部品を配置．
+  </li><li>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/CardLayout.html">
+CardLayout</a>：複数の部品を切り替えて表示．一度に１つの部品だけ．
+  </li><li>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/FlowLayout.html">
+FlowLayout</a>：推奨サイズで左から右，上から下にに並べる．
+  </li><li>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/GridLayout.html">
+GridLayout</a>：格子状に同じ大きさに配置．
+  </li><li>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/GridBagLayout.html">
+GridBagLayout</a>：様々な制約を指定し複雑な配置を指定できる．
+  </li><li>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/BoxLayout.html">
+BoxLayout</a>：Swingで追加された．GridBagLayout同様，高度な配置が可能．
+  </li><li>OverlayLayout, ScrollPaneLayout, ViewportLayout：Swingで追加されたLayoutだが，主にSwingの内部で利用される．
+</li></ul>
+<p>
+レイアウトのイメージとしては，それぞれ次のような感じです．</p>
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/layout2.gif">
+<p>
+GridLayoutは，縦5×横3の場合を示しています．BoxLayoutとGridBagLayout
+はここには示してありませんが，指定が複雑な代りに自由に部品を配置するこ
+とが可能です．</p>
+<p>
+各Container(GUI部品を中に入れられる部品)にはデフォルトのLayoutManagerが設定されています．
+自分でLayoutManagerを切り替えない限り，デフォルトのLayoutManagerが使われます．</p>
+<p>
+例えば，JFrameのデフォルトのLayoutManagerはBorderLayoutです．
+また，JPanelのデフォルトのLayoutManagerはFlowLayoutです．</p>
+<p>
+LayoutManagerは，SetLayoutメソッドで変更することができます．
+3回目に学んだ様に JFrame をGridLayoutにするには，以下のように
+SetLayoutメソッドを使います．
+</p>
+<pre class="ref">  this.SetLayout(new GridLayout(5,4));
+</pre>
+
+<p>
+GridBagLayoutやBoxLayoutを用いると高度なレイアウトが可能ですが，それ以外に，
+単純なLayoutManagerとJPanelを組み合わせて使うことによっても複雑なレイアウトが指定できます．
+すなわち，JFrameの中にJPanelを入れ，その中にさらにJPanelを入れるというように，
+入れ子の構造を作り，各JPanelで適切なLayoutManagerに切り替えることによって，
+複数のLayoutManagerを組み合わせて使います．
+例えば，以下のように
+とすると，<a href="javascript:void(0);" onclick="appear('hide2')">この様なウィンドウ</a>が作れます．</p>
+<div id="hide2" class="hide">
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/PanelCombi.gif">
+</div>
+<p>この例では，JPanelを2つ用意します．それぞれ，GridLayoutの3x1, 2x1として，
+JButtonをそれぞれ縦に3つ，2つ貼り付けます．それをさらに，JFrameのWESTとEAST
+にそれぞれ貼り付けます．このように，JPanelを入れ子にすることによって，
+複雑なレイアウトを実現することが可能になります．</p>
+<div><div id="highlighter_800774" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div><div class="line number24 index23 alt1">24</div><div class="line number25 index24 alt2">25</div><div class="line number26 index25 alt1">26</div><div class="line number27 index26 alt2">27</div><div class="line number28 index27 alt1">28</div><div class="line number29 index28 alt2">29</div><div class="line number30 index29 alt1">30</div><div class="line number31 index30 alt2">31</div><div class="line number32 index31 alt1">32</div><div class="line number33 index32 alt2">33</div><div class="line number34 index33 alt1">34</div><div class="line number35 index34 alt2">35</div><div class="line number36 index35 alt1">36</div><div class="line number37 index36 alt2">37</div><div class="line number38 index37 alt1">38</div><div class="line number39 index38 alt2">39</div><div class="line number40 index39 alt1">40</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number3 index2 alt2">&nbsp;</div><div class="line number4 index3 alt1"><code class="java keyword">class</code> <code class="java plain">CombiFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">CombiFrame(){</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// JPanelを２つ生成</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JPanel&nbsp; p1=</code><code class="java keyword">new</code> <code class="java plain">JPanel(),p2=</code><code class="java keyword">new</code> <code class="java plain">JPanel();</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// JPanelに貼り付けるためのJButtonを5つ生成</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JButton b1=</code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"button 1"</code><code class="java plain">),b2=</code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"button 2"</code><code class="java plain">);</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JButton b3=</code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"button 3"</code><code class="java plain">),b4=</code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"button 4"</code><code class="java plain">);</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JButton b5=</code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"button 5"</code><code class="java plain">);</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// JFrame のCENTERに貼り付けるための複数行の文字入力の部品の</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// JTextArea を生成．</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JTextArea t=</code><code class="java keyword">new</code> <code class="java plain">JTextArea(</code><code class="java value">10</code><code class="java plain">,</code><code class="java value">20</code><code class="java plain">);</code></div><div class="line number15 index14 alt2">&nbsp;</div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"Panel Combination"</code><code class="java plain">);</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// 2つのJPanelをそれぞれ，3x1, 2x1 のGridLayoutに設定．</code></div><div class="line number18 index17 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">p1.setLayout(</code><code class="java keyword">new</code> <code class="java plain">GridLayout(</code><code class="java value">3</code><code class="java plain">,</code><code class="java value">1</code><code class="java plain">));</code></div><div class="line number19 index18 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">p2.setLayout(</code><code class="java keyword">new</code> <code class="java plain">GridLayout(</code><code class="java value">2</code><code class="java plain">,</code><code class="java value">1</code><code class="java plain">));</code></div><div class="line number20 index19 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// ボタンをそれぞれのJPanelに貼付け</code></div><div class="line number21 index20 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">p1.add(b1); p1.add(b2); p1.add(b3);</code></div><div class="line number22 index21 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">p2.add(b4); p2.add(b5);</code></div><div class="line number23 index22 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code>&nbsp;</div><div class="line number24 index23 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// JButtonが3つ張り付いたJPanelを左，</code></div><div class="line number25 index24 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// JButtonが2つ張り付いたJPanelを右に貼り付ける．</code></div><div class="line number26 index25 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(p1,BorderLayout.WEST);</code></div><div class="line number27 index26 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(p2,BorderLayout.EAST);</code></div><div class="line number28 index27 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// 真ん中は，JTextArea</code></div><div class="line number29 index28 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(t,BorderLayout.CENTER);</code></div><div class="line number30 index29 alt1">&nbsp;</div><div class="line number31 index30 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// pack は JFrameのサイズを自動設定するメソッド．</code></div><div class="line number32 index31 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// this.setSize(300,200); などの代わり</code></div><div class="line number33 index32 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.pack(); </code></div><div class="line number34 index33 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number35 index34 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number36 index35 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number37 index36 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number38 index37 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">CombiFrame();</code></div><div class="line number39 index38 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number40 index39 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p class="sub">
+あまりお勧めしませんが，それ以外の方法として，LayoutManager を使わずに
+すべて座標で指定する方法もあります．
+<!--<a href="NoLayout.java.txt">プログラム例</a>を示します．-->
+<!--<input type="button" value="レイアウトを使わない例" onclick="appear('hide1')">-->
+<a href="javascript:void(0);" onclick="appear('hide1')">レイアウトを使わない例</a>．
+この場合，GUI部品の位置とサイズは固定ですので，フレームを拡大縮小しても
+部品の大きさは，レイアウトマネージャーを使っている時と違って，
+まったく変化しません．
+<!--<a href="NoLayout.gif">表示はこうなります</a>．-->
+</p>
+<div id="hide1" class="hide">
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/NoLayout.gif">
+<div><div id="highlighter_284143" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number3 index2 alt2">&nbsp;</div><div class="line number4 index3 alt1"><code class="java keyword">class</code> <code class="java plain">NoLayout </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">NoLayout(){</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JButton b1=</code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"button 1"</code><code class="java plain">),b2=</code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"button 2"</code><code class="java plain">);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JButton b3=</code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"button 3"</code><code class="java plain">);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"No Layout"</code><code class="java plain">); </code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setLayout(</code><code class="java keyword">null</code><code class="java plain">);</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b1.setBounds(</code><code class="java value">50</code><code class="java plain">,</code><code class="java value">10</code><code class="java plain">,</code><code class="java value">100</code><code class="java plain">,</code><code class="java value">30</code><code class="java plain">);</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b2.setBounds(</code><code class="java value">50</code><code class="java plain">,</code><code class="java value">50</code><code class="java plain">,</code><code class="java value">100</code><code class="java plain">,</code><code class="java value">30</code><code class="java plain">);</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b3.setBounds(</code><code class="java value">50</code><code class="java plain">,</code><code class="java value">90</code><code class="java plain">,</code><code class="java value">100</code><code class="java plain">,</code><code class="java value">30</code><code class="java plain">);</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(b1);</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(b2);</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(b3);</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">300</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number18 index17 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number19 index18 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number20 index19 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number21 index20 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">NoLayout();</code></div><div class="line number22 index21 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number23 index22 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+</div>
+<p>
+なお，上のプログラムでは，
+</p><pre class="ref">  this.pack();
+</pre>
+<p>
+というのを実行しています．
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Window.html#pack()">pack</a>はフレーム(JFrame)の大きさを決めるメソッドです．
+今までは，setSizeでピクセル数を指定して大きさを決めていましたが，
+packを使うと，中に入っている部品の標準的な大きさから，フレーム全体の大きさを計算します．
+setSizeを使うと，逆に，フレーム全体の大きさから，中の部品の大きさを計算することになります．
+</p>
+
+<div class="rep">
+<h1>練習問題1
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(5,1)" style="font-size:large;">
+</h1>
+<p>
+サンプルプログラムのCombiFrameを改変して，以下のような
+GUI画面を表示するプログラムを書いてみてください．<br>
+(ヒント: ボタンが10個張り付いたJPanelをNORTHに，ボタンが5個
+張り付いたJPanelをWESTに貼りつけてみてください．WESTに貼り付ける
+JPanel中のボタン中の文字色は3回目のサンプルを参考にHTMLで変えてみてください．)
+</p>
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第5回目_files/panelcombi2.png">
+<p>
+(以下は任意提出です)
+加えて，さらに複雑なレイアウトを作って，プログラムと画面のキャプチャを
+提出してください．
+</p>
+</div>
+
+<!--
+<H3>無名クラス</H3>
+<P>
+1つのボタンにいちいち1つずつクラスを作っていては面倒です．
+そこで，「無名クラス（もしくは匿名クラス）」という，クラス名を持たない
+クラスを宣言することが出来ます．
+前述のHelloButtonを無名クラスを使って書き換えると次のようになります．
+</P>
+
+<pre class="brush: java;">
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+class HelloButton2 {
+  public static void main(String argv[]) {
+    JFrame f = new JFrame("Test");
+    JButton b = new JButton("Hello");
+
+    b.addActionListener(new ActionListener(){
+      public void actionPerformed(ActionEvent ev) {
+        System.out.println("Hello");
+      }
+    });
+    f.add(b,BorderLayout.SOUTH);
+    f.setSize(300,200);
+    f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    f.setVisible(true);
+  }
+}
+</pre>
+<P>
+つまり，無名クラスは，</P>
+<pre class=ref>
+継承する親のクラス名またはインタフェース名 (){
+  メソッド定義
+}
+</pre>
+<P>
+です．これはオブジェクトですから，次の様に親クラスの型の変数に代入する
+ことももちろん出来ます．</p>
+
+<pre class="brush: java;">
+ActionListener al = new ActionListener(){
+  public void actionPerformed(ActionEvent e){
+    System.out.println("push!!");
+  }
+};
+button1.addActionListener(al);
+button2.addActionListener(al);
+</pre>
+<p>
+何でもかんでもこれで済ませてしまうのは，プログラムが読みにくくなるので，
+やめた方がいいですが，上記の例のように単純な処理しかしない場合は簡潔に
+書けるので便利です．</p>-->
+
+
+<h3>リスナーの共用</h3>
+<p>
+第3回目に説明した方法では，ボタンが複数あって，それぞれ別々の処理を
+したい時に対処することが困難でした．(第3回目の発展問題では少し
+説明しましたが，) 
+actionPerformedの中で，どのボタンから呼び出されたか判別して，ボタンに
+応じた処理を行うようにすることが出来ます．具体的な方法は２種類あります．
+</p>
+<p>
+１つ目は，
+actionPerformedの引数のActionEvent型のオブジェクトのgetSource()メソッ
+ドを使ってイベントが起こった部品のオブジェクトを調べる方法です．
+この場合は，actionPerformed 内でボタンのインスタンス変数が
+参照できる必要があるため，ボタン変数をフィールド変数として
+宣言する必要があります．注意して下さい．(GUIおみくじで，
+labelをフィールド変数にしたのを思い出して下さい．)
+<!--(<a href="TestButton2.java.txt">プログラム例</a>)-->
+</p>
+
+<pre class="ref">  <font color="red"><b>// actionPerformed 内で参照できるように，必ず
+  // b1,b2,b3 はフィールド変数として宣言して下さい．</b></font>
+　private JButton b1=new JButton("Button 1");
+　private JButton b2=new JButton("Button 2");
+　private JButton b3=new JButton("Button 3");
+
+  public void actionPerformed(ActionEvent e){
+    if (e.getSource()==b1)      ... Button 1に対する処理
+    else if (e.getSource()==b2) ... Button 2に対する処理
+    else if (e.getSource()==b3) ... Button 3に対する処理
+  }
+</pre>
+<p>
+２番目は，予め部品に
+setActionCommand()でアクションコマンドと呼ばれる文字列を付けておき，
+getActionCommand()でイベント発生時にどの部品で起こったイベントであるか
+調べるという方法です．こちらは，actionPerformedで，ボタンのインスタンス
+変数を参照する必要がないので，ボタンの変数はコンストラクタ内のローカル
+変数で構いません．
+<!--(<a href="TestButton4.java.txt">プログラム例</a>)-->
+</p>
+<pre class="ref">  <font color="red"><b>// setActionCommandを使う場合は actionPerformedでは
+  // b1,b2,b3 を参照しないので，フィールド変数でも，
+  // コンストラクタのローカル変数でもどちらでも構いません．</b></font>
+    JButton b1 = new JButton("Button 1");
+    JButton b2 = new JButton("Button 2");
+    JButton b3 = new JButton("Button 3");
+  <font color="red"><b>// 以下の setActionCommand は，コンストラクタ内に記述して下さい．</b></font>
+    b1.setActionCommand("1");
+    b2.setActionCommand("2");
+    b3.setActionCommand("3");
+
+    public void actionPerformed(ActionEvent e){
+      String es=e.getActionCommand();
+      if (es.equals("1"))      ... Button 1に対する処理
+      else if (es.equals("2")) ... Button 2に対する処理
+      else if (es.equals("3")) ... Button 3に対する処理
+    }
+</pre>
+<p>
+もしボタンに応じて，文字列を表示するだけの簡単な
+actionPerformed でしたら，表示する文字列をsetActionCommandで
+セットしておけば，if文による場合分けも不要になります．
+例えば，以下のような感じになります．</p>
+<pre class="ref">  <font color="red"><b>// 以下は，コンストラクタ内に記述して下さい．</b></font>
+    JButton b1 = new JButton("Button 1");
+    JButton b2 = new JButton("Button 2");
+    JButton b3 = new JButton("Button 3");
+    b1.setActionCommand("Button 1 was pushed !");
+    b2.setActionCommand("Button 2 was pushed !");
+    b3.setActionCommand("Button 3 was pushed !");
+    JLabel label = new JLabel("No button was pushed.");
+
+    public void actionPerformed(ActionEvent e){
+      String es=e.getActionCommand();
+      label.setText(es);
+    }
+</pre>
+<p>どちらの場合も，addActionListener メソッドの呼び出しは、
+以下の様に各ボタンオブジェクトごとに行ってください．
+１回で３つのボタンの分を兼ねることはできませんので，注意してください.
+
+
+</p><div><div id="highlighter_812713" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java plain">b1.addActionListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div><div class="line number2 index1 alt1"><code class="java plain">b2.addActionListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div><div class="line number3 index2 alt2"><code class="java plain">b3.addActionListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div></div></td></tr></tbody></table></div></div>
+
+<div class="rep">
+<h1>練習問題2
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(5,2)" style="font-size:large;">
+</h1>
+<p>
+以下のプログラムを見てみてください．3つのボタンのイベントを処理しています．
+上記で述べた2つの方法を使わないで，
+それぞれのボタンが押されたときに，それぞれ異なる動作をさせるには，
+以下のプログラム例の様にactionPerformedを持ったクラス(つまりActionListener を
+implementしたクラス)をそれぞれ別々に用意する必要があります．</p><p>
+</p><p>
+以下のプログラムでは，クラスの中にクラスを書く<b>「内部クラス」</b>を用いて
+記述した例です．
+<!--ただし，以下のプログラムでは，ActionListenerインタフェースを実装したリス
+ナークラスをButtonPanelクラスの内部クラスとしています．--><b>内部クラス</b>とはク
+ラスの内部で定義するクラスのことで，
+外側のクラス（内部クラスを含んでいるクラス）からしか利用できない代わりに，
+外側のクラスのprivateフィールドやprivateメソッドにアクセスすることが
+可能です．リスナークラスのようにメソッドが
+少なくて，決まったオブジェクトからしか利用されないクラスを定義するのに適
+しています．</p>
+<p>
+内部クラスを用いた場合，サンプルプログラムの様になりますが，
+同じようなクラスをボタンの数だけ記述しなくてはいけなくて，
+すこし面倒な感じがすると思います．
+</p>
+<p>
+<input type="button" value="【プログラムを表示】" onclick="appear('hide3')" style="font-size:large;">
+</p>
+<div id="hide3" class="hide">
+<div><div id="highlighter_605987" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div><div class="line number24 index23 alt1">24</div><div class="line number25 index24 alt2">25</div><div class="line number26 index25 alt1">26</div><div class="line number27 index26 alt2">27</div><div class="line number28 index27 alt1">28</div><div class="line number29 index28 alt2">29</div><div class="line number30 index29 alt1">30</div><div class="line number31 index30 alt2">31</div><div class="line number32 index31 alt1">32</div><div class="line number33 index32 alt2">33</div><div class="line number34 index33 alt1">34</div><div class="line number35 index34 alt2">35</div><div class="line number36 index35 alt1">36</div><div class="line number37 index36 alt2">37</div><div class="line number38 index37 alt1">38</div><div class="line number39 index38 alt2">39</div><div class="line number40 index39 alt1">40</div><div class="line number41 index40 alt2">41</div><div class="line number42 index41 alt1">42</div><div class="line number43 index42 alt2">43</div><div class="line number44 index43 alt1">44</div><div class="line number45 index44 alt2">45</div><div class="line number46 index45 alt1">46</div><div class="line number47 index46 alt2">47</div><div class="line number48 index47 alt1">48</div><div class="line number49 index48 alt2">49</div><div class="line number50 index49 alt1">50</div><div class="line number51 index50 alt2">51</div><div class="line number52 index51 alt1">52</div><div class="line number53 index52 alt2">53</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2"><code class="java keyword">import</code> <code class="java plain">java.awt.event.*;</code></div><div class="line number4 index3 alt1">&nbsp;</div><div class="line number5 index4 alt2"><code class="java keyword">class</code> <code class="java plain">ButtonPanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel {</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java comments">// label は，Button1Listener から参照できるようにします．</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java comments">// 内部クラスからは，そのクラスを含んでいる外部のクラスの</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java comments">// Privateフィールドをアクセスできます．</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">JLabel label; </code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">JButton b1,b2,b3;</code></div><div class="line number11 index10 alt2">&nbsp;</div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">ButtonPanel(){</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b1 = </code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"Button 1"</code><code class="java plain">);</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b2 = </code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"Button 2"</code><code class="java plain">);</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b3 = </code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"Button 3"</code><code class="java plain">);</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">label =&nbsp; </code><code class="java keyword">new</code> <code class="java plain">JLabel(</code><code class="java string">"0"</code><code class="java plain">,JLabel.CENTER);</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// それぞれのボタンのリスナークラスのオブジェクトを生成します．</code></div><div class="line number18 index17 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">Button1Listener bl1 = </code><code class="java keyword">new</code> <code class="java plain">Button1Listener();</code></div><div class="line number19 index18 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">Button2Listener bl2 = </code><code class="java keyword">new</code> <code class="java plain">Button2Listener();</code></div><div class="line number20 index19 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">Button3Listener bl3 = </code><code class="java keyword">new</code> <code class="java plain">Button3Listener();</code></div><div class="line number21 index20 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// 3つのボタン，それぞれに対応するリスナークラスのオブジェクトを対応付けます．</code></div><div class="line number22 index21 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b1.addActionListener(bl1);</code></div><div class="line number23 index22 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b2.addActionListener(bl2);</code></div><div class="line number24 index23 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b3.addActionListener(bl3);</code></div><div class="line number25 index24 alt2">&nbsp;</div><div class="line number26 index25 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">setLayout(</code><code class="java keyword">new</code> <code class="java plain">GridLayout(</code><code class="java value">2</code><code class="java plain">,</code><code class="java value">2</code><code class="java plain">));</code></div><div class="line number27 index26 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">add(b1); add(b2); add(b3); add(label);</code></div><div class="line number28 index27 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number29 index28 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java comments">// ButtonPanelの中に内部クラスを3つ記述します．</code></div><div class="line number30 index29 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">class</code> <code class="java plain">Button1Listener </code><code class="java keyword">implements</code> <code class="java plain">ActionListener {</code></div><div class="line number31 index30 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent e){ label.setText(</code><code class="java string">"1"</code><code class="java plain">);}</code></div><div class="line number32 index31 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number33 index32 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">class</code> <code class="java plain">Button2Listener </code><code class="java keyword">implements</code> <code class="java plain">ActionListener {</code></div><div class="line number34 index33 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent e){ label.setText(</code><code class="java string">"2"</code><code class="java plain">);}</code></div><div class="line number35 index34 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number36 index35 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">class</code> <code class="java plain">Button3Listener </code><code class="java keyword">implements</code> <code class="java plain">ActionListener {</code></div><div class="line number37 index36 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent e){ label.setText(</code><code class="java string">"3"</code><code class="java plain">);}</code></div><div class="line number38 index37 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number39 index38 alt2"><code class="java plain">}</code></div><div class="line number40 index39 alt1">&nbsp;</div><div class="line number41 index40 alt2"><code class="java keyword">class</code> <code class="java plain">TestButton </code><code class="java keyword">extends</code> <code class="java plain">JFrame{</code></div><div class="line number42 index41 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">TestButton(){</code></div><div class="line number43 index42 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">ButtonPanel b=</code><code class="java keyword">new</code> <code class="java plain">ButtonPanel();</code></div><div class="line number44 index43 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"Test Button"</code><code class="java plain">);</code></div><div class="line number45 index44 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number46 index45 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(b);</code></div><div class="line number47 index46 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.pack();</code></div><div class="line number48 index47 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number49 index48 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number50 index49 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number51 index50 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">TestButton();</code></div><div class="line number52 index51 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number53 index52 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+</div>
+
+<p>
+上記のプログラムの3つのリスナークラス(Button1Listener, Button2Listener, Button3Listener)を
+先ほど説明した2通りの方法(getSource と setActionCommandを使う方法)で
+1つのクラスにまとめて，プログラムを書き直してください．
+ですので，解答のプログラムは2通り提出して下さい．
+</p>
+<pre class="ref">class ButtonPanel extends JPanel implements ActionListener{
+</pre>
+<p>
+で始まるように変更してください．
+</p>
+
+<p><input type="button" value="ヒントを表示" onclick="appear('hide5')"></p>
+<div id="hide5" class="hide">
+そうすると，
+<div><div id="highlighter_870109" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b1.addActionListener(bl1);</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b2.addActionListener(bl2);</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b3.addActionListener(bl3);</code></div><div class="line number4 index3 alt1"><code class="java plain">と</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">class</code> <code class="java plain">Button1Listener </code><code class="java keyword">implements</code> <code class="java plain">ActionListener {</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent e){ label.setText(</code><code class="java string">"1"</code><code class="java plain">);}</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">class</code> <code class="java plain">Button2Listener </code><code class="java keyword">implements</code> <code class="java plain">ActionListener {</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent e){ label.setText(</code><code class="java string">"2"</code><code class="java plain">);}</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">class</code> <code class="java plain">Button3Listener </code><code class="java keyword">implements</code> <code class="java plain">ActionListener {</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent e){ label.setText(</code><code class="java string">"3"</code><code class="java plain">);}</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>は</p>
+<div><div id="highlighter_315628" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b1.addActionListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b2.addActionListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b3.addActionListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div><div class="line number4 index3 alt1"><code class="java plain">と</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent e){ </code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">if</code> <code class="java plain">(e.getSource()==b1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ... Button </code><code class="java value">1</code><code class="java plain">に対する処理</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">else</code> <code class="java keyword">if</code> <code class="java plain">(e.getSource()==b2) ... Button </code><code class="java value">2</code><code class="java plain">に対する処理</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">else</code> <code class="java keyword">if</code> <code class="java plain">(e.getSource()==b3) ... Button </code><code class="java value">3</code><code class="java plain">に対する処理</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>になります．actionPerformedの中身を書いてみましょう．
+</p>
+<p>
+２番目の方法のヒント：getActionCommand()の戻り値とl.setText()に与える文字列が同じですね．
+</p>
+</div>
+</div>
+<br>
+
+<h3>Swingで独自の部品を作る方法</h3>
+<p>
+既存の部品のクラスを継承した新しい部品のクラスを定義することによって，
+新しい部品を作り出すことが出来ます．その場合は，基本的に，既存の部品を
+組合せることによって新しい部品を作り出すことになります．その場合，新しい部品のクラス
+のコンストラクターに部品の変更内容を記述します．例えば，練習問題２では，ButtonPanel
+という新しい部品をJPanelを継承することによって作り出していました．</p>
+
+<p>しかしながら，SwingのGUI部品の組合わせでは，折れ線グラフをグラフを表示すると
+か，マウスで絵が書けるといったような，SwingのGUI部品として提供されていな
+い機能を実現することは不可能です．そうした場合，自由に直線，円，点などを描画で
+きる
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics.html">
+java.awt.Graphics</a>クラスを使うことが必要になってきます．この
+Graphicsクラスを使って，GUI画面に自由に描画することによって，新しいGUI部
+品を作り出すことが可能となります．
+</p>
+<p>
+このGraphicsクラスを用いて，自分で独自の部品を作
+る場合には，通常は，JPanelを継承したクラスを新しい部品の
+クラスとして定義し，
+その中に描画することによって新しい部品を作ります．
+</p>
+
+<p class="sub">【Graphics2Dクラスについて】
+Graphicsクラスよりさらに高機能なクラスとして，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics2D.html">
+java.awt.Graphics2D</a> クラスがあります．こちらを利用すると，線のギザギザを目立たなく
+するアンチエイリアシングや，図形の回転などGraphicsクラスにはない機能が利用できますので，
+興味のある人は利用してみてください．</p>
+
+<p>
+Swingでは，再描画が必要になると，部品のpaintComponentメソッドが呼び出
+されるという決まりになっています．そこで，paintComponentメソッドを再定
+義して，自分で作る部品の外観を描画します．その場合，通常は，再定義する
+paintComponentメソッド内で，super.paintComponent()を用いて上位クラスの
+paintComponentを呼び出します．
+<!--(ただし，SwingのGUI部品をaddした
+だけの場合は，それぞれの部品のpaintComponentが自動的に呼び出されるので，
+再定義は不要．)--> </p>
+
+ <p>
+再描画が必要になる場合には二通りの場合があります．
+</p>
+<ul>
+  <li>プログラムのユーザがウィンドウ操作を行なった結果，再描画が必要になる場合．
+      この場合は，自動的にpaintComponentが呼び出される．例えば，
+      <ul>
+	<li>他のウィンドウを動かしたために，その下に隠れていた部品が表に現れた場合
+	</li><li>アイコン化していたウィンドウを元に戻したために部品が現れた場合
+	</li><li>プログラムを起動して最初にウィンドウが表示された時に部品が現れた場合
+      </li></ul>
+      など．
+  </li><li>プログラムの中で何らかの状態が変化し，それに伴って，自分で作った部品の外観を変化させる必要が生じて，
+      再描画が必要になる場合．この場合は，自動的にpaintComponentは呼び出されないので，
+      プログラムの中で再描画を呼び出さなければならない．再描画を呼び出す場合には，paintComponentを直接呼び出すのではなく，repaintというメソッドを呼び出す決まりになっている．
+      そうすると，paintComponent が呼び出される．
+</li></ul>
+<p>
+以上をまとめると次のようになります．</p>
+<ul>
+  <li>
+  <a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JPanel.html"> JPanel </a>
+ を継承する．
+  </li><li> paintComponentメソッドを再定義し，自分を完全に描画する．通常は，上位クラスのpaintComponentも呼び出す．
+  </li><li> 描画内容が変化したらrepaintを呼び出す．
+      （paintを直接は呼び出さないというのが流儀）
+<!--  <li> 部品の位置や大きさを変更したらinvalidateを呼び出す．-->
+</li></ul>
+
+<p>
+では，まず，最も簡単な部品として，真ん中にオレンジ色の四角形を書くだけの部品を作ってみましょう．
+サンプルコードは以下のようになります．
+</p>
+<div><div id="highlighter_758050" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2">&nbsp;</div><div class="line number4 index3 alt1"><code class="java keyword">class</code> <code class="java plain">RectPanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel {</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">paintComponent(Graphics g) {</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">super</code><code class="java plain">.paintComponent(g);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.setColor(Color.ORANGE);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.fillRect(</code><code class="java value">150</code><code class="java plain">,</code><code class="java value">150</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number10 index9 alt1"><code class="java plain">}</code></div><div class="line number11 index10 alt2"><code class="java keyword">class</code> <code class="java plain">RectFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">RectFrame(){</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"RectFrame"</code><code class="java plain">);</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">500</code><code class="java plain">,</code><code class="java value">500</code><code class="java plain">);</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(</code><code class="java keyword">new</code> <code class="java plain">RectPanel());</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number18 index17 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number19 index18 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number20 index19 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">RectFrame();</code></div><div class="line number21 index20 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number22 index21 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+ここでは，JPanelを継承した，RectPanelという新しいクラスを
+作っています．RectPanelでは，メソッドは１つだけです．
+JPanelのpaintComponentメソッドを再定義(オーバライド)しています．
+JPanelの標準のpaintComponentは，背景色で塗りつぶすだけでしたが，
+オーバライドして四角形を描画するように変更しています．
+</p>
+<div><div id="highlighter_45943" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number5 index0 alt2">5</div><div class="line number6 index1 alt1">6</div><div class="line number7 index2 alt2">7</div><div class="line number8 index3 alt1">8</div><div class="line number9 index4 alt2">9</div></td><td class="code"><div class="container"><div class="line number5 index0 alt2"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">paintComponent(Graphics g) {</code></div><div class="line number6 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">super</code><code class="java plain">.paintComponent(g);</code></div><div class="line number7 index2 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">g.setColor(Color.ORANGE);</code></div><div class="line number8 index3 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">g.fillRect(</code><code class="java value">150</code><code class="java plain">,</code><code class="java value">150</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number9 index4 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+paintComponentは，ユーザが直接呼び出すメソッドではなく，イベント処理のactionPerformedやmousePressedメソッドのように，
+ライブラリ側から自動的に呼び出されるメソッドです．ですので，上記の様に
+引数は Graphics g というように決まっています．paintComponentは再描画が
+必要な時にライブラリ側から自動的に呼び出されます．引数の 
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics.html">
+Graphics クラス</a>
+のオブジェクトには，JPanelオブジェクトのグラフィックコンテキストと呼ばれ
+る描画対象オブジェクトの情報が入っていて，このGraphicsオブジェクトに対し
+て，Graphicsオブジェクトのメソッドを使って，図形を描画します．</p>
+<p>paintComponentの内部では，
+まず，super.paintComponent(g); で，親クラス，つまりJPanelの
+paintComponentを呼び出します．paintComponentをオーバライドした場合，
+通常はこのように親クラスの
+paintComponentをGraphicsオブジェクトgを引数として
+呼び出してやる必要があります．そうしないと，GUI部品が正しく描画されない
+場合がありますので，注意しましょう．
+</p>
+<p>
+次に,</p>
+<pre class="ref">    g.setColor(Color.ORANGE);
+</pre><p>
+で描画する色をオレンジに指定します．Color.ORANGEは，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Color.html">Color クラス</a>
+の中で定数として定義されています．他にもいろいろな色が定義されています．</p>
+<p></p><pre class="ref">    g.fillRect(150,150,200,200);
+</pre><p>
+は，四角形の描画命令です．
+引数は，JPanelの左上を(0,0)として，(x座標，y座標，四角形の横幅，四角形の縦の長さ)
+として指定します．くわしくは，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics.html#fillRect(int,%20int,%20int,%20int)">fillRectメソッド</a>をみてください．
+</p>
+
+<div class="rep">
+<h1>練習問題3
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(5,3)" style="font-size:large;">
+</h1>
+
+<p>RectPanelを改良して見ましょう．
+まず，四角形の色と大きさを両方変えて実行してみてください．
+(提出は1通りで構いません．画面のキャプチャはあってもなくてもどちらでも構いません．)
+</p>
+<p>
+次に，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics.html#fillRect(int,%20int,%20int,%20int)">flllRectメソッド</a>
+を
+drawOval, drawLine, drawRect, fillOval などの他の形を描画するメソッドに変更してみましょう．
+こちらは，画面のキャプチャも提出して下さい．
+</p>
+</div>
+<p><br>
+では，次に描画内容が変化するサンプルを見ていきましょう．
+このサンプルでは，マウスでクリックすると，
+そこに赤い小さな丸印を付ける，CirclePanelという新しい
+部品を作り出して，それを JFrameに張り付けています．
+</p><p>
+前のサンプルでは，一度図形が表示されると，その後表示
+内容が変化することは無いので，repaintメソッドは利用していませんが，
+実行中に表示内容が変化しますので，
+こちらのサンプルではrepaintメソッドを利用します．
+まず，実際に実行してみましょう．
+</p>
+<div><div id="highlighter_157623" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div><div class="line number24 index23 alt1">24</div><div class="line number25 index24 alt2">25</div><div class="line number26 index25 alt1">26</div><div class="line number27 index26 alt2">27</div><div class="line number28 index27 alt1">28</div><div class="line number29 index28 alt2">29</div><div class="line number30 index29 alt1">30</div><div class="line number31 index30 alt2">31</div><div class="line number32 index31 alt1">32</div><div class="line number33 index32 alt2">33</div><div class="line number34 index33 alt1">34</div><div class="line number35 index34 alt2">35</div><div class="line number36 index35 alt1">36</div><div class="line number37 index36 alt2">37</div><div class="line number38 index37 alt1">38</div><div class="line number39 index38 alt2">39</div><div class="line number40 index39 alt1">40</div><div class="line number41 index40 alt2">41</div><div class="line number42 index41 alt1">42</div><div class="line number43 index42 alt2">43</div><div class="line number44 index43 alt1">44</div><div class="line number45 index44 alt2">45</div><div class="line number46 index45 alt1">46</div><div class="line number47 index46 alt2">47</div><div class="line number48 index47 alt1">48</div><div class="line number49 index48 alt2">49</div><div class="line number50 index49 alt1">50</div><div class="line number51 index50 alt2">51</div><div class="line number52 index51 alt1">52</div><div class="line number53 index52 alt2">53</div><div class="line number54 index53 alt1">54</div><div class="line number55 index54 alt2">55</div><div class="line number56 index55 alt1">56</div><div class="line number57 index56 alt2">57</div><div class="line number58 index57 alt1">58</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2"><code class="java keyword">import</code> <code class="java plain">java.awt.event.*;</code></div><div class="line number4 index3 alt1">&nbsp;</div><div class="line number5 index4 alt2"><code class="java keyword">class</code> <code class="java plain">CirclePanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel </code><code class="java keyword">implements</code> <code class="java plain">MouseListener {</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java keyword">int</code> <code class="java plain">radius =</code><code class="java value">5</code><code class="java plain">;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 円の半径</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">Color color=Color.red; </code><code class="java comments">// 円の色</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java keyword">int</code>&nbsp;&nbsp; <code class="java plain">x[],y[],r[];&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// すべての丸の位置と半径を記録する位置を配列</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">Color c[];　　　　　　 </code><code class="java comments">// 丸の色を記録するColorクラス型の配列</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java keyword">int</code>&nbsp;&nbsp; <code class="java plain">num=</code><code class="java value">0</code><code class="java plain">;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 今まで記録した丸の数</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">final</code> <code class="java keyword">static</code> <code class="java keyword">int</code> <code class="java plain">MAX=</code><code class="java value">5000</code><code class="java plain">;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 記録できる丸の最大数 (定数)</code></div><div class="line number12 index11 alt1">&nbsp;</div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">CirclePanel(){</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">x=</code><code class="java keyword">new</code> <code class="java keyword">int</code><code class="java plain">[MAX];</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">y=</code><code class="java keyword">new</code> <code class="java keyword">int</code><code class="java plain">[MAX];</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">r=</code><code class="java keyword">new</code> <code class="java keyword">int</code><code class="java plain">[MAX];</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">c=</code><code class="java keyword">new</code> <code class="java plain">Color[MAX];</code></div><div class="line number18 index17 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.addMouseListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div><div class="line number19 index18 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number20 index19 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">paintComponent(Graphics g) {</code></div><div class="line number21 index20 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">super</code><code class="java plain">.paintComponent(g);</code></div><div class="line number22 index21 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">for</code><code class="java plain">(</code><code class="java keyword">int</code> <code class="java plain">i=</code><code class="java value">0</code><code class="java plain">;i&lt;num;i++){</code></div><div class="line number23 index22 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.setColor(c[i]);</code></div><div class="line number24 index23 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.fillOval(x[i]-r[i],y[i]-r[i],r[i]*</code><code class="java value">2</code><code class="java plain">,r[i]*</code><code class="java value">2</code><code class="java plain">);</code></div><div class="line number25 index24 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number26 index25 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number27 index26 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java keyword">void</code> <code class="java plain">addCircle(</code><code class="java keyword">int</code> <code class="java plain">x0,</code><code class="java keyword">int</code> <code class="java plain">y0){</code></div><div class="line number28 index27 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">if</code> <code class="java plain">(num&gt;=MAX) </code><code class="java keyword">return</code><code class="java plain">; </code></div><div class="line number29 index28 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">x[num]=x0; y[num]=y0;</code></div><div class="line number30 index29 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">r[num]=radius; c[num]=color;</code></div><div class="line number31 index30 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">num++;</code></div><div class="line number32 index31 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.repaint();</code></div><div class="line number33 index32 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number34 index33 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>&nbsp;</div><div class="line number35 index34 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mousePressed(MouseEvent e) {</code></div><div class="line number36 index35 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">addCircle(e.getX(),e.getY());</code></div><div class="line number37 index36 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number38 index37 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mouseClicked(MouseEvent e) { }</code></div><div class="line number39 index38 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mouseReleased(MouseEvent e){ }</code></div><div class="line number40 index39 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mouseEntered(MouseEvent e) { }</code></div><div class="line number41 index40 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mouseExited(MouseEvent e)&nbsp; { }</code></div><div class="line number42 index41 alt1"><code class="java plain">}</code></div><div class="line number43 index42 alt2">&nbsp;</div><div class="line number44 index43 alt1"><code class="java keyword">class</code> <code class="java plain">CircleFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number45 index44 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">CirclePanel panel;</code></div><div class="line number46 index45 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">CircleFrame(){</code></div><div class="line number47 index46 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"CircleFrame"</code><code class="java plain">);</code></div><div class="line number48 index47 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">500</code><code class="java plain">,</code><code class="java value">500</code><code class="java plain">);</code></div><div class="line number49 index48 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">panel=</code><code class="java keyword">new</code> <code class="java plain">CirclePanel();</code></div><div class="line number50 index49 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(panel);</code></div><div class="line number51 index50 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number52 index51 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number53 index52 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number54 index53 alt1">&nbsp;</div><div class="line number55 index54 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number56 index55 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">CircleFrame();&nbsp; </code></div><div class="line number57 index56 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number58 index57 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+
+<p>
+サンプルプログラムは２つのクラスからなっています．
+JPanelを継承して，マウスクリックに反応して赤丸を打つ新しい部品である
+CirclePanelクラス，そして，GUIではお馴染の JFrameを継承したCircleFrameクラスです．
+CircleFrameクラスは第3回目に何度も説明した?????Frameと同じですので，ここでは詳細な説明は
+省略します．50行目で，新しい部品のCirclePanelを通常のSwingの部品と同様に
+addメソッドでJFrameに張り付けています．</p>
+<div><div id="highlighter_538534" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number5 index0 alt2">5</div></td><td class="code"><div class="container"><div class="line number5 index0 alt2"><code class="java keyword">class</code> <code class="java plain">CirclePanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel </code><code class="java keyword">implements</code> <code class="java plain">MouseListener {</code></div></div></td></tr></tbody></table></div></div>
+<div><div id="highlighter_295986" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number44 index0 alt1">44</div><div class="line number45 index1 alt2">45</div><div class="line number46 index2 alt1">46</div><div class="line number47 index3 alt2">47</div><div class="line number48 index4 alt1">48</div><div class="line number49 index5 alt2">49</div><div class="line number50 index6 alt1">50</div><div class="line number51 index7 alt2">51</div><div class="line number52 index8 alt1">52</div><div class="line number53 index9 alt2">53</div></td><td class="code"><div class="container"><div class="line number44 index0 alt1"><code class="java keyword">class</code> <code class="java plain">CircleFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number45 index1 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">CirclePanel panel;</code></div><div class="line number46 index2 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">CircleFrame(){</code></div><div class="line number47 index3 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"CircleFrame"</code><code class="java plain">);</code></div><div class="line number48 index4 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">500</code><code class="java plain">,</code><code class="java value">500</code><code class="java plain">);</code></div><div class="line number49 index5 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">panel=</code><code class="java keyword">new</code> <code class="java plain">CirclePanel();</code></div><div class="line number50 index6 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(panel);</code></div><div class="line number51 index7 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number52 index8 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number53 index9 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+
+</p><h3>マウスイベント処理</h3>
+<div><div id="highlighter_119147" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number5 index0 alt2">5</div></td><td class="code"><div class="container"><div class="line number5 index0 alt2"><code class="java keyword">class</code> <code class="java plain">CirclePanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel </code><code class="java keyword">implements</code> <code class="java plain">MouseListener {</code></div></div></td></tr></tbody></table></div></div><p>
+と書いてあるように，
+マウスが押されたかどうかは，ボタンの時のActionListenerの代わりに，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/event/MouseListener.html">MouseListenerインタフェース</a>を利用します．MouseListenerインタフェースには以下の5つのメソッドが
+定義されていますが，ここでは マウスが押された時に呼ばれる mousePressedメ
+ソッドのみを利用します．Interfaceなので５つすべて実装する必要があるので，
+mousePressed以外は { } として中身のないメソッドとしておきます．</p>
+<p>
+マウスの座標値は，MouseEvent オブジェクトのgetX(), getY()メソッドで取得
+可能です．この値を引数にして，CirclePanel内のaddCircleメソッドを呼び出し
+て，赤丸の描画を行います．</p>
+
+<div><div id="highlighter_462386" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number35 index0 alt2">35</div><div class="line number36 index1 alt1">36</div><div class="line number37 index2 alt2">37</div><div class="line number38 index3 alt1">38</div><div class="line number39 index4 alt2">39</div><div class="line number40 index5 alt1">40</div><div class="line number41 index6 alt2">41</div><div class="line number42 index7 alt1">42</div></td><td class="code"><div class="container"><div class="line number35 index0 alt2"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mousePressed(MouseEvent e) {</code></div><div class="line number36 index1 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">addCircle(e.getX(),e.getY());</code></div><div class="line number37 index2 alt2"><code class="java plain">}</code></div><div class="line number38 index3 alt1"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mouseClicked(MouseEvent e) { }</code></div><div class="line number39 index4 alt2"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mouseReleased(MouseEvent e){ }</code></div><div class="line number40 index5 alt1"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mouseEntered(MouseEvent e) { }</code></div><div class="line number41 index6 alt2"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">mouseExited(MouseEvent e)&nbsp; { }</code></div><div class="line number42 index7 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+
+<h3>初期設定とコンストラクタ</h3>
+
+<div><div id="highlighter_594700" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number5 index0 alt2">5</div><div class="line number6 index1 alt1">6</div><div class="line number7 index2 alt2">7</div><div class="line number8 index3 alt1">8</div><div class="line number9 index4 alt2">9</div><div class="line number10 index5 alt1">10</div><div class="line number11 index6 alt2">11</div><div class="line number12 index7 alt1">12</div><div class="line number13 index8 alt2">13</div><div class="line number14 index9 alt1">14</div><div class="line number15 index10 alt2">15</div><div class="line number16 index11 alt1">16</div><div class="line number17 index12 alt2">17</div><div class="line number18 index13 alt1">18</div><div class="line number19 index14 alt2">19</div></td><td class="code"><div class="container"><div class="line number5 index0 alt2"><code class="java keyword">class</code> <code class="java plain">CirclePanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel </code><code class="java keyword">implements</code> <code class="java plain">MouseListener {</code></div><div class="line number6 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java keyword">int</code> <code class="java plain">radius =</code><code class="java value">5</code><code class="java plain">;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 円の半径</code></div><div class="line number7 index2 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">Color color=Color.red; </code><code class="java comments">// 円の色</code></div><div class="line number8 index3 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java keyword">int</code>&nbsp;&nbsp; <code class="java plain">x[],y[],r[];&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// すべての丸の位置と半径を記録する位置を配列</code></div><div class="line number9 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">Color c[];　　　　　　 </code><code class="java comments">// 丸の色を記録するColorクラス型の配列</code></div><div class="line number10 index5 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java keyword">int</code>&nbsp;&nbsp; <code class="java plain">num=</code><code class="java value">0</code><code class="java plain">;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 今まで記録した丸の数</code></div><div class="line number11 index6 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">final</code> <code class="java keyword">static</code> <code class="java keyword">int</code> <code class="java plain">MAX=</code><code class="java value">5000</code><code class="java plain">;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 記録できる丸の最大数 (定数)</code></div><div class="line number12 index7 alt1">&nbsp;</div><div class="line number13 index8 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">CirclePanel(){</code></div><div class="line number14 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">x=</code><code class="java keyword">new</code> <code class="java keyword">int</code><code class="java plain">[MAX];</code></div><div class="line number15 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">y=</code><code class="java keyword">new</code> <code class="java keyword">int</code><code class="java plain">[MAX];</code></div><div class="line number16 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">r=</code><code class="java keyword">new</code> <code class="java keyword">int</code><code class="java plain">[MAX];</code></div><div class="line number17 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">c=</code><code class="java keyword">new</code> <code class="java plain">Color[MAX];</code></div><div class="line number18 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.addMouseListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div><div class="line number19 index14 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>次に CirclePanelのフィールドと，コンストラクタを見てみましょう．
+フィールドには，円の半径の変数，円の色の変数，すべての赤丸の位置を記録する配列，
+今まで記録した赤丸の数の変数が用意されています．色は，
+awtの<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Color.html">
+Colorクラス</a>の定数によって表現します．
+</p>
+<p>
+ここで，重要なのは，描画した赤丸をすべて「再描画」できるように，配列に
+描画する座標を記録しておくことです．新しい部品を作った場合は，必ず
+「再描画」可能（つまり，画面が再現可能）になるように，すべての描画した
+情報を記録しておく必要があります．
+</p>
+<p>
+なお，11行目の final static int は整数の定数の定義で，
+記録できる丸の最大数をMAXという名前の定数で定義しています．
+6〜10行目の変数は「インスタンス変数」ですが，この11行目の
+変数のみはstaticがついていますので，クラス全体(つまりCirclePanel型のすべ
+てのオブジェクト)で共通な変数
+となります．ですので，「クラス変数」と呼ばれます．
+</p>
+<p>
+コンストラクタでは，配列の初期化，MouseListener オブジェクトの
+JPanelへの登録を行っています．CirclePanaleは MouseListenerインタフェース
+を実装して，JPanelを継承してますので，両方のオブジェクトの性質を兼ね備え
+ています．ですので，this.addMouseListener(this); として，JPanelにMouseListener
+オブジェクトを登録します．これがないと，マウスを押しても何も反応が起きま
+せんので，忘れないように注意しましょう．</p>
+
+<h3>PaintComponent</h3>
+
+<div><div id="highlighter_980995" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number20 index0 alt1">20</div><div class="line number21 index1 alt2">21</div><div class="line number22 index2 alt1">22</div><div class="line number23 index3 alt2">23</div><div class="line number24 index4 alt1">24</div><div class="line number25 index5 alt2">25</div><div class="line number26 index6 alt1">26</div></td><td class="code"><div class="container"><div class="line number20 index0 alt1"><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">paintComponent(Graphics g) {</code></div><div class="line number21 index1 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">super</code><code class="java plain">.paintComponent(g);</code></div><div class="line number22 index2 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">for</code><code class="java plain">(</code><code class="java keyword">int</code> <code class="java plain">i=</code><code class="java value">0</code><code class="java plain">;i&lt;num;i++){</code></div><div class="line number23 index3 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.setColor(c[i]);</code></div><div class="line number24 index4 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">g.fillOval(x[i]-r[i],y[i]-r[i],r[i]*</code><code class="java value">2</code><code class="java plain">,r[i]*</code><code class="java value">2</code><code class="java plain">);</code></div><div class="line number25 index5 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number26 index6 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+続いて，paintComponentです．paintComponentは，ユーザが直接呼び出すメソッ
+ドではなく，イベント処理のactionPerformedやmousePressedメソッドのように，
+ライブラリ側から自動的に呼び出されるメソッドです．ですので，16行目の様に
+引数は Graphics g というように決まっています．paintComponentは再描画が
+必要な時にライブラリ側から自動的に呼び出されます．引数の 
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics.html">
+Graphics クラス</a>
+のオブジェクトには，JPanelオブジェクトのグラフィックコンテキストと呼ばれ
+る描画対象オブジェクトの情報が入っていて，このGraphicsオブジェクトに対し
+て，Graphicsオブジェクトのメソッドを使って，図形を描画します．</p>
+<p>
+まず，21行目では，上位クラスのpaintComponentを呼び出しています．</p><p>
+次に，for文を使って，すべての丸を繰り返し描画しています．
+23行目で丸の色をセットして，24行目の
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Graphics.html#fillOval(int,%20int,%20int,%20int)">fillOvalメソッド</a>で円を外接する四角形を指定することによって，描画しています．
+クリックした位置を中心とする円を描画したいので，始点を
+(x[i]-r[i],y[i]-r[i]) として，横幅・縦幅(つまり，直径)をr[i]*2と指定して
+います．これを丸の数numだけ繰り返し実行します．
+</p>
+
+<h3>addCircle</h3>
+<div><div id="highlighter_566628" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number27 index0 alt2">27</div><div class="line number28 index1 alt1">28</div><div class="line number29 index2 alt2">29</div><div class="line number30 index3 alt1">30</div><div class="line number31 index4 alt2">31</div><div class="line number32 index5 alt1">32</div><div class="line number33 index6 alt2">33</div></td><td class="code"><div class="container"><div class="line number27 index0 alt2"><code class="java keyword">private</code> <code class="java keyword">void</code> <code class="java plain">addCircle(</code><code class="java keyword">int</code> <code class="java plain">x0,</code><code class="java keyword">int</code> <code class="java plain">y0){</code></div><div class="line number28 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">if</code> <code class="java plain">(num&gt;=MAX) </code><code class="java keyword">return</code><code class="java plain">;</code></div><div class="line number29 index2 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">x[num]=x0; y[num]=y0;</code></div><div class="line number30 index3 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">r[num]=radius; c[num]=color;</code></div><div class="line number31 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">num++;</code></div><div class="line number32 index5 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.repaint();</code></div><div class="line number33 index6 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>最後になりましたが，マウスが押されたときのイベント処理メソッド
+   mousePressから呼び出される addCircleについて説明します．
+   28行目では座標を記録する配列の個数がMAX個なので，すでにMAX個以上記録されて
+   いるときはこれ以上，丸を記録しません．29行目で，配列に円の中心位置を記録．  
+   30行目で半径と色を記録します．31行目で円の個数を1個増加させます．</p>
+<p>最後に32行目で，this.repaint();を呼び出しています．これを呼び出すこと
+   によって，JPanelが再描画されてます．実際には，paintComponentが呼び出
+   されることになります．直接，描画命令を呼ぶのではなく，repaint で
+   paintComponentを呼び出すことによって，間接的に描画を呼び出しています．
+  これが，Swingでの，自由図形の描画の流儀です．</p>
+
+<p>以上で，CircleFrameの説明が終わりました．さあこれから，これを
+CombiPanelに張り付けて，色の変更と，円だけでなくて，四角も書けるように
+しましょう．</p>
+
+<!------------------------------------------------->
+<div class="rep">
+<h1>練習問題4
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(5,4)" style="font-size:large;">
+</h1>
+<p>
+CirclePanelを拡張しましょう．
+まずは，色を赤以外の色に変更できるようにしましょう．
+さらに，円の大きさも変えられるようにしましょう．
+まず，</p>
+<div><div id="highlighter_379479" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number6 index0 alt1">6</div><div class="line number7 index1 alt2">7</div></td><td class="code"><div class="container"><div class="line number6 index0 alt1"><code class="java keyword">private</code> <code class="java keyword">int</code> <code class="java plain">radius =</code><code class="java value">5</code><code class="java plain">;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 円の半径</code></div><div class="line number7 index1 alt2"><code class="java keyword">private</code> <code class="java plain">Color color=Color.red; </code><code class="java comments">// 円の色</code></div></div></td></tr></tbody></table></div></div>
+<p>
+の値を変更する void setRadius(int r)  メソッド，void setPanelColor(Color c) メソッドを
+CirclePanelクラス に追加して下さい．
+</p>
+<p>
+次にCombiFrameのサンプルコードを参考に CircleFrame (CirclePanelではないので注意して下さい．)
+の左右に色選択ボタン，半径選択ボタンを追加しましょう．とりあえず，色は3色，半径は
+5と10の2通りで構いません．
+なお，半径はボタンでなくても，JTextField で直接半径を入力できるようにしても
+構いません．(JTextFieldの使い方は，第3回目の発展課題に説明があります．)
+</p>
+<p>
+練習問題2を参考にそれぞれのボタンを処理可能な actionPerformedを
+実装しましょう．actionPerformedは，CircleFrameに追加します．
+CircleFrame に以下のようにActionListenerをimplementしてさせて下さい．
+</p>
+<pre class="ref">class CircleFrame extends JFrame implements ActionListener{
+</pre><p>
+actionPerformedの中では，setRadius や
+setPanelColorを呼び出して下さい．たとえば，黄色ボタンが押された時には，
+</p>
+<pre class="ref">   panel.setPanelColor(Color.YELLOW);
+</pre><p>
+を実行すればよいでしょう．あと，忘れずに，各ボタンについて，
+</p><pre class="ref">   button1.addActionListener(this);
+</pre><p>
+を実行して下さい．これがないとボタンを押しても反応が起こりません．
+</p>
+<p>以上まとめると，以下の作業をしてください．
+</p><ul>
+<li>CirclePanelクラスへのsetRadius, setPanelColorメソッドの追加
+</li><li>CircleFrameへのボタンの追加
+</li><li>CircleFrameクラスへのボタン処理のactionPerformed メソッドの追加
+</li><li>各ボタンに対して，addActionListenerを実行．
+</li></ul>
+<p>
+【発展課題】色の種類や円の大きさの種類を増やしてみましょう．
+</p>
+</div>
+<!------------------------------------------------->
+<div class="rep">
+<h1>練習問題5
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(5,5)" style="font-size:large;">
+</h1>
+<p>
+では，つぎにCirclePanelの動作を少し変更してみましょう．
+今までは，クリックする度に赤丸を描画していましたが，
+これでは絵を書こうとすると何度もクリックしなくてはいけなくて
+右手の指が疲れてきてしまいます．
+そこで，マウスをドラッグすると連続的に点を描画できるようにしてみましょう．
+</p>
+<p>
+ドラッグのイベント処理は，MouseActionListenerではなくて，別のインタフェースの
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/event/MouseMotionListener.html">
+MouseMotionListenerインタフェース</a>を利用します．
+MouseMotionListenerインタフェースにはmouseDraggedとmouseMovedの2つのメソッドが書かれています．
+</p><p>
+ここでは，mouseDraggedのイベントが起こった時の処理を
+mousePressedと全く同じように行います．</p><p>
+</p><pre class="ref">    public void mouseDragged(MouseEvent e) { /* mousePressed と同じ処理 */ }
+    public void mouseMoved(MouseEvent e) { }
+</pre>
+<p>そしてさらに5行目に MouseMotionListenerを追加します．
+</p><pre class="ref">     5  class CirclePanel extends JPanel implements MouseListener,MouseMotionListener {
+</pre>
+<p>さらに18行目の後に addMouseMotionLister を忘れずに追加しましょう．
+これがないとドラッグイベントを処理することができません．</p>
+<pre class="ref">    　　this.addMouseMotionListener(this);
+</pre>
+<p>
+【発展内容】
+なお，点を連続的に描画していますので，ドラッグしたままマウスを高速に
+動かすと，点が飛び飛びになってしまいます．それが嫌な場合は，
+ドラッグ中に点と点の間が一定以上(円の直径以上など)空いたら点を線形補完して描画
+し，連続する点が途切れないようにするという手もあります．
+他にも，drawLineで直線を描画する手もあります．その場合，
+連続的に線を描画することになります．ただし，線の太さは指定できないので，
+１ピクセルより太い線を引きたい場合はずらして数回，線を引くなど，工夫が必要です．
+</p>
+</div>
+<hr>
+<!------------------------------------------------->
+<div class="rep">
+<h1>練習問題6 (発展課題，任意提出)
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(5,6)" style="font-size:large;">
+</h1>
+<p class="sub">
+(発展問題では，あえて簡単なヒントしか出しませんので，あとは各自，
+Webやオンラインマニュアルや本などで調べてみてください．
+GUI部品の使い方を自力で調べて，実際に使えるようになることは，
+プログラミングにおいては大変重要な能力の一つです．ですので，
+授業ではすべてのGUI部品を一つずつ説明することはしません．
+Web上にはサンプルコードがたくさんあるので参考にしましょう．
+GUI部品の使い方を自力で調べられるようになれば，
+様々なGUI部品を組み合わせて自由なGUIをデザインすることが
+できるようになるでしょう．
+<br>
+もし，どうしても分からない場合は，TAに質問するか，
+<a href="https://mm.cs.uec.ac.jp/pro/trouble.html">質問アドレス</a>
+を利用して下さい．)
+</p>
+<p>
+HTMLファイルで背景色を指定する場合には，
+</p><pre class="ref">&lt;body bgcolor="#ffffff"&gt;
+</pre><p>
+のように，赤，緑，青の値を16進でそれぞれ2桁ずつ，合計6桁で指定します．
+この色の指定をサポートするツール
+ColorChooser を作りましょう．
+</p><p>
+具体的には次のようなツールを考えます．
+</p>
+<ul>
+  <li>スライダー（もしくはスクロールバー）を3本用意し，赤，緑，青に対応させます．
+  </li><li>スライダー（もしくはスクロールバー）を動かすと，赤，緑，青の値を0から255まで変化させることができます．
+  </li><li>赤，緑，青の値を変化させると，
+      それに応じて，表示される色と16進で表示される赤，緑，青の値が変化します．
+</li></ul>
+<p></p>
+<p>以下，このプログラムを作るのに必要になることを説明します．
+</p><p>
+Swingでは，色はAWTの
+  <a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Color.html">
+Colorクラス</a>のオブジェクトを利用して表します．
+</p><p>
+Colorオブジェクトは，赤，緑，青の3原色の強さを
+0から255の整数で指定して作ります．
+例えば，赤を表すColorオブジェクトは，</p>
+<pre class="ref">Color red = new Color(255,0,0);
+</pre><p>
+で作ります．
+コンストラクタの引数は，赤，緑，青の順です．</p>
+<p>
+また，いくつかの代表的な色については，
+すでに定数としてColorオブジェクトが用意されています．
+の先頭の方のField Summaryというところにリストアップされている色です．
+これらの色は，Colorクラスのクラス変数に代入されているので，
+クラス名とクラス変数名を指定して，次のようにして使うことができます．</p>
+<pre class="ref">Color c = Color.pink;
+</pre>
+<p>
+さて，いろいろな色を表示するPanelを次のように作ってみました．</p>
+<div><div id="highlighter_890900" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">class</code> <code class="java plain">ColorPanel </code><code class="java keyword">extends</code> <code class="java plain">JPanel {</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">ColorPanel() {</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">(Color.white);</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">ColorPanel(Color c) {</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">setColor(c);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">setPreferredSize(</code><code class="java keyword">new</code> <code class="java plain">Dimension(</code><code class="java value">200</code><code class="java plain">,</code><code class="java value">150</code><code class="java plain">));</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">setColor(Color c) {</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">setBackground(c);</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">Color getColor() {</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">return</code> <code class="java plain">getBackground();</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number15 index14 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div><p>
+ColorPanelは，
+  <a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JSlider.html">
+JPanel</a>を継承して作ってあります．
+指定された色を背景色にしています．</p>
+<p>
+このColorPanelを次のように使ってみます．</p>
+<div><div id="highlighter_598874" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.event.*;</code></div><div class="line number3 index2 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number4 index3 alt1">&nbsp;</div><div class="line number5 index4 alt2"><code class="java keyword">class</code> <code class="java plain">ColorFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">ColorFrame(){</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">Color initColor = Color.pink;</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">ColorPanel c = </code><code class="java keyword">new</code> <code class="java plain">ColorPanel(initColor);</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"TestFrame"</code><code class="java plain">);</code></div><div class="line number10 index9 alt1">&nbsp;</div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(c,BorderLayout.CENTER);</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.pack();</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">ColorFrame();</code></div><div class="line number18 index17 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number19 index18 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div><p>
+これを実行すると，ピンクが表示されます．
+色の表示は，このColorPanelでできるでしょう．
+</p><p>
+16進の表示は，JTextFieldを使ってください．
+</p><p>
+残るはスライダー（またはスクロールバー）ですが，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JSlider.html">
+JSlider</a>
+という部品を使います．
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JScrollBar.html">
+スクロールバー(JScrollBar)</a>もありますので，こちらを使ってもかまいません．
+</p><p>
+スライダーを動かすと，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/event/ChangeListener.html">
+ChangeListener</a>のstateChanged
+メソッドが呼び出されます．これは，swingであたらしく追加されたイベントなので，
+import javax.swing.event.*; をプログラムの最初に書く必要があります．
+</p>
+<p>ボタンやマウスのイベント処理と同様に，
+ChangeListenerインターフェイスをimplementsしたクラスを作り，
+そのオブジェクトをJSliberに登録します．
+そうすると，スライダーを動かした時に，
+stateChangedが呼び出されるので，
+そのメソッドの中で，現在のスライダーの位置に応じて，
+ColorPanelの色，および16進の表示を変更するようにします．
+現在の値，値のセットを行うには，それぞれ，getValue(), setValue()メソッドを利用します．
+</p><p>
+Scrollbarは，作るときに，最大値，最小値を指定できるので，
+赤，緑，青の値の範囲に合わせて，0から255に指定しておくと簡単です．</p>
+<div><div id="highlighter_610801" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/5.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java plain">JSlider sl=</code><code class="java keyword">new</code> <code class="java plain">JSlider(JSlider.HORIZONTAL,</code><code class="java value">0</code><code class="java plain">,</code><code class="java value">255</code><code class="java plain">,</code><code class="java value">0</code><code class="java plain">);</code></div><div class="line number2 index1 alt1"><code class="java plain">sl.setPaintTicks(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number3 index2 alt2"><code class="java plain">sl.setMajorTickSpacing(</code><code class="java value">50</code><code class="java plain">);</code></div><div class="line number4 index3 alt1"><code class="java plain">sl.setMinorTickSpacing(</code><code class="java value">10</code><code class="java plain">);</code></div><div class="line number5 index4 alt2"><code class="java plain">sl.setLabelTable(sl.createStandardLabels(</code><code class="java value">50</code><code class="java plain">));</code></div><div class="line number6 index5 alt1"><code class="java plain">sl.setPaintLabels(</code><code class="java keyword">true</code><code class="java plain">);</code></div></div></td></tr></tbody></table></div></div><p>
+とすれば10毎にしるし(tick)や50毎に数値ラベルを付けることができます．
+</p><p>
+部品をどのように配置するかなどのユーザインターフェイスのデザインは，
+自由に行なってください．
+例えば，
+<a href="https://mm.cs.uec.ac.jp/pro/text/ColorChooser20.gif">
+こんな感じ</a>や，
+<a href="https://mm.cs.uec.ac.jp/pro/text/ColorChooser21.gif">
+こんな感じ</a>です．
+レイアウトには，JPanelをうまく組み合わせてください．または，
+GridLayoutやGridBagLayoutでもかまいません．
+</p><p>
+ユーザインターフェイス以外にも，いろいろ機能を拡張したければ，
+自由に拡張してください．
+例えば，どのスライダーが赤，緑，青なのかわからないと不親切なので，
+少なくともred,green,blueというLabelくらいは付けてあげた方がよいでしょう．
+他にフォントの大きさを変えたりすると
+<a href="https://mm.cs.uec.ac.jp/pro/text/ColorChooser30.gif">
+こんな感じ</a>になります．他にも終了ボタンを付けたり，色を記憶しておく
+ボタンなどを付けるなど，余裕のある人は自由に拡張してください．</p>
+
+<p>当然ですが，
+ <a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JColorChooser.html">
+JColorChooserクラス</a>を<a href="https://mm.cs.uec.ac.jp/pro/text/ColorChooser1.gif">利用する</a>のは，NGです．</p>
+
+</div>
+
+<hr>
+<div class="rep">
+<h1>練習問題7 (自由課題，提出は任意)
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(5,7)" style="font-size:large;">
+</h1>
+<!--<P style="color:red; font-weight: bold;">【緊急アンケート】12/1金 に授業しても
+良いか、アンケートフォームの１行目で○か×で回答してください。</
+-->
+<p>
+今日の感想があれば書いて下さい．
+</p>
+</div>
+
+<hr><i>電気通信大学 学域I類 メディア情報学プログラム 4学期 プログラミング演習 資料<br>
+Last modified: Friday, 25-Oct-2024 14:12:06 JST</i><br>
+
+</body></html>

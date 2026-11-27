@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)https://mm.cs.uec.ac.jp/pro/text/3.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-2022-JP">
+<!-- (C)2011 K.Yanai (UEC) -->
+<meta name="robots" content="noindex,nofellow">
+
+<title>プログラミング演習 第3回目</title>
+<link rel="stylesheet" href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/oop.css" type="text/css">
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/ans.js"></script>
+
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/shCore.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/shBrushJava.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/shBrushCpp.js"></script>
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/shCore.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/shCoreDefault2.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/shThemeDefault2.css" rel="stylesheet" type="text/css">
+<script type="text/javascript">
+     SyntaxHighlighter.all()
+</script>
+
+</head>
+<body>
+<h1>プログラミング演習 (第3回目)</h1>
+
+<!--Java.lang.util.sort (comparator)-->
+
+<h2>SwingライブラリによるGUIプログラミング</h2>
+
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/text/3code.zip" style="font-size:x-large; font-weight: bold;">今日の全サンプルコード</a><br>
+右クリックでダウンロードして，
+</p>
+<pre class="ref">unzip 3code.zip
+cd 3
+./make_sample
+</pre>
+<p>
+で実行してみてください．
+コンパイルも，実行も全自動で行われます．
+</p>
+
+<h3>GUIプログラミング</h3>
+<p>
+前回はクラスとオブジェクトの説明で，C言語の時と同じ，文字だけの表示でし
+たが，今回はいよいよJavaで Graphical User Interface (GUI)を扱う方法について説明します．
+</p>
+
+<p><span class="b">Graphical User Interface (GUI)</span>とは，
+ウィンドウやボタンなどのように，画面に絵が表示され，
+それを使って操作を行なう仕組みのことです．
+皆さんが使っているWindowsなどのソフトは，すべてGUIプログラムですね．
+一方，javacコマンドのようなターミナルから実行して出力が文字だけの
+プログラムは，<span class="b">Character-based User Interface (CUI)プログラム</span>と呼ばれます．
+今までは，CUIプログラミングをずっと行なってきたということになります．
+<span class="b">さあ，ここからはGUIプログラミングです！</span>
+</p>
+<p>
+GUIのプログラムには，ボタン，スライダー，ラジオボタン，
+メニューバー，ツールバーなど様々な部品が使われます．
+それらのGUI部品を組み合わせていくことによって自由に
+画面を設計して，GUIプログラムを構築することが可能です．
+GUI部品の集めたものをツールキットと呼んでいます．
+なお，GUI部品は，自分で作ることも可能で，作り方についても次回以降説明し
+ます．まずは，すでに用意されている部品の使い方をマスターしましょう．
+</p>
+<p>
+JavaのGUIのツールキットにはいろいろなものがありますが，
+Javaに標準で付属しているGUIツールキットには，以下の２種類があります．
+</p>
+
+<ul>
+<li>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/package-summary.html">
+AWT (Abstract Window Toolkit)</a>
+</li><li>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/package-summary.html">Swing</a>
+</li></ul>
+
+<p class="sub">
+Java 8 から，<a href="https://docs.oracle.com/javase/jp/8/javafx/api/toc.htm">JavaFX</a>
+という新しい高機能なGUIツールキットが追加されましたが，Java 11からは
+標準ライブラリから除外されてしまいました．そのため，基本的な
+GUIツールキットの Swing の説明します．
+</p>
+
+<p>
+AWTは最初のJavaのバージョンである1.0から存在したツールキットです．
+一方，Swingはバージョン1.2になってから追加されたAWTを拡張したツールキッ
+トです．本演習では，Swingを主に使いますが，まず最初にAWTについても少しだけ触れて
+みます．
+なお，Javaの歴史は，<a href="http://ja.wikipedia.org/wiki/Java#.E3.83.90.E3.83.BC.E3.82.B8.E3.83.A7.E3.83.B3.E5.B1.A5.E6.AD.B4">Wikipedia</a>
+に詳しく書かれています．
+</p>
+
+<h3>AWTプログラミング</h3>
+<p>
+まず最初は昔からあるAWTの使い方をみてみましょう．
+</p>
+<p>
+AWTの一番基本的なプログラムは次のようになります．
+</p>
+<div><div id="highlighter_320790" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number2 index1 alt1">&nbsp;</div><div class="line number3 index2 alt2"><code class="java keyword">class</code> <code class="java plain">AWTFrame {</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">Frame f = </code><code class="java keyword">new</code> <code class="java plain">Frame(</code><code class="java string">"AWT Frame"</code><code class="java plain">);</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">f.setSize(</code><code class="java value">300</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">f.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number9 index8 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+タイトルが付いている独立したウィンドウを
+AWTではFrameと言っています．
+</p>
+<p>
+まず，
+</p>
+<pre class="ref">  Frame f = new Frame("AWT Frame");
+</pre>
+<p>
+で，<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Frame.html">Frame</a>
+オブジェクトを１つ作ります．
+Frameオブジェクトを作るときに指定した
+"AWT Frame"はウィンドウのタイトルに表示される文字列です．
+</p>
+<p>
+次に，作ったFrameオブジェクトのsetSizeというメソッドを呼び出します．
+</p>
+<pre class="ref">  f.setSize(300,200);
+</pre>
+<p>
+setSizeメソッドが呼び出されると，
+Frameオブジェクトは自分の大きさを
+引数で指定された大きさにします．
+ここでは，横300ピクセル，縦200ピクセルにしています．
+</p>
+<p>なお，setSizeはフレームの大きさだけを指定しているので，
+フレームは画面中のどこに表示されるか分かりません．一般的には
+左上に表示されることが多いと思います．setSizeの代わりに，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Window.html#setBounds%28int,%20int,%20int,%20int%29">setBounds</a>を用いると，画面中での表示位置も同時に指定できます．次の例では，
+画面上の左上を原点として(100,100)の位置を表示位置として，フレームのサイ
+ズを300x200にセットしています．
+</p><pre class="ref">  f.setBounds(100,100,300,200);
+</pre>
+<p>
+最後に，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Component.html#setVisible(boolean)">setVisibleメソッド</a>を引数にtrueを指定して呼び出すことに
+よって，
+Frameオブジェクトは，実際に画面にウィンドウを表示します．
+</p>
+<pre class="ref">  f.setVisible(true);
+</pre>
+<p><span class="b">
+このsetVisibleメソッドを
+呼び出さないと画面には何も表示されませんので注意してください．
+</span></p>
+<p>
+結局，上のプログラムを実行すると，画面にウィンドウが表示されます．
+</p>
+<p>
+実行してみると，通常のCUIのプログラムと違って，
+一度フレームが表示されると，プログラムの実行が終了しないで，
+そのままの状態になることに気づくと思います．フレームが表示された
+ということは setVisibleが実行されたので，main関数の中身がすべて
+実行されたのに終了しません．これは，GUIプログラムが入力待ち（イベント待
+ち）状態になっているからです．一般的にGUIプログラムでは，
+画面が表示されるとユーザの入力待ちとなります．
+</p>
+<p>
+このプログラムはフレームを表示しただけなので，フレームをクリックしても何
+も起こりません．ユーザの入力に対して，何か反応するプログラムを作っていく
+ことが，GUIプログラミングとなります．なお，このプログラムを終了するには，
+ターミナルで Ctrl+C を押して下さい．フレームの上部の×ボタンを押しても，
+フレームは消えますが，プログラム自体の実行は終了しません．
+</p>
+<p>
+なお，1行目はAWTのライブラリを利用ために必要な記述で忘れないようにしましょう．
+C言語での #include と同じ様なものであると，とりあえず理解しておいて構い
+ません．
+</p>
+
+<h3>Swingプログラミング</h3>
+<p>では，次により高機能のSwingを使ってみます．
+スライダーやツールバーなどGUI部品が大幅に追加され，
+さらにウィンドウの見た目を自由に変更できるなど，
+大幅に機能が強化されています．
+これ以降はAWTは使いませんので，以下のSwingの使い方の
+基本を覚えましょう．
+</p><p>
+同じ動作をするプログラムをSwingを使って実現すると次のようになります．
+</p>
+<div><div id="highlighter_939498" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2">&nbsp;</div><div class="line number4 index3 alt1"><code class="java keyword">class</code> <code class="java plain">SwingFrame {</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JFrame f = </code><code class="java keyword">new</code> <code class="java plain">JFrame(</code><code class="java string">"Swing Frame"</code><code class="java plain">);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">f.setSize(</code><code class="java value">300</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">f.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number10 index9 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+ほとんど同じです．違いは，1行目に</p>
+<pre class="ref">  import javax.swing.*;
+</pre>
+<p>
+が追加されたことと，FrameがJFrameに変わったことだけです．
+先ほど説明した setBoundsも同じように使えます．なお，
+importは必ず2行目にある，</p>
+<pre class="ref">  import java.awt.*;
+</pre>
+<p>
+も付けるようにして下さい．実はSwingは
+最初から作りなおしたのではなくAWTを拡張したものなので，
+SwingとAWTは完全に独立したものではなく，SwingはAWTの機能を利用してつくら
+れています．
+この2行のimport文は，Swingを使う場合に必ず必要と覚えてしまいましょう．
+</p>
+<p>
+Frameの代わりに
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JFrame.html">JFrame</a>を使います．
+Swingのすべての部品のクラス名は，Jで始まるように統一されています．
+例えば，AWTには，Label, Panelというクラス名の部品がありますが，
+Swingでは　JLabel, JPanel という名前になります．
+</p>
+
+<h3>実際のSwingプログラミング</h3>
+<p>
+先ほどは JFrameのオブジェクトを生成して，JFrameを画面上に表示してみまし
+た．しかしながら，実際のプログラミングでは，このようには記述せずに，
+JFrameを「継承」したクラスを作成して，利用することが一般的です．
+</p>
+<p>「継承」の詳しい説明は次回行いますが，簡単に説明すると，
+すでにあるクラスを元に新しいクラスを作る方法です．
+新しいクラスを作るときに，差分だけを記述すれば良くなります．
+</p>
+<p>
+JFrameクラスを「継承」したNewFrameクラスを定義するには次のようになります．
+</p>
+<pre class="ref">  class NewFrame extends JFrame {
+
+    /* 追加されたフィールド */  
+
+    public NewFrame(){
+      /* コンストラクタの中身 */
+    }
+
+    /* 追加されたメソッド */  
+
+  }
+</pre>
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JFrame.html">
+JFrame</a>を「継承」したこのNewFrameクラスは，
+JFrame のすべてのフィールドとメソッドを保持して，さ
+らに，追加されたフィールドと，追加されたメソッド，新たに記述されたコンスト
+ラクタをもつ新しいクラスとして定義されます．
+</p>
+
+<p>Swingによるプログラム開発では，JFrameを継承したクラスを用意して，
+それに新しいメソッドを追加して機能拡張して，利用することが一般的です．
+では，この「継承」を使って，先ほどのサンプルを書きなおしてみます．</p>
+
+<div><div id="highlighter_90307" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2">&nbsp;</div><div class="line number4 index3 alt1"><code class="java keyword">class</code> <code class="java plain">NewFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">NewFrame(){</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setTitle(</code><code class="java string">"NewFrame"</code><code class="java plain">);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">300</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number10 index9 alt1">&nbsp;</div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">NewFrame();&nbsp; </code><code class="java comments">// NewFrameオブジェクトを生成します．生成すると，</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java comments">// コンストラクタ内の処理が自動的に実行されます．</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number15 index14 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+先ほどは，main関数でJFrameオブジェクトを生成して，
+そのメソッドのsetSize, setVisibleを呼び出していたのですが，
+こちらの書き方では コンストラクタ内で，this.setsize(300,200);
+this.setVisible(true); と記述されています．このthisは，自分自身
+のこと，つまり，NewFrameの自身のオブジェクトを表します．
+</p>
+<p>
+じつは「継承」しているので，JFrameのメソッドは，NewFrameのメソッドでもあるので
+す．ですので，NewFrameクラス内のメソッドからは，thisをつけて
+JFrameのメソッドを呼び出すことが可能になっています．
+なお，this.setTitleはフレームの名前を設定するメソッドです．
+new JFrame(フレーム名文字列) で，JFrame生成時に同時に設定していたのを，
+メソッドで設定するようにしました．
+<!--(なお，この場合のthisは省略可能です．)-->
+<font color="red">(このあたりの詳しい話は，次回の説明を聞いてから理解すること言うことでか
+まいません．今日はとりあえず，GUIプログラミングを体験してみましょう．)</font>
+</p>
+<p>
+このようにコンストラクタに必要なことを書いておけば，
+NewFrameオブジェクトを生成するとコンストラクタ内の処理が自動的に
+実行されるので，main関数ではなんと，
+</p><pre class="ref">   new NewFrame();
+</pre>
+<p>
+の一行だけで済んでしまいます．NewFrameオブジェクトを生成しますが，
+その後，特に参照する必要がないので，変数に代入することもしません．
+</p>
+<p>
+このあとは，コンストラクタの中身を充実させて，色々な機能をもった
+リッチなNewFrameにして行きましょう！
+</p>
+
+<br>
+<p>
+ここでNewFrameに機能を一つ追加しておきましょう．
+デフォルトでは JavaのGUIでは，ウィンドウの左上の×印をクリックして
+ウィンドウを閉じても，プログラムは終了しません．
+ウィンドウを閉じるとプログラムの動作が終了するようにするには，JFrameのメ
+ソッドの
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JFrame.html#setDefaultCloseOperation(int)">setDefaultCloseOperation</a>
+の引数に 
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JFrame.html#EXIT_ON_CLOSE">JFrame.EXIT_ON_CLOSE</a>
+を指定して呼び出しておく必要があります．この JFrame.EXIT_ON_CLOSEという
+は，JFrameクラス内で定義された定数です．
+JavaにはC言語の様なグローバル変数はありませんので，必ずどこかのクラスの
+内部で public static final (intやdoubleなどの型名) として定義して，利用する場合も (クラス名).
+を定数名の前に付ける必要があります．
+具体的には，
+</p><pre class="ref">  public static final int EXIT_ON_CLOSE = 3;
+</pre>
+<p>
+と定義されています．
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/constant-values.html#javax.swing.JFrame.EXIT_ON_CLOSE">ここに</a>
+Javaのライブラリ内で定義された定数の一覧表があります．
+</p>
+<p>
+setVisibleの前に以下の1行を追加しましょう．
+これもおまじないだと思って，必ず付けるようにしましょう．
+</p>
+<pre class="ref">  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+</pre>
+
+<h3>GUI部品(ボタン，ラベル)の追加</h3>
+<p>
+ウィンドウが出るだけでは面白くありません．
+次に，ボタンを一つ追加してみましょう．
+次のようになります
+（反転表示の部分が追加したところです．）．
+</p>
+<div><div id="highlighter_183919" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1 highlighted">8</div><div class="line number9 index8 alt2 highlighted">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2">&nbsp;</div><div class="line number4 index3 alt1"><code class="java keyword">class</code> <code class="java plain">ButtonFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">ButtonFrame(){</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">300</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number8 index7 alt1 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JButton b = </code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"OK"</code><code class="java plain">);</code></div><div class="line number9 index8 alt2 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(b,BorderLayout.SOUTH);</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number12 index11 alt1">&nbsp;</div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">ButtonFrame();</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number16 index15 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JButton.html">
+JButton</a> オブジェクトをフレームに追加してみました．</p>
+<p>
+赤字の最初の行が，JButtonオブジェクトの生成です．
+</p><p>
+</p><pre class="ref">  JButton b = new JButton("OK");
+</pre>
+<p>
+JFrame オブジェクトの生成とまったく同じですね．
+そして，次の行で，JFrameのメソッドの
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/Container.html#add%28java.awt.Component,%20int%29">add</a>メソッドで，JFrameオブジェクトに対して，ボタンオブジェクトを貼り付けています．
+</p>
+
+<!--
+<P>
+ただし，実際には，フレームに直接ボタンを追加したのではなくて，
+JFrameオブジェクトのコンテンツ区画に対して部品を張付ける必要があります．
+そのために，
+f.<a href="/pro/docs/ja/api/javax/swing/JFrame.html#getContentPane()">
+getContentPane()</a>.add(..)となっています．</P>
+<P>
+ここでは，とりあえず，JFrame のオブジェクトに対しては，
+add.getContentPane().add(..)で部品を張付けるというように覚えておいてくだ
+さい．また，setLayout(..) を行う場合も同様にする必要があります
+</P>
+-->
+
+<p>
+JFrameに部品を追加する場合，デフォルトでは，
+上下左右中央（北南西東中央）の5箇所に追加できることになっています
+<!--（これは，変更可能です．これについては後で説明します）．-->
+上のプログラムでは，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/BorderLayout.html">
+BorderLayout</a>.SOUTHという定数で，下（南）を指定しています．
+他にも，NORTH, EAST, WEST, CENTERがあります．位置関係は以下のようになり
+ます．なお，この定数のクラス名は BorderLayout となって，最初にJが付いて
+いませんね．実は，BorderLayoutクラスはAWTのクラスなのです．Swingでは，
+部品の配置に関するLayout関係のクラスは，昔からあったAWTの
+クラスがそのまま使われていますのです．他には色を表現するColor関係のクラ
+スや，ボタンを押した時に処理を行うイベント処理関係のクラスも
+AWTのものを使います．
+</p>
+
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/borderlayout.png">
+<br><br>
+<div class="rep">
+<h1>練習問題1
+&nbsp;&nbsp; 
+<input type="button" value="解答提出" onclick="answer(3,1)" style="font-size:large;">
+</h1>
+<p>実際に上のプログラム(Swing版)を動かしてみてください．
+また，プログラム中のSOUTHをNORTH，WEST，EAST，CENTERに変えてみてください．
+どうなりましたか？ また，ボタンやフレームに表示されるテキストもいろいろ
+変えてみてください．(画像の提出は一枚だけで構いません．もちろん，
+複数の画像を１つのPDFにしてくれても構いません．
+<a href="https://mm.cs.uec.ac.jp/pro/screen.html">スクリーンキャプチャの取り方</a>）</p>
+</div>
+
+<p>
+では次に，JButton以外に，もう一つ部品を紹介しましょう．
+</p>
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JLabel.html">JLabel</a>を
+使ってみましょう．JLabelは文字を表示するだけの部品で表示専用です．
+JButtonは実はボタンを押すと何か動作をさせることが可能（後で方法を説明し
+ます．）ですが，JLabelはただ表示するだけです．ただし，一度表示した後に，
+動的に表示する文字を変更することは可能です．これを利用して，
+練習問題で，GUI版おみくじプログラムを作ってもらいます．
+</p>
+<div><div id="highlighter_888739" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1 highlighted">10</div><div class="line number11 index10 alt2 highlighted">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2">&nbsp;</div><div class="line number4 index3 alt1"><code class="java keyword">class</code> <code class="java plain">LabelFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">LabelFrame(){</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">300</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JButton b = </code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"OK"</code><code class="java plain">);</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(b,BorderLayout.SOUTH);</code></div><div class="line number10 index9 alt1 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JLabel l = </code><code class="java keyword">new</code> <code class="java plain">JLabel(</code><code class="java string">"JLabel"</code><code class="java plain">);</code></div><div class="line number11 index10 alt2 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(l,BorderLayout.CENTER);</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number14 index13 alt1">&nbsp;</div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">LabelFrame();</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number18 index17 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+これだと，
+JLabelの文字が左寄せで表示されてしまいます．
+センタリングしたいときは，
+</p>
+<pre class="ref">JLabel l = new JLabel("JLabel",JLabel.CENTER);
+</pre>
+<p>とします．他に，JLabel.LEFT, JLabel.RIGHTが指定できます．</p>
+
+<p>
+では，文字サイズを変えるのはどうすればいいでしょう．
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JLabel.html">JLabel</a>
+のメソッドを使うこともできますが，もっと簡単な方法が
+JLabel にはあるのです．
+なんと，HTMLを表示することができるのです．
+(HTMLを用いない，メソッドによる方法は <a href="https://mm.cs.uec.ac.jp/pro/text/faq3.html">FAQ</a> に書きました．)
+</p>
+
+<p>例えば，次のように
+JLabelオブジェクト生成の行を変更してみてください．(長いので文字列を2行
+に分けて，結合しています．HTML中のクォーテーションは，シングルクォーテー
+ションを使うことに注意して下さい．)</p>
+<pre class="ref">JLabel l = new JLabel("&lt;html&gt;&lt;span style='font-size:36pt; color:blue; " 
+          +"background-color:yellow;'&gt;JLabel&lt;/span&gt;&lt;/html&gt;",JLabel.CENTER);
+</pre>
+
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/JLabel.png">
+
+<p>
+文字列の&lt;HTML&gt;と&lt;/HTML&gt;で囲まれた部分はHTMLとして解釈され，表示さ
+れます．
+HTMLはいろいろあり過ぎて，ここでは，説明しきれません．
+興味のある人は，
+<a href="https://tohoho-web.com/html/">HTMLリファレンス</a>や
+Googleで検索するなどして，各自調べてみてください．ただし，すべての
+HTMLに対応している訳ではなさそうです．</p>
+
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/text/lion.jpg">ライオン画像</a>を右クリックでダウンロードして下さい．
+そうすれば，画像表示のHTMLタグを使って，
+</p>
+<pre class="ref">JLabel l = new JLabel("&lt;html&gt;&lt;img src='file:lion.jpg' width=100 height=100&gt;&lt;/html&gt;",JLabel.CENTER);
+</pre>
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/JLabel2.png">
+<p>
+これは，簡単ですね．
+ネットが繋がっていれば，file:lion.jpg の代わりに，
+http://mm.cs.uec.ac.jp/lion.jpg
+のように画像ファイルのURLを指定して表示することも可能です．
+</p>
+
+<div class="rep">
+<h1>練習問題2
+&nbsp;&nbsp; 
+<input type="button" value="解答提出" onclick="answer(3,2)" style="font-size:large;">
+</h1>
+<p>
+LabelFrameのプログラムを改良して，様々な大きさ，色の文字を表示してみてく
+ださい．使っていないNORTH，WEST，EASTにも文字や写真を入れてみましょう．
+(画像の提出はベストの出来の一枚だけで構いません．もちろん，１つのPDFにま
+とめれば，何枚でも構いません．<a href="https://mm.cs.uec.ac.jp/pro/screen.html">スクリーンキャプチャの取り方</a>）</p>
+<p></p>
+</div>
+
+<h3>レイアウトの変更</h3>
+
+<p>
+今までは，部品を置く場所がNORTH, SOUTH, EAST, WEST, CENTERの5つしかなかっ
+たので，最大5個までしか配置できませんでした．これでは，実用的なアプリケー
+ションを作ることは困難です．</p>
+<p>
+Swingでは，Layout Manager という仕組みで部品を適切な位置に自動配置します．
+<!--<a href="/pro/docs/ja/api/java/awt/LayoutManager.html">-->
+Layout Managerには何種類かあって，
+何も指定しないと <a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/BorderLayout.html">BorderLayout</a>
+というLayoutManagerになっています．
+BorderLayoutは，上下左右と中央に部品を配置するというLayoutManagerです．
+これは，すでに上で試してみました．
+</p>
+<p>
+ここでは，別の <a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/GridLayout.html">GridLayout</a>
+というLayoutManagerを使ってみます．
+GridLayoutは，部品を同じ大きさの格子に並べるというものです．
+追加した順に，左から右，上から下に並べていきます．
+</p>
+<p>利用するには，JFrameに部品をaddする前にいかのように
+GridLayoutを指定します．</p>
+<pre class="ref">  this.setLayout(new GridLayout(3,2));
+</pre>
+<p>GridLayoutを作るときに，縦，横の格子の個数を指定します．
+縦，横の順番なので注意しましょう．
+このプログラムでは，縦3個，横2個と指定しています．
+（どちらか一方を0にすることができます．そうすると，
+指定しなかったことになり，追加した部品の個数から計算されます）．
+</p>
+<p>では，ボタンを6個配置してみましょう．
+一々書くのは面倒なので，6回forループで繰り返してみます．
+なお，(数値型変数)+"" で文字型に自動変換されますので，
+それを利用してボタンの文字列を指定しています．
+</p>
+<div><div id="highlighter_865429" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2">&nbsp;</div><div class="line number4 index3 alt1"><code class="java keyword">class</code> <code class="java plain">GridFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame {</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">GridFrame(){</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">300</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setLayout(</code><code class="java keyword">new</code> <code class="java plain">GridLayout(</code><code class="java value">3</code><code class="java plain">,</code><code class="java value">2</code><code class="java plain">));</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">for</code><code class="java plain">(</code><code class="java keyword">int</code> <code class="java plain">i=</code><code class="java value">1</code><code class="java plain">;i&lt;=</code><code class="java value">6</code><code class="java plain">;i++)</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(</code><code class="java keyword">new</code> <code class="java plain">JButton(i+</code><code class="java string">""</code><code class="java plain">));</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number13 index12 alt2">&nbsp;</div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">GridFrame();</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number17 index16 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/gridlayout.png">
+
+<p>
+他に，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/BoxLayout.html">BoxLayout</a>,
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/CardLayout.html">CardLayout</a>, 
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/FlowLayout.html">FlowLayout</a>,
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/GridBagLayout.html">GridBagLayout</a>
+などがあります．
+</p>
+
+<div class="rep">
+<h1>練習問題3
+&nbsp;&nbsp; 
+<input type="button" value="解答提出" onclick="answer(3,3)" style="font-size:large;">
+</h1>
+<p>
+GridFrameのプログラムを
+改良して，Gridのサイズを自由に変更して，様々な大きさ，色の文字を表示してみてください．
+(画像の提出はベストの出来の一枚だけで構いません．もちろん，１つのPDFにま
+とめれば，何枚でも構いません．<a href="https://mm.cs.uec.ac.jp/pro/screen.html">スクリーンキャプチャの取り方</a>）</p>
+<p></p>
+</div>
+
+
+
+<h3>Swing の GUI部品 </h3>
+
+<p>
+先ほどは，SwingのGUI部品として
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JButton.html">
+JButton</a>を使ってみましたが，他にもSwingにはたくさんのGUI部品がありま
+す．
+</p>
+
+<pre class="refnarrow">        JDialog * 一時的に表示されるウィンドウ
+        JFrame * タイトル付きの普通のウィンドウ
+        JButton * ボタン．** 画像を埋め込むこともできる．
+        JToggleButton * ON/OFF の状態を持ったボタン．
+        JCheckBox * 複数選択できるチェックボックス．
+        JRadioButton * １つだけ選択できるチェックボックス．
+        JColorChooser ** 色を選択するダイアログ．
+        JComboBox * 複数選択できるリストボックス．
+        JFileChooser * ファイルを選択するダイアログ．
+        JLabel * 文字列を表示するラベル．** 画像も表示できる．
+        JList * リストボックス
+        JOptionPane ** ダイアログを作成するための入れ物
+        JPanel * 部品をいれる入れ物．
+        JScrollBar * スクロールバー．
+        JInternalFrame ** 内部フレーム
+        JLayeredPane ** 層状の入れ物（ぺイン）．
+        JDesktopPane ** 内部フレーム用のぺイン．
+        JPopupMenu ** ポップアップメニュー．
+        JProgressBar ** 数値を表示するバー
+        JScrollPane * スクロールバー付のぺイン．
+        JSplitPane ** 分割ぺイン．
+        JTabbedPane ** タブ付ぺイン．
+        JSlider ** スライダー．
+        JTable ** 表を作成．
+        JToolBar ** ツールバー．
+        JToolTip ** 部品の上にマウスポインタが来た時に説明を表示．
+        JTree ** データをツリー状に表示．
+        JEditorPane ** テキストを編集するための部品．
+　      JTextArea * 複数行の入力．
+        JTextField * 1行のテキスト入力．
+        JPasswordField ** パスワード入力．
+</pre>   
+<p>
+*はAWTにも同等のクラスがある部品，**はSwingで新たに追加された部品です．
+とても多くの部品があることが分かると思います．
+</p>
+
+<p>とても多くて全ては説明しきれませんので，参考になるWebページを紹介しておきます．</p>
+<ul>
+<li>
+<a href="http://www.javadrive.jp/tutorial/">【Swingを使ってみよう -Java GUIプログラミング】</a>
+</li><li>
+<a href="http://www.tohoho-web.com/java/swing.htm">【Swingとは -とほほのJava入門】</a>
+</li></ul>
+<p class="sub">
+【注意】外部のWebページや，少し古い本ではフレームオブジェクトに部品を貼り
+付けるときに，getContentPane()メソッドが使われていることが
+ありますが，これは Javaバージョン1.5から不要になりました．そのまま付けた
+ままコンパイルして実行しても結果は，付けない場合と同じですので，昔の名残り
+だと思って無視して下さい．つまり，以下の2つの動作は全く同じになります．</p>
+<pre class="refsub">  this.add(b,BorderLayour.SOUTH);
+  this.getContentPane().add(b,BorderLayour.SOUTH);
+</pre>
+<a name="HelloButton"> </a>
+
+<h3>ボタンを押した時の動作</h3>
+<p>
+上のプログラムでボタンを表示しました．
+そのボタンを押すことはできましたが，
+押しても何も起きませんでした．
+何も起きないとつまらないので，
+ボタンを押すとメッセージがプリントされる例題を作ってみましょう．
+</p>
+<p>
+次のようになります．
+</p>
+<a name="samp1"></a>
+<div><div id="highlighter_935273" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2 highlighted">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2 highlighted">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2 highlighted">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2 highlighted">15</div><div class="line number16 index15 alt1 highlighted">16</div><div class="line number17 index16 alt2 highlighted">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2 highlighted"><code class="java keyword">import</code> <code class="java plain">java.awt.event.*;</code></div><div class="line number4 index3 alt1">&nbsp;</div><div class="line number5 index4 alt2 highlighted"><code class="java keyword">class</code> <code class="java plain">HelloFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame </code><code class="java keyword">implements</code> <code class="java plain">ActionListener { </code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">HelloFrame(){</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">300</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JButton b = </code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"Hello"</code><code class="java plain">);</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(b,BorderLayout.SOUTH);</code></div><div class="line number11 index10 alt2 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b.addActionListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number14 index13 alt1">&nbsp;</div><div class="line number15 index14 alt2 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent ev) {</code></div><div class="line number16 index15 alt1 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println(</code><code class="java string">"Hello"</code><code class="java plain">);</code></div><div class="line number17 index16 alt2 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number18 index17 alt1">&nbsp;</div><div class="line number19 index18 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number20 index19 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">HelloFrame();</code></div><div class="line number21 index20 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number22 index21 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+
+<p>
+JButtonを押した，などのようなGUI画面に対するユーザからの入力を処理するこ
+とを「イベント処理」と言います．GUIプログラミングの動作は，イベントを処
+理することによって行われていきます．こうしたプログラミングのスタイルを
+<span class="b">「イベントドリブンプログラミング」</span>と言います．
+</p><p>
+Swingでは，
+イベント処理には awtのイベント処理機能を使いますので，
+<font color="red">import java.awt.event.*;</font>
+の一文を3つ目のimport文として追加することが必要ですので，
+忘れないようにしましょう．
+</p>
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JButton.html">
+JButton</a>
+は，
+押されると，
+あらかじめそのJButtonに登録しておいたオブジェクトの
+actionPerformedというメソッドを実行することになっています．
+</p>
+<p>
+登録は，JButtonの
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/AbstractButton.html#addActionListener(java.awt.event.ActionListener)">
+addActionListenerメソッド</a>で行ないます．
+上のプログラムでは，赤字の3行目で登録しています．
+</p>
+<p>
+addActionListenerの引数は，this になっています．thisは自分自身という意味
+で，HelloFrameオブジェクトのことになります．
+ということは，JButtonを押すと，
+HelloFrame の actionPerformed が呼び出されることになります．
+<span class="b">actionPerformedはユーザが呼び出すのではなく，Swingライブラリの
+中からJButtonが押される度に自動的に呼び出されます．</span>
+なお，actionPerformedメソッドの関数名と引数の型は，
+public void actionPerformed(ActionEvent ev) 
+と決まっていますので，これ以外に変更するとボタンが押されても呼び出されな
+くなりますので，注意して下さい．
+</p>
+<p>
+実は，addActionListenerで登録できるオブジェクトは何でも言いわけでなくて，
+クラス宣言の後に
+<font color="red">implements ActionListener</font> が付いている必要があり
+ます．これは，<span class="b">インタフェース</span>というものですが，次回，詳しく説明
+します．
+</p>
+<p class="sub">【補足】
+インタフェースは，それがimplementされたクラスが必ず持っている必要のあ
+るメソッド名(返り値の型，引数の型も含む)を規定する仕組みです．規定するの
+は，名前と型だけでメソッドの中身はユーザが自由に記述できます．実は，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/event/ActionListener.html">ActionListener</a>というのはJavaのシステムに用意されているインタフェースの一つで，<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/event/ActionListener.html#actionPerformed(java.awt.event.ActionEvent)">actionPerformedメソッド</a>が一つだけ記述されています．
+</p>
+<br>
+
+<p><a name="HelloLabel"></a>
+さあ，GUI版のおみくじプログラムまであと一歩です．
+上記のHelloFrameだと，ボタンを押すと文字はターミナルに
+表示されます．これだとちょっとがっかりですね．
+では，
+フレーム内に表示させる方法をご説明します．
+</p>
+<p>
+JLabelの中身を動的に変更できればいい訳です．
+文字列をJLabelにセットするには，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/TextComponent.html#setText(java.lang.String)">setTextメソッド</a>を使います．
+これを使うと，以下のようになります．ポイントは，
+JLabelをフィールド変数にして，コンストラクタ以外の他のメソッド
+(actionPerformed)からも参照できるようにすることです．
+</p>
+<div><div id="highlighter_313466" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1 highlighted">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2 highlighted">13</div><div class="line number14 index13 alt1 highlighted">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2 highlighted">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div><div class="line number24 index23 alt1">24</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">import</code> <code class="java plain">javax.swing.*;</code></div><div class="line number2 index1 alt1"><code class="java keyword">import</code> <code class="java plain">java.awt.*;</code></div><div class="line number3 index2 alt2"><code class="java keyword">import</code> <code class="java plain">java.awt.event.*;</code></div><div class="line number4 index3 alt1">&nbsp;</div><div class="line number5 index4 alt2"><code class="java keyword">class</code> <code class="java plain">HelloLabelFrame </code><code class="java keyword">extends</code> <code class="java plain">JFrame </code><code class="java keyword">implements</code> <code class="java plain">ActionListener { </code></div><div class="line number6 index5 alt1 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">private</code> <code class="java plain">JLabel label;</code></div><div class="line number7 index6 alt2">&nbsp;</div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java plain">HelloLabelFrame(){</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setSize(</code><code class="java value">300</code><code class="java plain">,</code><code class="java value">200</code><code class="java plain">);</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">JButton b = </code><code class="java keyword">new</code> <code class="java plain">JButton(</code><code class="java string">"Hello"</code><code class="java plain">);</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(b,BorderLayout.SOUTH);</code></div><div class="line number13 index12 alt2 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">label = </code><code class="java keyword">new</code> <code class="java plain">JLabel(</code><code class="java string">" "</code><code class="java plain">,JLabel.CENTER);</code></div><div class="line number14 index13 alt1 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.add(label,BorderLayout.CENTER);</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">b.addActionListener(</code><code class="java keyword">this</code><code class="java plain">);</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">this</code><code class="java plain">.setVisible(</code><code class="java keyword">true</code><code class="java plain">);</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number18 index17 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">void</code> <code class="java plain">actionPerformed(ActionEvent ev) {</code></div><div class="line number19 index18 alt2 highlighted"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">label.setText(</code><code class="java string">"Hello !"</code><code class="java plain">);</code></div><div class="line number20 index19 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number21 index20 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number22 index21 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">new</code> <code class="java plain">HelloLabelFrame();</code></div><div class="line number23 index22 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number24 index23 alt1"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/hello.png">
+
+<p>
+さあどうですか？
+フレームの真ん中に Hello!　が表示されましたね．
+では，GUI版おみくじプログラムの課題に行きましょう！
+</p>
+
+<div class="rep">
+<h1><a name="4">練習問題4</a>
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(3,4)" style="font-size:large;">
+</h1>
+<p>
+前回のおみくじプログラムをGUIで実現しましょう．HelloLabelFrameの
+actionPerformedメソッドの中身を書き換えるだけでOKです．</p><p>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Math.html#random()">関数random()</a>を用いると乱数を得ることができます．次のようにすると，変数rに0.0から1.0までの乱数が一つ得られます．</p>
+<pre class="ref">  double r = Math.random();
+</pre><p>
+この乱数を使って，ボタンを押すと，
+3通り以上の異なる結果が表示されるGUI版の
+おみくじプログラムを作ってください．</p>
+<p>
+例えば，次のようにします．(この通りである必要はまったくありません．)</p>
+<ul>
+  <li>乱数の値が0.7より大きければ good
+  </li><li>乱数の値が0.2より大きく，0.7以下ならば so so
+  </li><li>乱数の値が0.2以下ならば bad
+</li></ul>
+<!--
+<p>
+good, so so, badのプリントは，
+</P>
+<pre class=ref>
+  JLabel l=new JLabel("OMIKUJI");
+  this.add(l,BorderLayout.SOUTH);
+</pre><P>
+として，<a href="/pro/docs/ja/api/javax/swing/JLabel.html">JLabel</a>を
+用いて表示領域を確保しておいて，
+</P>-->
+<p>
+あとは，ボタンが押されるたびに呼ばれるactionPerformed の中で，
+乱数を発生させて，その値に応じて，</p>
+<pre class="ref">  label.setText("good");
+</pre>
+<p>
+などとJLabelのテキストを変更するだけです．
+もちろん，日本語でもかまいませんし，HTMLを使って文字の色，大きさを変えたり，
+文字の代わりに画像を表示してみてもOKです．あと，実はJButtonの表示文字も
+setTextによって動的に変えることも可能です．
+JButtonの文字をHTMLで修飾表示することも可能です．
+<br>
+では，楽しいおみくじプログラムにしてみてください．
+</p>
+<!--
+<P>
+ただし，HelloPrinter クラスは，HelloButton クラス中の
+main関数のローカル変数l を参照できないので，</P>
+<pre class=ref>
+class HelloPrinter implements ActionListener {
+  JLabel l;
+  HelloPrinter(JLabel l0) { l=l0; }
+  public void actionPerformed(ActionEvent ev) {
+  ...
+</pre><P>
+とし，以下のようにHelloPrinter オブジェクト生成時に JLabel オブジェクトを渡して，参照出来るようにしてやる必要があります．</P>
+<pre class=ref>
+ HelloPrinter hp = new HelloPrinter(l);
+</pre>-->
+
+</div>
+<br>
+
+<a name="kadai1"></a>
+<div class="rep">
+<h1>練習問題5 &nbsp; 16進，10進変換 (自由課題, 提出は任意)
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(3,5)" style="font-size:large;">
+</h1><p>
+まず，次のプログラムを実行してみてください．</p>
+<pre class="ref">import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+class Radix extends JFrame implements ActionListener {
+    private JFrame f;
+    private JTextField hex,dec;
+      
+    public Radix() {
+      hex = new JTextField(3);
+      dec = new JTextField(3);
+      this.setLayout(new GridLayout(2,2));
+      this.add(new JLabel("16"));
+      this.add(hex);
+      this.add(new JLabel("10"));
+      this.add(dec);
+      this.pack();
+      hex.addActionListener(this);
+      dec.addActionListener(this);
+      this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      this.setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e){
+      if (e.getSource()==hex)      {} // JTextFied hex に対する処理
+      else if (e.getSource()==dec) {} // JTextFied dec に対する処理
+    }
+    public static void main(String argv[]) {
+      new Radix();
+    }
+}
+</pre>
+<p>
+そうすると，左側に「16」，「10」と表示され，
+右側に文字を入力する欄が表示されるはずです．</p>
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第3回目_files/radix.png">
+<p>
+左側の「16」，「10」は<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JLabel.html">JLabel</a>で，コンストラクタで表示させる文字を指定します．
+右側の文字を入力する欄は<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/javax/swing/JTextField.html">JTextField</a>で，コンストラクタで3文字分(最も幅の広い文字(大文字のW)の3文字分)の幅を指定しています．
+上のプログラムでは，それぞれ2個ずつ作っています．
+</p>
+<p>
+左側のJTextFieldに文字を入力してみてください．
+入力できますね．
+入力した文字を消したりというような編集もできるはずです．
+JTextFieldは1行だけの文字入力を行なう部品です．
+</p>
+
+<p>
+上のプログラムは，文字の入力はできますが，それ以外は何もできません．
+</p>
+<p>
+このプログラムを改良して，
+16の方の欄に16進数を入力してリターンキーを押すと，
+10の方の欄に同じ数が10進数で表示され，
+逆に，10の方の欄に10進数を入力してリターンキーを押すと，
+16の方の欄に同じ数が16進数で表示されるプログラムを作ってください．
+</p>
+<p>
+この改良のために必要になる知識をまとめてみます．
+</p>
+<ul>
+  <li>JTextFieldは，文字を入力してリターンキーを押すと，
+      Buttonと同様に，actionPerformedを呼び出すようになっています．
+      従って，ActionListenerインターフェイスをimplementsしたクラスを作り，
+      そのオブジェクトをJTextFieldにaddActionListenerで登録すれば，
+      リターンキーを押した時の動作を書くことができます．
+  </li><li>JTextFieldに入力した文字は，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/TextComponent.html#getText()">getTextメソッド</a>
+      で文字列(String)として取り出すことができます．
+  </li><li>逆に文字列をJTextFieldにセットするには，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/TextComponent.html#setText(java.lang.String)">setTextメソッド</a>
+      を使います．
+  </li><li>基数（16や10）を指定して文字列を数(int)に直すには，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Integer.html#parseInt(java.lang.String,%20int)">IntegerクラスのクラスメソッドparseInt</a>
+      を使います．(n=Integer.parseInt("1a",16); のように使う)
+  </li><li>逆に，基数を指定して数(int)を文字列に直すには，
+<!--(変数)+"" &nbsp;-->
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Integer.html#toString(int,%20int)">IntegerクラスのクラスメソッドtoString</a>を使います．
+(str=Integer.toString(26,16); のように使う)
+</li></ul>
+<p>
+16進数の方のJTextFieldのリターンキーが押された時の動作は
+次のようになります．
+</p>
+<ol>
+  <li>16進数の JTextField から getText で16進数文字列を取り出す．
+  </li><li>Integer.parseInt で基数16を指定して数に直す．
+  </li><li>toString で基数10を指定して10進数の文字列に直す．
+  </li><li>10進数の JTextField に setText で10進数の文字列をセットする．
+</li></ol>
+<p>
+このヒントに基づいて，actionPerformedを完成させて下さい．
+なお，actionPerformedは両方のJTextFieldから呼ばれるので，
+メソッド内でどちらから呼ばれたか分からないと困ります．
+そこで，以下のように 
+actionPerformedの引数の
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/awt/event/ActionEvent.html">ActionEvent</a>
+クラスの
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/util/EventObject.html#getSource%28%29">
+getSource</a> メソッドを用いることによって，呼び出し元のGUI部品を知ることができます．
+こんな感じになります．</p>
+<pre class="ref">    public void actionPerformed(ActionEvent e){
+      if (e.getSource()==hex)      {} // JTextFied hex に対する処理
+      else if (e.getSource()==dec) {} // JTextFied dec に対する処理
+    }
+</pre>
+<!--<p>
+さて，ここで一つ問題が発生します．
+上記の4ステップの1で，16進数のJTextFieldから文字列を取り出すためには，
+16進数のJTextFieldオブジェクトがわからないと，
+そのメソッドgetTextを呼び出すことができません．
+同様に，上記の4ステップの4で，
+10進数のJTextFieldに文字列をセットするためには，
+10進数のJTextFieldオブジェクトがわからないと，
+そのメソッドsetTextを呼び出すことができません．
+</P>
+<p>
+そのためには，HexToDecConverterオブジェクトが，
+16進数のJTextFieldオブジェクトと
+10進数のJTextFieldオブジェクトを知っている必要があります．
+これは，HexToDecConverterオブジェクトのインスタンス変数に
+入れておくことで実現できます．
+すなわち，
+</P>
+<ul>
+  <li>16進数のJTextFieldオブジェクトと10進数のJTextFieldオブジェクトを
+      入れるために，HexToDecConverterにインスタンス変数を二つ用意する．
+  <li>HexToDecConverterをnewする時に，二つのJTextFieldオブジェクトを
+      引数で渡す．
+</ul>
+<p>
+というようにすれば解決します．
+</P>
+<p>
+具体的には，こんな感じになるでしょう．
+</P>
+<pre class=ref>
+class HexToDecConverter implements ActionListener {
+  private JTextField hex;
+  private JTextField dec;
+  public HexToDecConverter(JTextField hex0,JTextField dec0) {
+  // 省略
+  }
+  public void actionPerformed(ActionEvent e) {
+  // 上記の4ステップを実行
+  }
+}
+</pre>
+
+<p>
+10進数から16進数に変換するクラスDecToHexConverterも同様に作ることができます．
+</P>
+<p>
+ところで，HexToDecConverterとDecToHexConverterは非常によく似ています．
+うまく作ると，これは一つのクラスで済みます．
+時間のある人は，これを一つのクラスにまとめてRadixConverterにしてください．
+</P>-->
+</div>
+<hr>
+<div class="rep">
+<h1>練習問題6 (自由課題，提出は任意)
+&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="answer(3,6)" style="font-size:large;">
+</h1>
+<p>
+今日の感想があれば書いて下さい．
+理解が難しかった箇所などがあったら，書いてください．
+</p>
+</div>
+
+<hr><i>電気通信大学 学域I類 メディア情報学プログラム 4学期 プログラミング演習 資料<br>
+Last modified: Friday, 16-Oct-2026 21:39:15 JST</i><br>
+ 
+
+</body></html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML//EN">
+<!-- saved from url=(0039)https://mm.cs.uec.ac.jp/pro/text/1.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-2022-JP">
+<!-- (C)2011 K.Yanai (UEC) -->
+<meta name="robots" content="noindex,nofellow">
+
+<link rel="stylesheet" href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/oop.css" type="text/css">
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/ans.js"></script>
+
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/shCore.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/shBrushJava.js"></script>
+<script type="text/javascript" src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/shBrushCpp.js"></script>
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/shCore.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/shCoreDefault2.css" rel="stylesheet" type="text/css">
+<link href="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/shThemeDefault2.css" rel="stylesheet" type="text/css">
+<script type="text/javascript">
+     SyntaxHighlighter.all()
+</script>
+
+<title>プログラミング演習 第1回目</title>
+</head>
+
+<body>
+<h1>プログラミング演習 (第1回目)</h1>
+
+<!--
+<P>【2020年度へ向けた要望メモ】
+<UL>
+<LI>最新Javaへの対応
+<LI>パッケージの説明
+<LI>分割コンパイルの説明
+<LI>キャストの説明の工夫
+<LI>実際のゲーム開発についての説明 (卒業生に依頼？）
+<LI>事前のグループ分けの実施．8回目でなくて，6,7回目．
+<LI>グループプログラミングに活用できるクラスやツールの情報の紹介．
+</UL>
+</P>
+-->
+
+<p>今回は初回ですので，Javaのプログラミング言語としての特徴を
+学んだ後，特徴をJavaの基本的な使い方を演習します．
+まずC言語とJavaで同じプログラムを書いて比較してみます．
+続いてコンパイル・実行を行って，実際にプログラムの作成から実行までを体験
+してみます．
+</p>
+
+<h2>
+Javaの基本構文
+</h2>
+
+<h3>Javaの特徴</h3>
+<p>
+本演習ではオブジェクト指向言語のJavaの基礎について学習します．第1回目
+の今回はまず最初に簡単にC言語との違いについて学習し，次に「オブジェク
+ト指向」言語としての特徴であるクラスについて学習します．</p>
+
+<p>
+Java言語は，1995年にSun Micro Systemsによって開発されたプログラム言語です．
+Sunはワークステーションのメーカーでしたが，データベースで有名なOracleに
+買収されて，現在は OracleがJavaの開発を引き継いで行っています．
+</p>
+<p>Java言語は，
+オブジェクト指向を基本としていますが，CやC++と同じ構文を多く採
+用していて，基本データ型や演算子などはCのものをそのまま利用されていて，
+Cを知っている人にとっては習得しやすい言語と言えるでしょう．CやC++と大
+きく異なる点として，以下のようなことがあげられます．
+</p>
+
+<ul>
+<li>ポインタがない．
+</li><li>メモリ管理の自動化，freeでメモリを解放する必要がなくガーベジコレクションを行う
+</li><li>大規模なクラスライブラリ，標準でGUI, I/O, ネットワーク, マルチスレッドなどのライブラリを備える．
+</li><li>コンパイラが中間コード(バイトコード)を生成．実行する際はJavaインタプリタ(仮想マシン)を用いる．
+</li><li>マルチプラットフォーム(Windows, Linux から PDA, 携帯電話, Androidでも動く)
+</li><li>Javaアプレットを作成することによって，Webブラウザ上で実行可能．
+</li></ul>
+<p>
+Java言語ではマルチプラットフォームに対応するために，JavaコンパイラはCの
+様にそのまま実行可能なネイティブコードではなく，中間コード(バイトコード) 
+を生成します．そして，そのバイトコードを実行する際はJavaインタプリタ(仮
+想マシン)を用います．そのため，Java仮想マシンがあれば，どのような環境で
+あっても，Javaコードが実行可能です．実際に，Windows上でコンパイルして生
+成した中間コードはLinux上でも実行可能です．(ただし，実際には画面の大きさ
+やキーボードの有無などの制約があるので，スマートフォンや携帯電話ではパソ
+コン用のコードを実行させることは通常できません．ちなみに，JavaはAndroidスマホ
+アプリの開発言語としても利用されています．)</p>
+
+<p><img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/java.gif" width="760"></p>
+
+<p>
+Javaには，Webブラウザー上で実行するJava アプレットという実行形式と，Cの
+実行ファイルなどと同様にコマンドラインから実行する通常のJavaアプリケーショ
+ンと言う形式があります．JavaアプレットはWebページに張付けることを前提と
+しているので，セキュリティー上の制約があって，ファイルにアクセス出来ない
+などの制限があります．一方，JavaアプリケーションはすべてのJavaの機能を利
+用することができます．したがって，本実験では，Javaアプレットについては扱
+いません．ですが，GUIを用いたJavaアプリケーションのプログラムをJavaアッ
+プレットのプログラムに変更することは容易ですので，興味のある人は自力で行っ
+てみてください．なお，JavaScriptは，名前にJavaは付いていますが，Javaの文
+法を一部採り入れたWeb browser用のスクリプト言語で，基本的に別の言語と考
+えた方がいいでしょう．
+</p>
+
+<h3>Javaのプログラム</h3>
+
+<p>次に実際にC言語とJavaのサンプルプログラムを比較しながら，その違いにつ
+いて学習しましょう．まずは，うるう年を表示するプログラムをC言語で示します．
+</p>
+
+<div><div id="highlighter_319802" class="syntaxhighlighter  cpp"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/1.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="cpp preprocessor">#include &lt;stdio.h&gt;</code></div><div class="line number2 index1 alt1"><code class="cpp preprocessor">#define TRUE&nbsp; 1</code></div><div class="line number3 index2 alt2"><code class="cpp preprocessor">#define FALSE 0</code></div><div class="line number4 index3 alt1"><code class="cpp preprocessor">#define START 1990</code></div><div class="line number5 index4 alt2"><code class="cpp preprocessor">#define END&nbsp;&nbsp; 2110</code></div><div class="line number6 index5 alt1">&nbsp;</div><div class="line number7 index6 alt2"><code class="cpp color1 bold">int</code> <code class="cpp plain">isleap(</code><code class="cpp color1 bold">int</code> <code class="cpp plain">y){</code></div><div class="line number8 index7 alt1"><code class="cpp spaces">&nbsp;&nbsp;</code><code class="cpp keyword bold">if</code> <code class="cpp plain">(((y % 4 == 0) &amp;&amp; (y % 100 != 0)) || (y % 400 == 0))</code></div><div class="line number9 index8 alt2"><code class="cpp spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="cpp keyword bold">return</code> <code class="cpp plain">TRUE;</code></div><div class="line number10 index9 alt1"><code class="cpp spaces">&nbsp;&nbsp;</code><code class="cpp keyword bold">else</code></div><div class="line number11 index10 alt2"><code class="cpp spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="cpp keyword bold">return</code> <code class="cpp plain">FALSE;</code></div><div class="line number12 index11 alt1"><code class="cpp plain">}</code></div><div class="line number13 index12 alt2">&nbsp;</div><div class="line number14 index13 alt1"><code class="cpp plain">main(){</code></div><div class="line number15 index14 alt2"><code class="cpp spaces">&nbsp;&nbsp;</code><code class="cpp color1 bold">int</code> <code class="cpp plain">year;</code></div><div class="line number16 index15 alt1"><code class="cpp spaces">&nbsp;&nbsp;</code><code class="cpp keyword bold">for</code> <code class="cpp plain">(year=START; year&lt;=END; year++){</code></div><div class="line number17 index16 alt2"><code class="cpp spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="cpp keyword bold">if</code> <code class="cpp plain">(isleap(year)) </code><code class="cpp comments">/* found a leap year */</code></div><div class="line number18 index17 alt1"><code class="cpp spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="cpp functions bold">printf</code><code class="cpp plain">(</code><code class="cpp string">" %d"</code><code class="cpp plain">, year);</code></div><div class="line number19 index18 alt2"><code class="cpp spaces">&nbsp;&nbsp;</code><code class="cpp plain">}</code></div><div class="line number20 index19 alt1"><code class="cpp spaces">&nbsp;&nbsp;</code><code class="cpp functions bold">printf</code><code class="cpp plain">(</code><code class="cpp string">"\n"</code><code class="cpp plain">);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="cpp comments">/* line feed */</code></div><div class="line number21 index20 alt2"><code class="cpp plain">}</code></div></div></td></tr></tbody></table></div></div>
+
+<p>以下は同様のプログラムをJavaで書いたものです．</p>
+
+<div><div id="highlighter_260781" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/1.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">class</code> <code class="java plain">Leap {</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">final</code> <code class="java keyword">static</code> <code class="java keyword">int</code> <code class="java plain">START=</code><code class="java value">1990</code><code class="java plain">;</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">final</code> <code class="java keyword">static</code> <code class="java keyword">int</code> <code class="java plain">END&nbsp; =</code><code class="java value">2110</code><code class="java plain">;</code></div><div class="line number4 index3 alt1">&nbsp;</div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">static</code> <code class="java keyword">boolean</code> <code class="java plain">isleap(</code><code class="java keyword">int</code> <code class="java plain">y){</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">if</code> <code class="java plain">(((y % </code><code class="java value">4</code> <code class="java plain">== </code><code class="java value">0</code><code class="java plain">) &amp;&amp; (y % </code><code class="java value">100</code> <code class="java plain">!= </code><code class="java value">0</code><code class="java plain">)) || (y % </code><code class="java value">400</code> <code class="java plain">== </code><code class="java value">0</code><code class="java plain">))</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">return</code> <code class="java keyword">true</code><code class="java plain">;</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">else</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">return</code> <code class="java keyword">false</code><code class="java plain">;</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number11 index10 alt2">&nbsp;</div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]){</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">for</code> <code class="java plain">(</code><code class="java keyword">int</code> <code class="java plain">year=START; year&lt;=END; year++){</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">if</code> <code class="java plain">(isleap(year))&nbsp;&nbsp;&nbsp; </code><code class="java comments">/* found a leap year */</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.print(</code><code class="java string">" "</code><code class="java plain">+year);</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number17 index16 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">System.out.println();&nbsp; </code><code class="java comments">// line feed </code></div><div class="line number18 index17 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number19 index18 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+
+<p>
+２つを見比べてみると，ほとんどは同じですが，細かい部分に違いがあることが分かるでしょう．
+まず，プログラムの書き出しが，Java の方では，class Leap になっています．
+Javaのプログラムでは，必ず１つ以上のクラスが存在しないといけません．ここ
+では，Leap という名前のクラスが１つ存在していて，1行目で始まった括弧が最
+後の19行目で閉じられていることから分かるように，プログラム全体がクラスに
+なっています．</p>
+<p>
+クラスは，本来はオブジェクト指向におけるオブジェトのひな形
+の役目を果たしますが，このサンプルはオブジェクト指向言語としての
+Javaの特徴をまったく利用していないので，ここでのクラスは
+形式的な利用にとどまっています．Java本来のクラスの利用法は次回説明します．
+</p>
+
+<p>
+次に12行に注目してください． public static void main(String argv[]) となっていますが，ここでは main 関数を定義しています．C言語と同様にプログラムの実行はmain関数から始まります．main関数はプログラム全体で１つのみ定義できます．Cとは異なり，main の前に，public static void が付き，引数にString argv[]をとります．これは少し長くて面倒ですが，どちらも省略できないので，覚えてしまってください．
+C言語だと，main関数は，引数を省略してmain()，省略しないでmain(int
+argc,char **argv) と２通りの書き方がよく用いられますが，Javaの場合は引数
+の型も厳密に決まっていますので，かならず12行目の様に書く必要があります．
+このことは必ず覚えておいてください．
+</p><p>
+まとめると，クラスが１つの場合，Javaのプログラムの以下になります．
+</p>
+<pre class="ref">  class クラス名 {
+    変数定義やmain以外のメソッド(関数)の定義
+    ...
+    public static void main(String argv[])
+    {
+      main関数の中身
+      ...
+    }  
+
+    変数定義やmain以外のメソッド(関数)の定義
+    ...
+  }
+</pre>
+<p>
+他に，相違点としては，2,3行目の定数の定義の仕方，5行目の boolean 型，7,9
+行目の返り値のtrue, falseがあります．定数はC言語では，#define と const
+を用いる２通りの方法がありましたが，Javaでは final static という修飾子
+を intの前に付けます．final staticは，後から値が変更されないという意味で，
+C言語のconstとほぼ同じ意味になります．Boolean型は，true, falseの2値を
+取る変数の型です．C言語では TRUE 1, FALSE 0としてint型が用いられていまし
+たが，Javaにはtrue/falseだけの値をとる専用の型があります．
+</p>
+<p>
+5行目では boolean 型の関数を定義し
+ていますが，boolean の前にstatic がついています．
+main関数にstaticがついているため，
+main関数から(クラスのメ
+ソッドとしてではなく)直接呼び出す関数は，
+static を最初に付けないといけないと覚えておいてください．
+</p>
+
+<p>
+15, 17行目では画面(標準出力)に結果の出力を行っています．15行目の引数は"
+"+yearとなっていますが，これは year の前にスペース(" ")を1文字表示すると
+いうことです．ここでの + は文字列の結合です．yearは int型(整数型)ですが，
+文字列を + されると自動的にyearも文字列になって，yearの値の後ろにスペー
+スが1つ追加された文字列が画面に出力されます．</p>
+
+<p>
+17行目は関数名
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/io/PrintStream.html#println(java.lang.String)">System.out.println</a>
+の最後のlnが示すように，改行を出力しています．これは，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/io/PrintStream.html#print(java.lang.String)">System.out.print("\n");</a> と書くことも出来ます．
+</p>
+
+<p>
+JDK 5.0 以降では，C言語と同様の printf が使えます．例えば，
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/io/PrintStream.html#printf(java.lang.String,%20java.lang.Object...)">
+System.out.printf("%3d %4d\n",a,b);</a> の様に書くことも出来ます．
+</p>
+
+<p>
+他に細かい違いとしては，13行目でforの中で int year=0; と変数の定義が出来
+る点，
+17行目で書いているように // でコメントを書ける点があります．
+C言語と同様の /* ... */ も利用できますが，// を使えば，その行の終わりま
+でがコメントになりますので，簡単なコメントの場合はこちらの方が便利です．
+C++言語を知っている人は気づいたかも知れませんが，これらはC++言語と同じです．
+ただし，C言語と違ってプリプロセッサはありませんので，#ifdef などは使えません．
+</p>
+
+<h3>
+コンパイルと実行
+</h3>
+<p>
+では，サンプルプログラムを実行しましょう．ここでは，ファイル名を Leap.java とします．
+今までのC言語の演習の時と同様に，Emacsなどのエディターで入力してください．
+もしくは，<a href="https://mm.cs.uec.ac.jp/pro/code/1/Leap.java">Leap.java</a>
+を右クリックで「名前を付けてリンク先を保存」を選択してダウンロードして下さい．
+</p>
+<p class="sub">
+【おすすめのエディタ】
+Emacs や gedit でもいいですが，
+エディターは
+<a href="https://azure.microsoft.com/ja-jp/products/visual-studio-code/">
+VSCode</a>が便利です．IEDのLinux環境にはインストールされているので，
+code とタイプすれば実行できます．
+Java Extension Packを入れると，Java対応エディタになります．
+(<a href="https://pe-bank.jp/guide/skill/19/">参考ページ1</a>, 
+<a href="https://teramaguro.hatenablog.com/entry/2021/12/28/042743">参考ページ2</a>)
+(Java拡張パックは色々ありますが，Microsoft製のExtension Pack for Javaが
+いいでしょう．javahomeは，IEDの場合は，
+/usr/lib/jvm/java-1.11.0-openjdk-amd64/
+を指定してください．)
+なお，リモートでvscodeを使う場合は，
+<a href="https://www.ied.inf.uec.ac.jp/support/projects/ied-support/wiki/%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%E3%81%AB%E3%82%88%E3%82%8B%E6%BC%94%E7%BF%92%E5%AE%A4%E7%AB%AF%E6%9C%AB%EF%BC%88Linux%EF%BC%89%E3%81%AE%E5%88%A9%E7%94%A8">VNCによるIED端末の利用</a>
+を行う必要があります．emacs -nw のようにコンソールで使うことはできません．
+</p>
+<p>
+Leap.java のファイルの準備ができたら，
+コンパイルは以下のようにします．
+<br>
+<font size="+1" color="red"><b>提出が必要な課題ではありませんが，
+各自必ずコンパイルして，実行してみてください．</b></font>
+</p>
+
+<pre class="ref">javac Leap.java
+</pre>
+<p>
+エラーメッセージが表示されなければOKです．
+これで，Leap.class というファイルが生成されているはずです．ここで注意することは，
+javac でコンパイルして出力されるファイル名は，<b>ソースファイル名にかかわらず，
+ソースファイル中のクラス名に".class"をつけたものとなります．
+試しに，ファイル名を Leap.javaではなく，samp.javaにしてコンパイルしてみ
+ましょう．</b><font color="red"><b>どうなるか各自試してみて下さい．</b></font>
+<!--クラスが２つあれば，classファイルも２つ出来ます．-->
+</p>
+
+<p class="sub">
+【Java 11の新機能】 
+Java 11 から，単一の .javaファイルにすべての実行コードが含まれる場合に
+関してのみ，java Leap.java のように，java コマンドで直接 .javaファイルを
+実行可能となりました．その場合は，.classファイルは生成されません．
+ですが，実際上，単一ファイルのみでJavaプログラムが構成されることは
+ほとんどないので，javacコマンドでコンパイルして，javaコマンドで
+実行と覚えておくほうがいいでしょう．
+</p>
+
+<p>
+次に実行してみましょう．実行するときは以下のようにします．
+</p>
+<pre class="ref">java Leap
+</pre>
+<p>
+これで，Javaプログラムが実行できました．
+java コマンドは，Javaのバイトコードを解釈するためのインタプリタの
+役目を果たしています．C言語のコンパイル時はネイティブコードが生成される
+ので，実行ファイル名のみで実行可能でしたが，Javaの場合は必ずJavaインタプ
+リタのコマンド名の後にクラス名を指定することになっています．</p>
+<p>
+なお，
+ここで注意するのは，".class"をつけてはいけないことです．main関数の含まれ
+るクラス名を指定します．コンパイル時には，必ず ".java"を付けることになっ
+ていますので，混同しないようにきを付けてください．</p>
+
+<p>
+なお，IEDには，Javaの統合開発環境である Eclipse (エクリプス) がインストールされています．
+統合開発環境とは，エディターJavaコンパイラ，デバッガーが一体となったものです．
+詳しくは，<a href="https://mm.cs.uec.ac.jp/pro/eclipse/eclipse.html">
+簡単な使い方の解説ページ</a>を見てみて下さい．
+</p>
+
+<h3>Cとの構文に関する相違点</h3>
+<p>
+以下にCと共通する構文についてあげます．
+</p>
+<ul>
+<li>数値変数の型(int, short, long, float, double, char) &nbsp; &nbsp;<font size="-1"><a href="https://mm.cs.uec.ac.jp/pro/text/6.html#primitive">(データ型の一覧表)</a></font>
+</li><li>for, while, do..while, if, swich..case などの制御構造
+</li><li>演算子(四則演算，比較演算子)
+</li></ul>
+<p>
+次に大きな違いをあげます．
+</p>
+<ul>
+<li>ポインタがない
+</li><li>配列の定義の仕方が異なる．
+</li><li>boolean 型，Stringクラスがある
+</li><li>クラスがある
+</li><li>プリプロセッサがない
+</li></ul>
+<p>
+ここで，配列の定義について簡単にふれます．Cでの int a[100]; double b[10][10];を
+javaで行うには，
+</p>
+<pre class="ref">int a[] = new int[100];
+double b[][] = new double[10][10];
+</pre>
+<p>
+とします．使い方は，Cと同様に a[10]=0; b[3][3]=0.5; のようにします．<br>
+newは，C言語でのmalloc()関数のようなもので，メモリを動的に確保する命令です．
+a[ ]やb[ ][ ] は．C言語でのポインタ変数に相当すると考えることができます．
+Javaで配列を使うには必ずnewによって配列の実際のメモリ領域を確保して
+やることが必要です．なお，配列変数の宣言の[]は，次のように
+変数型の直後に書くこともありますが，こちらもJavaでは
+正しい書き方です．どちらで書いてもかまいません．
+C言語で，char *p と書いても，char* p と書いても，どちらでも同じである，という
+のに似ています．
+</p>
+<pre class="ref">int[] a = new int[100];
+double[][] b = new double[10][10];
+</pre>
+
+<div class="rep">
+<h1>練習問題1  
+&nbsp;&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="window.open('../up.cgi?vol=1&amp;no=1', '',
+'width=800,height=800,scrollbars=yes'); void(0);" style="font-size:large;">
+&nbsp;&nbsp;&nbsp;
+(プログラムに加えて，実行結果も提出してください)
+</h1>
+
+<p>
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/lang/Math.html#random()">関数random()</a>を用いると乱数を得ることができます．次のようにすると，変数rに0.0から1.0までの乱数が一つ得られます．
+</p>
+<pre class="ref">double r = Math.random();
+</pre>
+<p>
+この乱数を使って，
+リターンキーを押すと，good, so so, badのいずれかをプリントする
+おみくじプログラムを作ってください．
+</p><p>
+例えば，次のようにします．</p>
+<ul>
+  <li>乱数の値が0.7より大きければgood
+  </li><li>乱数の値が0.2より大きく，0.7以下ならばso so
+  </li><li>乱数の値が0.2以下ならばbad
+</li></ul>
+<p>
+なお，キーの入力は，文字入力関数の
+<a href="https://mm.cs.uec.ac.jp/pro/docs/ja/api/java/io/InputStream.html#read()">
+read()</a>を用います．関数read()では <a href="https://mm.cs.uec.ac.jp/pro/text/faq1.html#trycatch">例外処
+理(try...catch)</a>をする必要があります．
+それをmain関数の中に入れて，さらに
+class Omikuji の中に入れると以下のようになります．
+ファイル名も Omikuji.java としましょう．</p>
+<div><div id="highlighter_58241" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/1.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">class</code> <code class="java plain">Omikuji {</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String argv[]) {</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">int</code> <code class="java plain">val;</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">try</code><code class="java plain">{</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">while</code><code class="java plain">(</code><code class="java keyword">true</code><code class="java plain">){</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">val = System.in.read();</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java keyword">if</code> <code class="java plain">(val!=</code><code class="java value">10</code><code class="java plain">) </code><code class="java keyword">continue</code><code class="java plain">;</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">処理 (乱数の生成，おみくじの判定，結果表示)</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">...</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code><code class="java keyword">catch</code><code class="java plain">(java.io.IOException e){ </code><code class="java keyword">return</code><code class="java plain">; }</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;</code><code class="java plain">}&nbsp; </code></div><div class="line number13 index12 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+文字コードが val に入力されますが，<s>ここではvalの
+値は使わなくて構いません．</s>
+<font color="red">ここではvalの値が10以外のときは無視する
+ようにします．(これは，Windowsの改行コードがCR(13)+LF(10)の
+2文字で，1回リターンキーを押しただけで2文字分
+入力されてしまうのを防ぐためです．なお，Mac/Linuxは
+改行コードはLF(10)の1文字のみです．)</font>
+ループは無限ループで構いませんので，
+whileの終了条件は true とします．この場合は，CTRL+c を
+押してプログラムを終了することになります．特定の文字が
+入力されたら終了するようにしても構いません．
+</p>
+
+<p>
+次に処理部分に，乱数の発生と，if文による
+条件分岐，それぞれの条件毎に System.out.println("メッセージ");
+によるメッセージ出力を追加して下さい．なお，
+if文や 条件式は次のように基本的にC言語と同一です．
+もちろんif文のelse以下は省略も可能です．</p>
+<pre class="ref">  if (条件式1)      { 条件1成立時に実行 }
+  else if (条件式2) { 条件2成立時に実行 }
+  else              { 条件不成立時に実行 }
+
+  主な条件式
+  a &gt; b    a &gt;= b  
+  a &lt; b    a &lt;= b  
+  a == b   a != b
+</pre>
+
+</div>
+
+<h3>タートルグラフィクス</h3>
+<p>
+参考書にあげた「すべての人のためのJavaプログラミング」では，
+タートルグラフィクスが例題で使われています．ここでは，
+for, whileなどの制御構造の練習をかねて，タートルグラフィクスで
+いろいろな絵を描いてみましょう．
+</p>
+<p>
+タートルグラフィクスでは，まず最初に，中央に「亀」が配置されます．
+最初は亀は画面の右方向(x方向)を向いているとします．「亀」はペンを
+持っていて，亀の歩いた軌跡に線が描かれます．
+</p>
+<p>
+プログラムで「亀」の歩く方向と，歩く距離を指定します．
+方向は向く方向と角度を指定します．歩く距離は歩く方法と距離を指定します．
+</p><p>
+向く方向の指定はRIGHTとLEFTが
+あって，RIGHTは時計回りに，LEFTは反時計回りにそれぞれ，指定された度数(0〜
+360)回転します．
+</p><p>
+歩く(MOVE)距離の指定は画面のピクセル単位で行います．通常はペンは下げられた状態
+(DOWN)で歩いた分だけ線が描かれますが，ペンを持ち上げた状態(UP)であれば，
+線は描かれません．
+また，色(BLACK,
+RED, BLUE, GREEN, YELLOW) を指定することによって，線の色を変えることが
+できます．
+</p>
+<p>
+例えば，以下のように亀を制御すれば，その下の図のような
+絵が描かれます．
+</p>
+<pre class="ref"> RIGHT 90
+ MOVE 50
+ LEFT 135
+ MOVE 25
+ LEFT 180
+ UP
+ MOVE 25
+ RIGHT 90
+ DOWN
+ DRAW 25
+ UP
+ MOVE 25
+</pre>
+<img src="./フ&#12442;ロク&#12441;ラミンク&#12441;演習 第1回目_files/turtle.png" width="800">
+
+<p>では，実際にこれをJavaで行ってみましょう．
+</p>
+<p>では，まず 
+<a href="https://mm.cs.uec.ac.jp/pro/code/1/Turtle.java">Turtle.java</a> と
+<a href="https://mm.cs.uec.ac.jp/pro/code/1/TurtleFrame.java">TurtleFrame.java</a>
+をそれぞれ右クリックで「名前を付けてリンク先を保存」を選択して，
+ダウンロードして下さい．そして，
+</p>
+<pre class="ref">  javac -encoding utf-8 Turtle.java TurtleFrame.java
+</pre>
+<p>
+としてコンパイルしましょう．<b>
+(Windowsの漢字コードはshift-jisですが，
+サンプルコードはすべてIEDの環境用に UTF-8になっています．
+-encoding UTF-8 のオプションは，自宅windowsでコンパイルするときに必要です．
+Mac, linuxは標準で漢字コードがUTF-8なので不要です．)</b>
+</p>
+
+<p><span style="color:red">
+IED環境では，なぜか今年の夏のバージョンアップで，漢字を含んだ .java のコンパイルにオプションが常に必要になりました．
+</span></p>
+<pre class="ref">export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8" 
+</pre>
+<p><span style="color:red">
+と .bashrc に書いておくと，オプションが省略できます．
+</span></p>
+
+<p>
+先ほどのサンプルと同じ動作をするプログラムは次の様になります．
+</p>
+<div><div id="highlighter_451203" class="syntaxhighlighter  java"><div class="toolbar"><span><a href="https://mm.cs.uec.ac.jp/pro/text/1.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="java keyword">public</code> <code class="java keyword">class</code> <code class="java plain">Tsamp {</code></div><div class="line number2 index1 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java keyword">public</code> <code class="java keyword">static</code> <code class="java keyword">void</code> <code class="java plain">main(String args[]){</code></div><div class="line number3 index2 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">TurtleFrame f;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// TurtleFrame型の変数 f の宣言</code></div><div class="line number4 index3 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">f =&nbsp; </code><code class="java keyword">new</code> <code class="java plain">TurtleFrame();&nbsp;&nbsp;&nbsp; </code><code class="java comments">// TurtleFrame(表示フレーム)を生成しfに代入</code></div><div class="line number5 index4 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">Turtle m = </code><code class="java keyword">new</code> <code class="java plain">Turtle();&nbsp;&nbsp; </code><code class="java comments">// Turtle(亀)を生成し，m の初期値として代入</code></div><div class="line number6 index5 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">f.add(m);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// f(表示フレーム) に m(亀) を追加</code></div><div class="line number7 index6 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">m.rt(</code><code class="java value">180</code><code class="java plain">);&nbsp; </code><code class="java comments">// 亀を下に向けます．(ライブラリの初期状態では上を向いています)</code></div><div class="line number8 index7 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">m.fd(</code><code class="java value">50</code><code class="java plain">);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 前に 50 進め</code></div><div class="line number9 index8 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">m.lt(</code><code class="java value">135</code><code class="java plain">);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 左に 135 度回り</code></div><div class="line number10 index9 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">m.fd(</code><code class="java value">25</code><code class="java plain">);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 前に 25 進め</code></div><div class="line number11 index10 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">m.rt(</code><code class="java value">180</code><code class="java plain">);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 右に 180 度回転 (方向転換)</code></div><div class="line number12 index11 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">m.up(); m.fd(</code><code class="java value">25</code><code class="java plain">); m.down();</code><code class="java comments">// 前に ペンをあげて 25 進め</code></div><div class="line number13 index12 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">m.rt(</code><code class="java value">90</code><code class="java plain">);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 右に 90度回転</code></div><div class="line number14 index13 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">m.fd(</code><code class="java value">25</code><code class="java plain">);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="java comments">// 前に 25 進め</code></div><div class="line number15 index14 alt2"><code class="java spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="java plain">m.up(); m.fd(</code><code class="java value">25</code><code class="java plain">); m.down();</code><code class="java comments">// 前に ペンをあげて 25 進め</code></div><div class="line number16 index15 alt1"><code class="java spaces">&nbsp;&nbsp;&nbsp;</code><code class="java plain">}</code></div><div class="line number17 index16 alt2"><code class="java plain">}</code></div></div></td></tr></tbody></table></div></div>
+<p>
+タイプするのは面倒なので，同様に
+<a href="https://mm.cs.uec.ac.jp/pro/code/1/Tsamp.java">Tsamp.java</a>
+を右クリックしてダウンロードしましょう．
+</p>
+<pre class="ref">  javac -encoding utf8 Tsamp.java
+  java Tsamp
+</pre><p>
+で実行できます．</p>
+<p>
+上記の例では，左右の回転，前進，ペンの上げ下げしか行っていません．
+これだけでいろいろな絵が描けるようになります．
+まとめると以下のようになります．</p>
+<pre class="ref">  m.rt(n) : 亀m を 右にn度回転
+  m.lt(n) : 亀m を 左にn度回転
+  m.fd(n) : 亀m が nピクセル前進
+  m.up()  : 亀m のペンをあげる
+  m.down(): 亀m のペンを下げる
+</pre>
+<p>
+なお，初期状態では，TurtleFrame(表示フレーム)の大きさは400x400で，
+亀は中央の200x200の座標の位置に上向きで静止しています．では，
+亀の動作を変えて，遊んでみましょう．6行目までは常に同じで構いませんので，
+7行目から15行目を変えてみましょう．
+</p>
+
+<div class="rep">
+<h1>練習問題2&nbsp;&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="window.open('../up.cgi?vol=1&amp;no=2', '',
+'width=800,height=800,scrollbars=yes'); void(0);" style="font-size:large;">
+</h1> 
+<p>for か whileを使って，多角形を書いてみましょう．
+20角形を書いてみて下さい．(ヒント：n角形を描くときは，
+360/n 度だけ回転します．)</p>
+
+<p>forとwhileは，C言語と全く同じです．
+i をループ変数として1から20までループさせるには，
+forの場合，whileの場合それぞれ
+以下のように書きます．</p>
+<pre class="ref">  for(int i=1;i&lt;=20;i++){
+    実行する文
+  }
+
+  int i=1;
+  while(i++&lt;=20){
+    実行する文
+  }
+</pre>
+<p>
+プログラムのテキストだけでなくて，
+結果をスクリーンキャプチャして，PDFでアップロードして下さい．
+<a href="https://mm.cs.uec.ac.jp/pro/screen.html">ここ</a> を参考にして下さい．
+</p>
+</div>
+
+<div class="rep">
+<h1>練習問題3&nbsp;&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="window.open('../up.cgi?vol=1&amp;no=3', '',
+'width=800,height=800,scrollbars=yes'); void(0);" style="font-size:large;">
+</h1> 
+<p>練習問題2では，回転角度は
+360/n 度でしたが，(360*k)/n 度 (kは2以上)
+にすると星形のようなギザギザした図形を書くことが
+出来ます．
+</p>
+<p>自由に星形図形を書いてみて下さい．(星型の提出は必須)
+</p>
+<p>
+星形に限らず面白い図形が書けたら提出してみて下さい．
+2重ループを使うと面白いでしょう．
+(面白い図形の提出は任意)
+</p>
+</div>
+
+<div class="rep">
+<h1>練習問題4 (自由課題，提出は任意)
+&nbsp;&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="window.open('../up.cgi?vol=1&amp;no=4', '',
+'width=800,height=800,scrollbars=yes'); void(0);" style="font-size:large;">
+</h1>
+<p>
+エラトステネスのふるいを用いて，200までの素数を表示するプログラムを<font color="red">Java言語</font>で書いてください．配列を用いるようにしましょう．
+</p>
+<p>
+(ヒント：200までの配列を用意して，2,3,5,7,11,13,...の倍数にマークをつけていき，
+最後までマークされずに残った数が素数になる．数をふるいにかけていって，最後まで残った数が 素数 ということになります．)
+</p>
+
+</div>
+
+
+
+
+<hr>
+<div class="rep">
+<h1>練習問題5 (自由課題，提出は任意)
+&nbsp;&nbsp;&nbsp;
+<input type="button" value="解答提出" onclick="window.open('../up.cgi?vol=1&amp;no=5', '',
+'width=800,height=800,scrollbars=yes'); void(0);" style="font-size:large;">
+</h1>
+<p>
+今日の感想があれば書いて下さい．
+演習内容や練習問題提出システム，演習HPへの要望などもあればどうぞ．
+</p>
+</div>
+
+<hr><i>電気通信大学 学域I類 メディア情報学プログラム 4学期 プログラミング演習 資料<br>
+Last modified: Thursday, 01-Oct-2026 23:45:48 JST</i><br>
+ 
+</body></html>
