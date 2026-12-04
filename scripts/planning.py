@@ -112,6 +112,7 @@ def prompt(plan, team, member, task):
         '実装に応じた確認を行い、実行コマンド・環境・結果・未確認点を証拠として記録してください。',
         f"終わったら自分のタスクJSONのstatus・evidence・handoff・nextAction・updatedAtを更新し、python3 scripts/planning.py build --owner {member['id']} と python3 scripts/planning.py check を実行してください。",
         f"自分のブランチをpushして最新の既定ブランチ向けにPRを作成し、{reviewer}さんの確認待ちにしてください。人の確認前に完了扱い・自動マージをしないでください。",
+        '授業の作業終了時は、タスクが途中でも docs/class-report.md に従い、当日の本人の実績から練習問題1の下書きを出してください。練習問題2は空欄で渡し、任意で本人が書くよう促してください。',
         '着手前に不明点があれば既存資料から確認し、依存が未確定なら独立に進められる範囲を進めてください。'
     ])
 
