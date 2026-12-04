@@ -17,11 +17,18 @@
     <div class="eyebrow">総理大臣を目指せ！ / TEAM WORKSPACE</div>
     <h1>今週、誰が何をする？</h1>
     <p>担当項目を押すと、手順・完了条件・Claude / Codexへの依頼文が開きます。</p>
-    <div class="notice">レポート締切：2027年2月16日（火）23:59 JST。発表日は確認待ちです。進捗はこのcheckoutの記録を表示します。最新の共有記録はGitHubからpullしてください。</div>
+    <div class="notice">レポート締切：2027年2月16日（火）23:59 JST。発表日は確認待ちです。日付を選ぶと、その週の担当作業が表示されます。</div>
   </header>
   <main class="workspace">
     <section class="calendar" aria-labelledby="calendar-heading">
-      <div class="section-head"><h2 id="calendar-heading">週次カレンダー</h2><span id="progress" class="meta" aria-live="polite"></span></div>
+      <div class="section-head"><h2 id="calendar-heading">月間カレンダー</h2><span id="progress" class="meta" aria-live="polite"></span></div>
+      <div class="month-controls">
+        <button id="previous-month" type="button" aria-label="前の月">前月</button>
+        <strong id="month-heading" aria-live="polite"></strong>
+        <button id="next-month" type="button" aria-label="次の月">翌月</button>
+      </div>
+      <div id="month-days" aria-labelledby="month-heading"></div>
+      <p id="issue-sync" class="meta" role="status">GitHubのIssueを確認中</p>
       <div class="member-head" aria-hidden="true"><span>久米 / 進行・結合</span><span>金子 / マス・カード</span><span>藤代 / 画面・操作</span></div>
       <div id="weeks"></div>
     </section>
@@ -30,6 +37,7 @@
       <div class="detail-top"><span id="task-id" class="eyebrow"></span><span id="task-status" class="status"></span></div>
       <h2 id="task-heading">担当項目を選んでください</h2>
       <p id="task-owner" class="meta"></p>
+      <div id="task-issue"></div>
       <h3>今週のゴール</h3><p id="week-goal"></p>
       <h3>具体的にすること</h3><ol id="task-steps"></ol>
       <h3>渡す成果物</h3><p id="task-deliverable"></p>
@@ -41,7 +49,7 @@
       <label for="task-prompt" class="meta">自分のAIに貼り付けて、このタスクを開始</label>
       <textarea id="task-prompt" readonly spellcheck="false"></textarea>
       <div id="copy-result" role="status" aria-live="polite"></div>
-      <p class="meta">状態は担当別JSONで更新し、PRで共有します。このページからGitHubを書き換えることはありません。</p>
+      <p class="meta">Issueの状態はGitHubから取得します。実績・引継ぎの記録は担当別JSONをPRで共有します。</p>
     </aside>
   </main>
   <footer>3人共通の入口：AGENTS.md / CLAUDE.md · 運用：docs/ai-workflow.md · 記録：planning/tasks/</footer>

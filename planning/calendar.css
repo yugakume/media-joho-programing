@@ -6,3 +6,16 @@
 @media(prefers-color-scheme:dark){:root{--bg:#101922;--panel:#182431;--ink:#e5edf6;--muted:#a9bacd;--line:#34485b;--brand:#8ac8f2;--accent:#223b50;--green:#75d7aa;--orange:#edbc75;--red:#f09398;--purple:#c9acf4;--shadow:none}#copy-prompt{background:#236c9b;color:#fff}}
 @media print{.workspace{display:block}#task-detail{position:static;max-height:none;overflow:visible}.task-card{break-inside:avoid}.week{break-inside:avoid}#copy-prompt{display:none}}
 #return-to-calendar{display:none;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:.5rem .75rem;min-height:44px;margin-bottom:1rem;font-size:.9rem}@media(max-width:1000px){#return-to-calendar{display:inline-block}}
+
+.month-controls{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.8rem}
+.month-controls button,.calendar-day{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:.35rem .55rem}
+#month-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}
+.weekday{text-align:center;color:var(--muted);font-size:.875rem}
+.calendar-day{display:flex;flex-direction:column;align-items:center;min-width:0;padding:.25rem}
+.calendar-day.planned{background:var(--accent)}
+.calendar-day[aria-pressed=true]{outline:2px solid var(--brand);outline-offset:-2px}
+.calendar-day[aria-current=date]{font-weight:750}
+.day-label{font-size:.75rem;color:var(--brand)}
+#issue-sync{margin:.65rem 0 1rem}
+.status[data-state="Issue完了"]::before{background:var(--green)}
+.status[data-state="Issue未終了"]::before{background:var(--brand)}
