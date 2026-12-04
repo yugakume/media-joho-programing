@@ -3,7 +3,7 @@ window.TEAM_RECORDS["fujishiro"] = [
   {
     "id": "w01-fujishiro",
     "weekId": "w01",
-    "status": "未確認",
+    "status": "作業中",
     "steps": [
       "日本語を表示する小さなSwing画面を作り、IEDのjava -versionとjava -jarの結果を記録する。",
       "1280×720で盤面、4人の権力・資金、サイコロボタンを配置する。Model未接続なら仮データと明記する。",
@@ -15,13 +15,15 @@ window.TEAM_RECORDS["fujishiro"] = [
         "kind": "integration"
       }
     ],
-    "evidence": [],
+    "evidence": [
+      "久米が本日の画面作業を代行。Java 21のヘッドレス環境でJARのSwing描画・ボタン操作・日本語タイトルの字形を確認。Issue #3。"
+    ],
     "reviewedBy": null,
     "reviewedAt": null,
     "blocker": "",
-    "nextAction": "",
-    "handoff": "",
-    "updatedAt": null,
+    "nextAction": "IEDでJava版と通常のウィンドウ起動を実機確認する。",
+    "handoff": "仮データの画面サンプルはprototypes/w01。モデル結合は未確認。",
+    "updatedAt": "2026-12-04",
     "label": "画面の骨組み・IED起動",
     "deliverable": "1280×720の盤面、4人の状態、サイコロボタンを仮データで表示。IEDでJava版・日本語表示を確認。",
     "acceptance": "IEDでjava -jarが起動し、日本語が読める。バージョン・実行結果・画面写真を残す。",
@@ -62,7 +64,7 @@ window.TEAM_RECORDS["fujishiro"] = [
     "deliverable": "ボタンをControllerに接続。手札選択、カード使用、簡易期末画面を表示。",
     "acceptance": "手札のカードを選んで使え、使用後の手札と4人の数値が再描画される。",
     "owner": "fujishiro",
-    "prompt": "私は藤代です。https://github.com/yugakume/media-joho-programing の w02-fujishiro を進めてください。\nAGENTS.md（ClaudeはCLAUDE.mdも）、docs/ai-workflow.md、planning/team.json、docs/contracts.md、ゲーム・技術要件を読んでください。\n対象：planning/tasks/fujishiro.json の w02-fujishiro。週：2026-12-11〜2026-12-17（JST・仮日程）。\n担当：画面・入力・IED動作確認。Swingの画面とControllerを担当。ゲーム計算はModelへ依頼し、ModelへSwing依存を入れない。\n今週の全体ゴール：GUIでサイコロ→移動→マス効果→次の人が4人で回り、1期が終了する。\n今回の成果物：ボタンをControllerに接続。手札選択、カード使用、簡易期末画面を表示。\n具体的な手順：\n1. サイコロと次の人ボタンをControllerへ接続し、GameListenerの通知で再描画する。\n2. 手札の一覧と選択、対象選択、カード使用後の更新を実装する。\n3. 4人の12ターンを画面だけで回し、簡易期末画面まで到達する。二重押しも確認する。\n完了条件：手札のカードを選んで使え、使用後の手札と4人の数値が再描画される。\n依存：w01-kume（結合前に確認）, w01-kaneko（結合前に確認）, w01-fujishiro（結合前に確認）\nまず最新の既定ブランチ、手元の変更、既存実装、依存タスクの記録を確認し、作業ブランチを用意してください。\nブランチ名の目安：work/fujishiro/w02。既存ブランチに途中の作業があれば保護して継続してください。\n担当領域：src/souri/Main.java、src/souri/view/、src/souri/controller/、test/ui/、docs/report/fujishiro.md、planning/tasks/fujishiro.json、planning/generated/fujishiro.js\n共有APIや他担当領域の変更は、先に変更案と影響を記録して関係者の合意を得てください。\n実装に応じた確認を行い、実行コマンド・環境・結果・未確認点を証拠として記録してください。\n終わったら自分のタスクJSONのstatus・evidence・handoff・nextAction・updatedAtを更新し、python3 scripts/planning.py build --owner fujishiro と python3 scripts/planning.py check を実行してください。\n自分のブランチをpushして最新の既定ブランチ向けにPRを作成し、久米さんの確認待ちにしてください。人の確認前に完了扱い・自動マージをしないでください。\n授業の作業終了時は、タスクが途中でも docs/class-report.md に従い、当日の本人の実績から練習問題1の下書きを出してください。練習問題2は空欄で渡し、任意で本人が書くよう促してください。\nこの授業ではゲームの開発を進める。政治制度の説明、まめちしき、カードやマスの細かいネタで判断に迷ったら、チームで一番詳しい久米に具体的な案と確認点を伝えて相談する。回答待ちの間も、仮データなどで独立して進められる実装・動作確認を続ける。その他、資料を読んでも解決しない不明点は作業を依頼した本人に相談する。\n着手前に不明点があれば既存資料から確認し、依存が未確定なら独立に進められる範囲を進めてください。"
+    "prompt": "私は藤代です。https://github.com/yugakume/media-joho-programing の w02-fujishiro を進めてください。\nAGENTS.md（ClaudeはCLAUDE.mdも）、docs/ai-workflow.md、planning/team.json、docs/contracts.md、ゲーム・技術要件を読んでください。\n対象：planning/tasks/fujishiro.json の w02-fujishiro。週：2026-12-11〜2026-12-17（JST・仮日程）。\n担当：画面・入力・IED動作確認。Swingの画面とControllerを担当。ゲーム計算はModelへ依頼し、ModelへSwing依存を入れない。\n今週の全体ゴール：12月18日の授業に向け、GUIでサイコロ・移動・マス効果・手番交代が通り、4人で基本の1期を遊べる試遊版を用意する。\n今回の成果物：ボタンをControllerに接続。手札選択、カード使用、簡易期末画面を表示。\n具体的な手順：\n1. サイコロと次の人ボタンをControllerへ接続し、GameListenerの通知で再描画する。\n2. 手札の一覧と選択、対象選択、カード使用後の更新を実装する。\n3. 4人の12ターンを画面だけで回し、簡易期末画面まで到達する。二重押しも確認する。\n完了条件：手札のカードを選んで使え、使用後の手札と4人の数値が再描画される。\n依存：w01-kume（結合前に確認）, w01-kaneko（結合前に確認）, w01-fujishiro（結合前に確認）\nまず最新の既定ブランチ、手元の変更、既存実装、依存タスクの記録を確認し、作業ブランチを用意してください。\nブランチ名の目安：work/fujishiro/w02。既存ブランチに途中の作業があれば保護して継続してください。\n担当領域：src/souri/Main.java、src/souri/view/、src/souri/controller/、test/ui/、docs/report/fujishiro.md、planning/tasks/fujishiro.json、planning/generated/fujishiro.js\n共有APIや他担当領域の変更は、先に変更案と影響を記録して関係者の合意を得てください。\n実装に応じた確認を行い、実行コマンド・環境・結果・未確認点を証拠として記録してください。\n終わったら自分のタスクJSONのstatus・evidence・handoff・nextAction・updatedAtを更新し、python3 scripts/planning.py build --owner fujishiro と python3 scripts/planning.py check を実行してください。\n自分のブランチをpushして最新の既定ブランチ向けにPRを作成し、久米さんの確認待ちにしてください。人の確認前に完了扱い・自動マージをしないでください。\n授業の作業終了時は、タスクが途中でも docs/class-report.md に従い、当日の本人の実績から練習問題1の下書きを出してください。練習問題2は空欄で渡し、任意で本人が書くよう促してください。\nこの授業ではゲームの開発を進める。政治制度の説明、まめちしき、カードやマスの細かいネタで判断に迷ったら、チームで一番詳しい久米に具体的な案と確認点を伝えて相談する。回答待ちの間も、仮データなどで独立して進められる実装・動作確認を続ける。その他、資料を読んでも解決しない不明点は作業を依頼した本人に相談する。\n着手前に不明点があれば既存資料から確認し、依存が未確定なら独立に進められる範囲を進めてください。"
   },
   {
     "id": "w03-fujishiro",
@@ -90,7 +92,7 @@ window.TEAM_RECORDS["fujishiro"] = [
     "deliverable": "選挙資金の入力、当落・政権・役職・収支の表示、次の期への操作。",
     "acceptance": "画面操作だけで1期から2期へ進み、資金不足や入力不正でも停止しない。",
     "owner": "fujishiro",
-    "prompt": "私は藤代です。https://github.com/yugakume/media-joho-programing の w03-fujishiro を進めてください。\nAGENTS.md（ClaudeはCLAUDE.mdも）、docs/ai-workflow.md、planning/team.json、docs/contracts.md、ゲーム・技術要件を読んでください。\n対象：planning/tasks/fujishiro.json の w03-fujishiro。週：2026-12-18〜2026-12-24（JST・仮日程）。\n担当：画面・入力・IED動作確認。Swingの画面とControllerを担当。ゲーム計算はModelへ依頼し、ModelへSwing依存を入れない。\n今週の全体ゴール：1期終了後に総選挙→政権→役職→収支を処理し、次の期をGUIで開始できる。\n今回の成果物：選挙資金の入力、当落・政権・役職・収支の表示、次の期への操作。\n具体的な手順：\n1. 期末に選挙資金を入力できる画面を作り、残高を超える値や不正入力を扱う。\n2. 当落・政権・役職・収支の表示を通知に接続する。\n3. GUIのみで1期から2期へ進め、入力不正でも停止しない確認結果を残す。\n完了条件：画面操作だけで1期から2期へ進み、資金不足や入力不正でも停止しない。\n依存：w02-fujishiro（結合前に確認）\nまず最新の既定ブランチ、手元の変更、既存実装、依存タスクの記録を確認し、作業ブランチを用意してください。\nブランチ名の目安：work/fujishiro/w03。既存ブランチに途中の作業があれば保護して継続してください。\n担当領域：src/souri/Main.java、src/souri/view/、src/souri/controller/、test/ui/、docs/report/fujishiro.md、planning/tasks/fujishiro.json、planning/generated/fujishiro.js\n共有APIや他担当領域の変更は、先に変更案と影響を記録して関係者の合意を得てください。\n実装に応じた確認を行い、実行コマンド・環境・結果・未確認点を証拠として記録してください。\n終わったら自分のタスクJSONのstatus・evidence・handoff・nextAction・updatedAtを更新し、python3 scripts/planning.py build --owner fujishiro と python3 scripts/planning.py check を実行してください。\n自分のブランチをpushして最新の既定ブランチ向けにPRを作成し、久米さんの確認待ちにしてください。人の確認前に完了扱い・自動マージをしないでください。\n授業の作業終了時は、タスクが途中でも docs/class-report.md に従い、当日の本人の実績から練習問題1の下書きを出してください。練習問題2は空欄で渡し、任意で本人が書くよう促してください。\nこの授業ではゲームの開発を進める。政治制度の説明、まめちしき、カードやマスの細かいネタで判断に迷ったら、チームで一番詳しい久米に具体的な案と確認点を伝えて相談する。回答待ちの間も、仮データなどで独立して進められる実装・動作確認を続ける。その他、資料を読んでも解決しない不明点は作業を依頼した本人に相談する。\n着手前に不明点があれば既存資料から確認し、依存が未確定なら独立に進められる範囲を進めてください。"
+    "prompt": "私は藤代です。https://github.com/yugakume/media-joho-programing の w03-fujishiro を進めてください。\nAGENTS.md（ClaudeはCLAUDE.mdも）、docs/ai-workflow.md、planning/team.json、docs/contracts.md、ゲーム・技術要件を読んでください。\n対象：planning/tasks/fujishiro.json の w03-fujishiro。週：2026-12-18〜2026-12-24（JST・仮日程）。\n担当：画面・入力・IED動作確認。Swingの画面とControllerを担当。ゲーム計算はModelへ依頼し、ModelへSwing依存を入れない。\n今週の全体ゴール：12月18日の授業で4人が基本の1期を試遊。以降は見つかったバグ修正と調整を優先し、未実装の必須機能も埋める。\n今回の成果物：選挙資金の入力、当落・政権・役職・収支の表示、次の期への操作。\n具体的な手順：\n1. 期末に選挙資金を入力できる画面を作り、残高を超える値や不正入力を扱う。\n2. 当落・政権・役職・収支の表示を通知に接続する。\n3. GUIのみで1期から2期へ進め、入力不正でも停止しない確認結果を残す。\n完了条件：画面操作だけで1期から2期へ進み、資金不足や入力不正でも停止しない。\n依存：w02-fujishiro（結合前に確認）\nまず最新の既定ブランチ、手元の変更、既存実装、依存タスクの記録を確認し、作業ブランチを用意してください。\nブランチ名の目安：work/fujishiro/w03。既存ブランチに途中の作業があれば保護して継続してください。\n担当領域：src/souri/Main.java、src/souri/view/、src/souri/controller/、test/ui/、docs/report/fujishiro.md、planning/tasks/fujishiro.json、planning/generated/fujishiro.js\n共有APIや他担当領域の変更は、先に変更案と影響を記録して関係者の合意を得てください。\n実装に応じた確認を行い、実行コマンド・環境・結果・未確認点を証拠として記録してください。\n終わったら自分のタスクJSONのstatus・evidence・handoff・nextAction・updatedAtを更新し、python3 scripts/planning.py build --owner fujishiro と python3 scripts/planning.py check を実行してください。\n自分のブランチをpushして最新の既定ブランチ向けにPRを作成し、久米さんの確認待ちにしてください。人の確認前に完了扱い・自動マージをしないでください。\n授業の作業終了時は、タスクが途中でも docs/class-report.md に従い、当日の本人の実績から練習問題1の下書きを出してください。練習問題2は空欄で渡し、任意で本人が書くよう促してください。\nこの授業ではゲームの開発を進める。政治制度の説明、まめちしき、カードやマスの細かいネタで判断に迷ったら、チームで一番詳しい久米に具体的な案と確認点を伝えて相談する。回答待ちの間も、仮データなどで独立して進められる実装・動作確認を続ける。その他、資料を読んでも解決しない不明点は作業を依頼した本人に相談する。\n着手前に不明点があれば既存資料から確認し、依存が未確定なら独立に進められる範囲を進めてください。"
   },
   {
     "id": "w04-fujishiro",
