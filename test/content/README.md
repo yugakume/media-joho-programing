@@ -20,6 +20,8 @@ java -cp /tmp/souri-content content.ContentCheck resources/souri/data/trivia.txt
 
 すべての確認が通ると最後に `OK` を表示し、失敗すると終了コード1で止まる。
 
+2026-12-04（Windows、Temurin 21.0.12、`javac --release 8`）：マス5種・出自2種・カード3種・まめちしきの確認30件がすべて通り `OK`。IEDでは未実行。`check.sh` 自体はこのPCで未実行（同じ javac / java コマンドを直接実行）。
+
 ## 設計の案（久米と確認したい点）
 
 - マス・カードは**議員を直接書き換えず、効果（`Effect`）を返す**案。`GameModel` が効果を議員へ反映し、`GameListener.onEvent` で通知する。
@@ -66,5 +68,6 @@ java -cp /tmp/souri-content content.ContentCheck resources/souri/data/trivia.txt
 2. マスの引数：`onLanded(Politician p, GameModel m)` の代わりに、出目と議員の読み取り情報を受け取る形でよいか（マスから `GameModel` を書き換えない）。
 3. 仮の数値：委員会＝権力+出目、メディア＝出目で半々、強行採決の選挙不利＝−2、半分は切り捨て、初期値＝権力10・資金20。
 4. 官僚出身の「メディア半分」はマイナス（−2→−1）にもかけてよいか（不利な点なのに損が減る）。
-5. カード使用不可のとき：`canUse` が `false` なら `GameModel` は何も変えず、理由の文を返す案でよいか。
-6. 政治ネタ：`resources/souri/data/trivia.txt` のまめちしき文（演説・後援会・委員会・本会議・報道）の内容が正確か。
+5. 権力・資金がマイナスになってよいか（確認用では権力10の1位に週刊誌スクープで −15 → −5）。0で止めるなら、反映する `GameModel` 側で止める案。
+6. カード使用不可のとき：`canUse` が `false` なら `GameModel` は何も変えず、理由の文を返す案でよいか。
+7. 政治ネタ：`resources/souri/data/trivia.txt` のまめちしき文（演説・後援会・委員会・本会議・報道）の内容が正確か。
