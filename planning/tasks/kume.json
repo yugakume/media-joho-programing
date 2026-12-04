@@ -1,0 +1,301 @@
+{
+  "owner": "kume",
+  "tasks": [
+    {
+      "id": "w01-kume",
+      "weekId": "w01",
+      "status": "未確認",
+      "steps": [
+        "tech-requirements.md第4章を開き、GameModelとGameListenerの引数・戻り値・通知順を3人で確認し、contracts.mdへ合意を残す。",
+        "GameSettings、GameResult、GameEvent、TermResult、Politicianの最低限の項目をそろえ、共有型を先にPRにする。",
+        "4人が順に3回ずつ動く確認用mainをtest/coreに用意し、12ターンと期末到達のログを残す。build.sh・jar.shを整える。"
+      ],
+      "dependencies": [],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w02-kume",
+      "weekId": "w02",
+      "status": "未確認",
+      "steps": [
+        "前週の3人のPRと接続仕様を確認し、統合に必要な共有型をそろえる。",
+        "ControllerからrollDiceとendTurnを呼び、移動・状態変更・期末の通知を発行する。",
+        "GUIで4人×3ターンを操作し、画面とModelの位置・権力・資金・現在プレイヤーが一致することを確認する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w01-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w01-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w01-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w03-kume",
+      "weekId": "w03",
+      "status": "未確認",
+      "steps": [
+        "当落・政権・役職・収支の処理順を確認し、同点・全員落選のルールをcontracts.mdに合意として記録する。",
+        "期末処理から次の期へ進める。役職条件・出自補正は金子のデータを呼び、UIの計算をModelへ集める。",
+        "当選、落選、政権交代、同点の例を確認し、収支が二重加算されないログを残す。"
+      ],
+      "dependencies": [
+        {
+          "id": "w02-kume",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w04-kume",
+      "weekId": "w04",
+      "status": "未確認",
+      "steps": [
+        "手番または期末の気になる動作を1つ選ぶ。",
+        "再現できる操作・期待結果・実際の結果を記録する。問題なしの場合も確認した範囲を書く。",
+        "休み明けの修正候補に優先度と次の対応を付ける。"
+      ],
+      "dependencies": [
+        {
+          "id": "w03-kume",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w05-kume",
+      "weekId": "w05",
+      "status": "未確認",
+      "steps": [
+        "requirements.md第11章を開き、進行の必須機能を列挙する。",
+        "3・8・15期の選択と終了条件を実装に照らし、未確認と未実装を分ける。",
+        "残作業に優先度・依存先・1/14までの対応順を付ける。"
+      ],
+      "dependencies": [
+        {
+          "id": "w04-kume",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w06-kume",
+      "weekId": "w06",
+      "status": "未確認",
+      "steps": [
+        "必須一覧から進行の残りを実装し、生まれガチャ・期数選択・勝敗を接続する。",
+        "3期・8期の終了を確認してから、15期を結果画面まで通す。",
+        "必須機能一覧に確認結果と証拠を付け、未達があれば完了にせず残作業を記録する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w05-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w05-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w05-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w07-kume",
+      "weekId": "w07",
+      "status": "未確認",
+      "steps": [
+        "3期・固定出目で発表に使うデモを作り、通常の乱数動作と区別する。",
+        "ソースとclassを含むJARを作り、IEDでリソース読込も確認する。",
+        "計3回の通し確認を全員で記録し、概要・設計スライドをまとめる。"
+      ],
+      "dependencies": [
+        {
+          "id": "w06-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w06-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w06-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w08-kume",
+      "weekId": "w08",
+      "status": "未確認",
+      "steps": [
+        "提出候補のコードと全体クラス図を見直す。",
+        "表紙・概要・全体設計と自分のプログラム説明を執筆し、文責を明記する。",
+        "感想を追加し、発表日が確定していれば担当説明と質疑の準備も確認する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w07-kume",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w09-kume",
+      "weekId": "w09",
+      "status": "未確認",
+      "steps": [
+        "3人の初稿を同じ版にそろえて1つのPDFへまとめる。",
+        "考察、行番号付きコード付録、文責一覧を加える。",
+        "見出し・図・ページ番号と提出要件を確認し、全員へPDFを渡す。"
+      ],
+      "dependencies": [
+        {
+          "id": "w08-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w08-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w08-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w10-kume",
+      "weekId": "w10",
+      "status": "未確認",
+      "steps": [
+        "提出候補のコミットとPDF・JARの版を対応させる。",
+        "表紙・文責・感想・図・コード付録の欠落や空欄を確認する。",
+        "3人で読み合わせ、重大な未解決事項があれば対応の担当を決める。"
+      ],
+      "dependencies": [
+        {
+          "id": "w09-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w09-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w09-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w11-kume",
+      "weekId": "w11",
+      "status": "未確認",
+      "steps": [
+        "正式な締切と提出先を授業の案内で再確認する。",
+        "内部目標2/13までにPDFとJARを指定先へ提出する。",
+        "提出日時・版・受領画面を記録し、3人へ見える形で保存する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w10-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w10-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w10-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    }
+  ]
+}

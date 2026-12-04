@@ -1,0 +1,306 @@
+{
+  "owner": "fujishiro",
+  "tasks": [
+    {
+      "id": "w01-fujishiro",
+      "weekId": "w01",
+      "status": "未確認",
+      "steps": [
+        "日本語を表示する小さなSwing画面を作り、IEDのjava -versionとjava -jarの結果を記録する。",
+        "1280×720で盤面、4人の権力・資金、サイコロボタンを配置する。Model未接続なら仮データと明記する。",
+        "画面写真・実行コマンド・確認環境を残す。IEDへ接続できなければブロック理由と利用予定を記録する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w01-kume",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w02-fujishiro",
+      "weekId": "w02",
+      "status": "未確認",
+      "steps": [
+        "サイコロと次の人ボタンをControllerへ接続し、GameListenerの通知で再描画する。",
+        "手札の一覧と選択、対象選択、カード使用後の更新を実装する。",
+        "4人の12ターンを画面だけで回し、簡易期末画面まで到達する。二重押しも確認する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w01-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w01-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w01-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w03-fujishiro",
+      "weekId": "w03",
+      "status": "未確認",
+      "steps": [
+        "期末に選挙資金を入力できる画面を作り、残高を超える値や不正入力を扱う。",
+        "当落・政権・役職・収支の表示を通知に接続する。",
+        "GUIのみで1期から2期へ進め、入力不正でも停止しない確認結果を残す。"
+      ],
+      "dependencies": [
+        {
+          "id": "w02-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w04-fujishiro",
+      "weekId": "w04",
+      "status": "未確認",
+      "steps": [
+        "文字切れ、二重押下、操作案内のうち1点を選ぶ。",
+        "表示環境と再現操作、画面写真を残す。",
+        "修正候補または問題なしの確認結果を担当記録に書く。"
+      ],
+      "dependencies": [
+        {
+          "id": "w03-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w05-fujishiro",
+      "weekId": "w05",
+      "status": "未確認",
+      "steps": [
+        "タイトル・準備・期数選択・メイン・期末・結果の各画面を起動する。",
+        "到達できる画面、仮表示、未接続、未実装を区別する。",
+        "IED確認の残りと必須画面の作業順を記録する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w04-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w06-fujishiro",
+      "weekId": "w06",
+      "status": "未確認",
+      "steps": [
+        "タイトル・4人の準備・期数選択・簡易ガチャ・結果画面を接続する。",
+        "タイトルから15期の結果画面まで操作し、再開始も確認する。",
+        "担当スライドを含む3人の発表章立てをまとめ、足りない画面資料を洗い出す。"
+      ],
+      "dependencies": [
+        {
+          "id": "w05-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w05-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w05-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w07-fujishiro",
+      "weekId": "w07",
+      "status": "未確認",
+      "steps": [
+        "画面写真と担当スライドをそろえる。",
+        "発表のデモ手順を決め、予備のデモ動画を録画して再生確認する。",
+        "3人で7分±30秒の通しリハーサルを行い、実測時間と改善点を残す。"
+      ],
+      "dependencies": [
+        {
+          "id": "w06-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w06-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w06-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w08-fujishiro",
+      "weekId": "w08",
+      "status": "未確認",
+      "steps": [
+        "ViewとControllerの役割を通知の流れに沿って整理する。",
+        "担当説明と実行例の写真をまとめ、文責を明記する。",
+        "感想を追加し、入力→Model→通知→再描画を自分の言葉で説明できるか確認する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w07-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w09-fujishiro",
+      "weekId": "w09",
+      "status": "未確認",
+      "steps": [
+        "金子の説明を読み、画面操作との食い違いを記録する。",
+        "実行例・画面説明・クラス名を提出候補のコードと一致させる。",
+        "久米に自分の説明を確認してもらい、指摘と対応を記録する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w08-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w08-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w08-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w10-fujishiro",
+      "weekId": "w10",
+      "status": "未確認",
+      "steps": [
+        "提出候補のJARをIEDで起動し、日本語表示とリソース読込を確認する。",
+        "画面写真をPDFで開き、文字が読めるか確認する。",
+        "実行した版・環境・結果と残る不具合の優先度を記録する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w09-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w09-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w09-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w11-fujishiro",
+      "weekId": "w11",
+      "status": "未確認",
+      "steps": [
+        "提出されたJARを確認用に取得し、指定環境で起動する。",
+        "正しい版・日本語表示・データ読込を確認する。",
+        "結果を記録し、取り違えがあれば久米へ伝える。"
+      ],
+      "dependencies": [
+        {
+          "id": "w10-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w10-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w10-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    }
+  ]
+}
