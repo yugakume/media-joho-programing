@@ -20,12 +20,13 @@
         "仕様表：test/content/README.md（マス5種、カード候補6種のうちw01で3種、出自2種、【仮】の数値、久米への確認点7件）。",
         "2026-12-04 Windows・Temurin 21.0.12、javac --release 8 -encoding UTF-8 で test/content を全件コンパイルし、java -cp <出力先> content.ContentCheck resources/souri/data/trivia.txt を実行。演説マスを共通の型Squareから呼び権力10→13（+3）を確認（コミット419524f）。",
         "同じ実行で、マス5種（演説+3・支援者資金+5・委員会+出目・本会議 与党権力+5／野党資金+3・メディア出目4〜6で+4／1〜3で-2）、出自2種（市民活動家：演説2倍・支援者半分、官僚出身：委員会2倍・メディア半分）、カード3種（組織票・強行採決・週刊誌スクープ）の成功例と使用不可例、まめちしき10件の読込と読込失敗時の継続の計30件がすべて通りOK（コミット285a8fd）。",
-        "未確認：IEDでは未実行。test/content/check.sh はこのPCのサンドボックスでGit Bashが起動できず未実行（同じjavac/javaコマンドを直接実行）。共有型（Politician・GameModel・GameEvent）とは未結合。"
+        "未確認：IEDでは未実行。test/content/check.sh はこのPCのサンドボックスでGit Bashが起動できず未実行（同じjavac/javaコマンドを直接実行）。共有型（Politician・GameModel・GameEvent）とは未結合。",
+        "PR #7（下書き・確認待ち）：https://github.com/yugakume/media-joho-programing/pull/7 。PR先はPR #1未取り込みのためcodex/team-weekly-workflow。"
       ],
       "reviewedBy": null,
       "reviewedAt": null,
       "blocker": "共有型が未合意のため、test/content の仮の型（KariPlayer・Effect）で確認している。src/souri/model への移動は久米の共有型PRと合意待ち。",
-      "nextAction": "久米にtest/content/README.mdの確認点（効果を返す方式、マスの引数、仮の数値、マイナス値、使用不可時、まめちしき文）を相談する。合意後にSquare・Card・Backgroundと子クラスをsrc/souri/model以下へ移し、Politicianで同じ確認を再実行する。藤代にPRのレビューを依頼する。",
+      "nextAction": "久米にtest/content/README.mdの確認点（効果を返す方式、マスの引数、仮の数値、マイナス値、使用不可時、まめちしき文）を相談する。合意後にSquare・Card・Backgroundと子クラスをsrc/souri/model以下へ移し、Politicianで同じ確認を再実行する。藤代にPR #7のレビューを依頼する（藤代はまだリポジトリの共同編集者に入っておらず、GitHub上でレビュアー指定できない）。",
       "handoff": "久米へ：マス・カードは議員を書き換えずEffect（権力・資金・当選判定の増減、相手へかどうか、まめちしきID）を返す案。Square.onLanded(議員, 出目1〜6)、Card.canUse(使う人, 対象)→falseなら何も変えない、Card.play(使う人, 対象)→Effect。出自の倍率はSquare内でBackground.adjustが適用済み。藤代へ：表示名はgetName()、まめちしきはresources/souri/data/trivia.txt（UTF-8、ID・見出し・説明のタブ区切り）。w02でカード残り3種（応援演説・予算配分・裏金の誘惑）を作る。",
       "updatedAt": "2026-12-04"
     },
