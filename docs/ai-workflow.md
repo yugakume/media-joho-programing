@@ -14,7 +14,7 @@
 | 金子 | `kaneko` | マス・カード・出自・説明データ | `planning/tasks/kaneko.json` | 藤代 |
 | 藤代 | `fujishiro` | 画面・入力・IED動作確認 | `planning/tasks/fujishiro.json` | 久米 |
 
-担当は既存MDの案を引き継いだもの。金子・藤代の担当交換が必要なら、3人で合意して `planning/team.json` と週次計画を一緒に更新する。
+担当は上表のとおり確定。金子・藤代の担当交換が必要なら、3人で合意して `planning/team.json` と週次計画を一緒に更新する。
 
 ## 毎週の開始方法
 
