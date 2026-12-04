@@ -1,0 +1,59 @@
+{
+  "repository": "https://github.com/yugakume/media-joho-programing",
+  "integrationBranch": "claude/friendly-cori-o1slob",
+  "integrationBranchNote": "作成時の既定ブランチ。作業開始時にGitHubの最新の既定ブランチを確認する。",
+  "members": [
+    {
+      "id": "kume",
+      "name": "久米",
+      "role": "進行・共有API・結合",
+      "reviewer": "kaneko",
+      "paths": [
+        "src/souri/model/ の進行・共有型（Square/Card/Background/Post/Suspicion/Trivia/Quiz以外）",
+        "build.sh",
+        "jar.sh",
+        "test/core/",
+        "docs/report/kume.md",
+        "planning/tasks/kume.json",
+        "planning/generated/kume.js"
+      ],
+      "boundary": "GameModel・手番・選挙・政権・役職決定・収支・乱数・抽選を担当。効果の子クラスと画面を勝手に変えない。"
+    },
+    {
+      "id": "kaneko",
+      "name": "金子",
+      "role": "マス・カード・出自・説明データ",
+      "reviewer": "fujishiro",
+      "paths": [
+        "src/souri/model/ のSquare/Card/Background/Post/Suspicion/Trivia/Quiz",
+        "src/souri/model/card/",
+        "src/souri/model/square/",
+        "src/souri/model/background/",
+        "src/souri/model/post/",
+        "src/souri/model/suspicion/",
+        "resources/souri/data/",
+        "test/content/",
+        "docs/report/kaneko.md",
+        "planning/tasks/kaneko.json",
+        "planning/generated/kaneko.js"
+      ],
+      "boundary": "マス・カード等の効果とデータを担当。役職データは金子、決定処理は久米。Balanceの値や共有型変更は久米へ提案する。"
+    },
+    {
+      "id": "fujishiro",
+      "name": "藤代",
+      "role": "画面・入力・IED動作確認",
+      "reviewer": "kume",
+      "paths": [
+        "src/souri/Main.java",
+        "src/souri/view/",
+        "src/souri/controller/",
+        "test/ui/",
+        "docs/report/fujishiro.md",
+        "planning/tasks/fujishiro.json",
+        "planning/generated/fujishiro.js"
+      ],
+      "boundary": "Swingの画面とControllerを担当。ゲーム計算はModelへ依頼し、ModelへSwing依存を入れない。"
+    }
+  ]
+}

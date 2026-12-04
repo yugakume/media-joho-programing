@@ -1,0 +1,306 @@
+{
+  "owner": "kaneko",
+  "tasks": [
+    {
+      "id": "w01-kaneko",
+      "weekId": "w01",
+      "status": "未確認",
+      "steps": [
+        "最初の5マス・6カードを一覧にし、効果・使用条件・資金や権力の変化を決める。",
+        "合意したSquare型から演説マスを呼び、権力+3を確認する。同じ仕組みでマス5種、カード3種、出自2種まで広げる。",
+        "test/contentで各効果を呼び出し、変更前後の値を記録して久米へ使い方を渡す。共有型未合意なら仕様表と仮の単体確認まで進める。"
+      ],
+      "dependencies": [
+        {
+          "id": "w01-kume",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w02-kaneko",
+      "weekId": "w02",
+      "status": "未確認",
+      "steps": [
+        "既存3カードの使用条件と効果を確認し、合計6種類以上へ増やす。",
+        "役職の当選回数条件・権力・使用可能なカードをPost系のデータとして整理する。",
+        "使用成功と使用不可の両方をtest/contentで確認し、使用不可なら手札・資金が減らない記録を残す。"
+      ],
+      "dependencies": [
+        {
+          "id": "w01-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w01-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w01-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w03-kaneko",
+      "weekId": "w03",
+      "status": "未確認",
+      "steps": [
+        "出自の選挙補正と役職の当選回数条件を、久米の期末処理から呼べる形で接続する。",
+        "浪人・与党・野党・役職別のカード使用条件を確認する。",
+        "条件の境界値の確認結果を残し、説明文と実際の効果が一致するか照合する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w02-kaneko",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w04-kaneko",
+      "weekId": "w04",
+      "status": "未確認",
+      "steps": [
+        "カードまたはマスの効果・説明文を1つ照合する。",
+        "修正候補と政治用語の説明方針を記録する。",
+        "まめちしき20件の候補を一覧にし、内容の重複を確認する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w03-kaneko",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w05-kaneko",
+      "weekId": "w05",
+      "status": "未確認",
+      "steps": [
+        "実際に呼べるマス・カード・出自を数える。",
+        "まめちしき20件の準備と読込・表示を確認する。",
+        "不足する種類・説明文と残作業を記録し、次週の作業順を決める。"
+      ],
+      "dependencies": [
+        {
+          "id": "w04-kaneko",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w06-kaneko",
+      "weekId": "w06",
+      "status": "未確認",
+      "steps": [
+        "マス5種以上・カード6種以上と出自の不足分を完成する。",
+        "まめちしき20件以上をデータ化し、ゲーム内で表示できるよう藤代へ渡す。",
+        "種類数、使用条件、効果、読込失敗時の扱いを確認して記録する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w05-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w05-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w05-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w07-kaneko",
+      "weekId": "w07",
+      "status": "未確認",
+      "steps": [
+        "通しプレイで数値の問題を記録し、Balanceの変更案を久米へ渡す。",
+        "操作マニュアルを作り、他の人が説明だけで操作できるか確認する。",
+        "実コードの継承・ポリモーフィズムを示す担当スライドを作る。"
+      ],
+      "dependencies": [
+        {
+          "id": "w06-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w06-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w06-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w08-kaneko",
+      "weekId": "w08",
+      "status": "未確認",
+      "steps": [
+        "提出候補のマス・カード・出自のクラスと説明を対応させる。",
+        "自分のプログラム説明と操作マニュアルの初稿を作り、文責を明記する。",
+        "感想と実行例を追加し、他の人に不足点の確認を依頼する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w07-kaneko",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w09-kaneko",
+      "weekId": "w09",
+      "status": "未確認",
+      "steps": [
+        "久米の説明を読んで疑問点と誤記を記録する。",
+        "自分の説明と操作マニュアルを実装に照らして修正する。",
+        "指摘・対応・未解決を記録して久米へ返す。"
+      ],
+      "dependencies": [
+        {
+          "id": "w08-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w08-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w08-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w10-kaneko",
+      "weekId": "w10",
+      "status": "未確認",
+      "steps": [
+        "操作マニュアルを他の人に読んでもらい、実機を操作してもらう。",
+        "政治用語、カード条件、効果の説明をPDFと照合する。",
+        "食い違いを修正して最終候補で再確認する。"
+      ],
+      "dependencies": [
+        {
+          "id": "w09-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w09-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w09-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    },
+    {
+      "id": "w11-kaneko",
+      "weekId": "w11",
+      "status": "未確認",
+      "steps": [
+        "指定の提出先から提出されたPDFを開く。",
+        "担当説明・文責・付録・図の可読性と最終候補との一致を確認する。",
+        "確認結果と版を記録し、間違いがあれば久米へ伝える。"
+      ],
+      "dependencies": [
+        {
+          "id": "w10-kume",
+          "kind": "integration"
+        },
+        {
+          "id": "w10-kaneko",
+          "kind": "integration"
+        },
+        {
+          "id": "w10-fujishiro",
+          "kind": "integration"
+        }
+      ],
+      "evidence": [],
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "blocker": "",
+      "nextAction": "",
+      "handoff": "",
+      "updatedAt": null
+    }
+  ]
+}

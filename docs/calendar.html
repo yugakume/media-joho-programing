@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>3人の週次カレンダー｜総理大臣を目指せ！</title>
+  <link rel="stylesheet" href="../planning/calendar.css">
+  <script src="../planning/generated/schedule.js" defer></script>
+  <script src="../planning/generated/kume.js" defer></script>
+  <script src="../planning/generated/kaneko.js" defer></script>
+  <script src="../planning/generated/fujishiro.js" defer></script>
+  <script src="../planning/calendar.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="eyebrow">総理大臣を目指せ！ / TEAM WORKSPACE</div>
+    <h1>今週、誰が何をする？</h1>
+    <p>担当項目を押すと、手順・完了条件・Claude / Codexへの依頼文が開きます。</p>
+    <div class="notice">レポート締切：2027年2月16日（火）23:59 JST。発表日は確認待ちです。進捗はこのcheckoutの記録を表示します。最新の共有記録はGitHubからpullしてください。</div>
+  </header>
+  <main class="workspace">
+    <section class="calendar" aria-labelledby="calendar-heading">
+      <div class="section-head"><h2 id="calendar-heading">週次カレンダー</h2><span id="progress" class="meta" aria-live="polite"></span></div>
+      <div class="member-head" aria-hidden="true"><span>久米 / 進行・結合</span><span>金子 / マス・カード</span><span>藤代 / 画面・操作</span></div>
+      <div id="weeks"></div>
+    </section>
+    <aside id="task-detail" aria-labelledby="task-heading">
+      <button id="return-to-calendar" type="button">選んだ項目に戻る</button>
+      <div class="detail-top"><span id="task-id" class="eyebrow"></span><span id="task-status" class="status"></span></div>
+      <h2 id="task-heading">担当項目を選んでください</h2>
+      <p id="task-owner" class="meta"></p>
+      <h3>今週のゴール</h3><p id="week-goal"></p>
+      <h3>具体的にすること</h3><ol id="task-steps"></ol>
+      <h3>渡す成果物</h3><p id="task-deliverable"></p>
+      <h3>完了の確認方法</h3><p id="task-acceptance"></p>
+      <h3>依存する作業</h3><div id="dependencies"></div>
+      <h3>担当範囲</h3><p id="boundary"></p><ul id="paths"></ul>
+      <h3>実績と引継ぎ</h3><div id="record"></div>
+      <div class="prompt-head"><h3>Claude / Codexに渡す</h3><button id="copy-prompt" type="button">依頼文をコピー</button></div>
+      <label for="task-prompt" class="meta">自分のAIに貼り付けて、このタスクを開始</label>
+      <textarea id="task-prompt" readonly spellcheck="false"></textarea>
+      <div id="copy-result" role="status" aria-live="polite"></div>
+      <p class="meta">状態は担当別JSONで更新し、PRで共有します。このページからGitHubを書き換えることはありません。</p>
+    </aside>
+  </main>
+  <footer>3人共通の入口：AGENTS.md / CLAUDE.md · 運用：docs/ai-workflow.md · 記録：planning/tasks/</footer>
+  <noscript>項目の詳細を開くにはJavaScriptを有効にしてください。計画はdocs/weekly-plan.mdでも読めます。</noscript>
+</body>
+</html>
