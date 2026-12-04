@@ -4,20 +4,22 @@
     {
       "id": "w01-kume",
       "weekId": "w01",
-      "status": "未確認",
+      "status": "作業中",
       "steps": [
         "tech-requirements.md第4章を開き、GameModelとGameListenerの引数・戻り値・通知順を3人で確認し、contracts.mdへ合意を残す。",
         "GameSettings、GameResult、GameEvent、TermResult、Politicianの最低限の項目をそろえ、共有型を先にPRにする。",
         "4人が順に3回ずつ動く確認用mainをtest/coreに用意し、12ターンと期末到達のログを残す。build.sh・jar.shを整える。"
       ],
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "Java 21で4人×3周、12ターン後の期末と追加操作拒否を確認。Issue #2。"
+      ],
       "reviewedBy": null,
       "reviewedAt": null,
       "blocker": "",
-      "nextAction": "",
-      "handoff": "",
-      "updatedAt": null
+      "nextAction": "金子と効果APIを確認してから提出用モデルを実装する。",
+      "handoff": "docs/contracts.mdに共有API案を記載。",
+      "updatedAt": "2026-12-04"
     },
     {
       "id": "w02-kume",

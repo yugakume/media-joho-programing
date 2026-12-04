@@ -3,20 +3,22 @@ window.TEAM_RECORDS["kume"] = [
   {
     "id": "w01-kume",
     "weekId": "w01",
-    "status": "未確認",
+    "status": "作業中",
     "steps": [
       "tech-requirements.md第4章を開き、GameModelとGameListenerの引数・戻り値・通知順を3人で確認し、contracts.mdへ合意を残す。",
       "GameSettings、GameResult、GameEvent、TermResult、Politicianの最低限の項目をそろえ、共有型を先にPRにする。",
       "4人が順に3回ずつ動く確認用mainをtest/coreに用意し、12ターンと期末到達のログを残す。build.sh・jar.shを整える。"
     ],
     "dependencies": [],
-    "evidence": [],
+    "evidence": [
+      "Java 21で4人×3周、12ターン後の期末と追加操作拒否を確認。Issue #2。"
+    ],
     "reviewedBy": null,
     "reviewedAt": null,
     "blocker": "",
-    "nextAction": "",
-    "handoff": "",
-    "updatedAt": null,
+    "nextAction": "金子と効果APIを確認してから提出用モデルを実装する。",
+    "handoff": "docs/contracts.mdに共有API案を記載。",
+    "updatedAt": "2026-12-04",
     "label": "進行API・1期の進行",
     "deliverable": "GameSettings・GameResultを含む共有型、GameModelとGameListenerの引数・戻り値・通知順を文書で確定。4人×3ターンの進行とbuild.sh・jar.shを用意。",
     "acceptance": "他の2人が共有型の使い方を説明でき、コンソールに12ターンと期末到達が表示される。",
@@ -57,7 +59,7 @@ window.TEAM_RECORDS["kume"] = [
     "deliverable": "Controllerから進行APIを呼び、GameListenerで状態・移動・期末を通知。",
     "acceptance": "GUIで4人の12ターンを回し、画面とModelの現在プレイヤー・数値が一致する。",
     "owner": "kume",
-    "prompt": "私は久米です。https://github.com/yugakume/media-joho-programing の w02-kume を進めてください。\nAGENTS.md（ClaudeはCLAUDE.mdも）、docs/ai-workflow.md、planning/team.json、docs/contracts.md、ゲーム・技術要件を読んでください。\n対象：planning/tasks/kume.json の w02-kume。週：2026-12-11〜2026-12-17（JST・仮日程）。\n担当：進行・共有API・結合。GameModel・手番・選挙・政権・役職決定・収支・乱数・抽選を担当。効果の子クラスと画面を勝手に変えない。\n今週の全体ゴール：GUIでサイコロ→移動→マス効果→次の人が4人で回り、1期が終了する。\n今回の成果物：Controllerから進行APIを呼び、GameListenerで状態・移動・期末を通知。\n具体的な手順：\n1. 前週の3人のPRと接続仕様を確認し、統合に必要な共有型をそろえる。\n2. ControllerからrollDiceとendTurnを呼び、移動・状態変更・期末の通知を発行する。\n3. GUIで4人×3ターンを操作し、画面とModelの位置・権力・資金・現在プレイヤーが一致することを確認する。\n完了条件：GUIで4人の12ターンを回し、画面とModelの現在プレイヤー・数値が一致する。\n依存：w01-kume（結合前に確認）, w01-kaneko（結合前に確認）, w01-fujishiro（結合前に確認）\nまず最新の既定ブランチ、手元の変更、既存実装、依存タスクの記録を確認し、作業ブランチを用意してください。\nブランチ名の目安：work/kume/w02。既存ブランチに途中の作業があれば保護して継続してください。\n担当領域：src/souri/model/ の進行・共有型（Square/Card/Background/Post/Suspicion/Trivia/Quiz以外）、build.sh、jar.sh、test/core/、docs/report/kume.md、planning/tasks/kume.json、planning/generated/kume.js\n共有APIや他担当領域の変更は、先に変更案と影響を記録して関係者の合意を得てください。\n実装に応じた確認を行い、実行コマンド・環境・結果・未確認点を証拠として記録してください。\n終わったら自分のタスクJSONのstatus・evidence・handoff・nextAction・updatedAtを更新し、python3 scripts/planning.py build --owner kume と python3 scripts/planning.py check を実行してください。\n自分のブランチをpushして最新の既定ブランチ向けにPRを作成し、金子さんの確認待ちにしてください。人の確認前に完了扱い・自動マージをしないでください。\n授業の作業終了時は、タスクが途中でも docs/class-report.md に従い、当日の本人の実績から練習問題1の下書きを出してください。練習問題2は空欄で渡し、任意で本人が書くよう促してください。\nこの授業ではゲームの開発を進める。政治制度の説明、まめちしき、カードやマスの細かいネタで判断に迷ったら、チームで一番詳しい久米に具体的な案と確認点を伝えて相談する。回答待ちの間も、仮データなどで独立して進められる実装・動作確認を続ける。その他、資料を読んでも解決しない不明点は作業を依頼した本人に相談する。\n着手前に不明点があれば既存資料から確認し、依存が未確定なら独立に進められる範囲を進めてください。"
+    "prompt": "私は久米です。https://github.com/yugakume/media-joho-programing の w02-kume を進めてください。\nAGENTS.md（ClaudeはCLAUDE.mdも）、docs/ai-workflow.md、planning/team.json、docs/contracts.md、ゲーム・技術要件を読んでください。\n対象：planning/tasks/kume.json の w02-kume。週：2026-12-11〜2026-12-17（JST・仮日程）。\n担当：進行・共有API・結合。GameModel・手番・選挙・政権・役職決定・収支・乱数・抽選を担当。効果の子クラスと画面を勝手に変えない。\n今週の全体ゴール：12月18日の授業に向け、GUIでサイコロ・移動・マス効果・手番交代が通り、4人で基本の1期を遊べる試遊版を用意する。\n今回の成果物：Controllerから進行APIを呼び、GameListenerで状態・移動・期末を通知。\n具体的な手順：\n1. 前週の3人のPRと接続仕様を確認し、統合に必要な共有型をそろえる。\n2. ControllerからrollDiceとendTurnを呼び、移動・状態変更・期末の通知を発行する。\n3. GUIで4人×3ターンを操作し、画面とModelの位置・権力・資金・現在プレイヤーが一致することを確認する。\n完了条件：GUIで4人の12ターンを回し、画面とModelの現在プレイヤー・数値が一致する。\n依存：w01-kume（結合前に確認）, w01-kaneko（結合前に確認）, w01-fujishiro（結合前に確認）\nまず最新の既定ブランチ、手元の変更、既存実装、依存タスクの記録を確認し、作業ブランチを用意してください。\nブランチ名の目安：work/kume/w02。既存ブランチに途中の作業があれば保護して継続してください。\n担当領域：src/souri/model/ の進行・共有型（Square/Card/Background/Post/Suspicion/Trivia/Quiz以外）、build.sh、jar.sh、test/core/、docs/report/kume.md、planning/tasks/kume.json、planning/generated/kume.js\n共有APIや他担当領域の変更は、先に変更案と影響を記録して関係者の合意を得てください。\n実装に応じた確認を行い、実行コマンド・環境・結果・未確認点を証拠として記録してください。\n終わったら自分のタスクJSONのstatus・evidence・handoff・nextAction・updatedAtを更新し、python3 scripts/planning.py build --owner kume と python3 scripts/planning.py check を実行してください。\n自分のブランチをpushして最新の既定ブランチ向けにPRを作成し、金子さんの確認待ちにしてください。人の確認前に完了扱い・自動マージをしないでください。\n授業の作業終了時は、タスクが途中でも docs/class-report.md に従い、当日の本人の実績から練習問題1の下書きを出してください。練習問題2は空欄で渡し、任意で本人が書くよう促してください。\nこの授業ではゲームの開発を進める。政治制度の説明、まめちしき、カードやマスの細かいネタで判断に迷ったら、チームで一番詳しい久米に具体的な案と確認点を伝えて相談する。回答待ちの間も、仮データなどで独立して進められる実装・動作確認を続ける。その他、資料を読んでも解決しない不明点は作業を依頼した本人に相談する。\n着手前に不明点があれば既存資料から確認し、依存が未確定なら独立に進められる範囲を進めてください。"
   },
   {
     "id": "w03-kume",
@@ -85,7 +87,7 @@ window.TEAM_RECORDS["kume"] = [
     "deliverable": "当落、政権判定、役職決定、期末加算。全員落選・同点時の扱いも仕様化。",
     "acceptance": "当選・落選・政権交代・同点の確認結果と、二重加算しない結果を記録する。",
     "owner": "kume",
-    "prompt": "私は久米です。https://github.com/yugakume/media-joho-programing の w03-kume を進めてください。\nAGENTS.md（ClaudeはCLAUDE.mdも）、docs/ai-workflow.md、planning/team.json、docs/contracts.md、ゲーム・技術要件を読んでください。\n対象：planning/tasks/kume.json の w03-kume。週：2026-12-18〜2026-12-24（JST・仮日程）。\n担当：進行・共有API・結合。GameModel・手番・選挙・政権・役職決定・収支・乱数・抽選を担当。効果の子クラスと画面を勝手に変えない。\n今週の全体ゴール：1期終了後に総選挙→政権→役職→収支を処理し、次の期をGUIで開始できる。\n今回の成果物：当落、政権判定、役職決定、期末加算。全員落選・同点時の扱いも仕様化。\n具体的な手順：\n1. 当落・政権・役職・収支の処理順を確認し、同点・全員落選のルールをcontracts.mdに合意として記録する。\n2. 期末処理から次の期へ進める。役職条件・出自補正は金子のデータを呼び、UIの計算をModelへ集める。\n3. 当選、落選、政権交代、同点の例を確認し、収支が二重加算されないログを残す。\n完了条件：当選・落選・政権交代・同点の確認結果と、二重加算しない結果を記録する。\n依存：w02-kume（結合前に確認）\nまず最新の既定ブランチ、手元の変更、既存実装、依存タスクの記録を確認し、作業ブランチを用意してください。\nブランチ名の目安：work/kume/w03。既存ブランチに途中の作業があれば保護して継続してください。\n担当領域：src/souri/model/ の進行・共有型（Square/Card/Background/Post/Suspicion/Trivia/Quiz以外）、build.sh、jar.sh、test/core/、docs/report/kume.md、planning/tasks/kume.json、planning/generated/kume.js\n共有APIや他担当領域の変更は、先に変更案と影響を記録して関係者の合意を得てください。\n実装に応じた確認を行い、実行コマンド・環境・結果・未確認点を証拠として記録してください。\n終わったら自分のタスクJSONのstatus・evidence・handoff・nextAction・updatedAtを更新し、python3 scripts/planning.py build --owner kume と python3 scripts/planning.py check を実行してください。\n自分のブランチをpushして最新の既定ブランチ向けにPRを作成し、金子さんの確認待ちにしてください。人の確認前に完了扱い・自動マージをしないでください。\n授業の作業終了時は、タスクが途中でも docs/class-report.md に従い、当日の本人の実績から練習問題1の下書きを出してください。練習問題2は空欄で渡し、任意で本人が書くよう促してください。\nこの授業ではゲームの開発を進める。政治制度の説明、まめちしき、カードやマスの細かいネタで判断に迷ったら、チームで一番詳しい久米に具体的な案と確認点を伝えて相談する。回答待ちの間も、仮データなどで独立して進められる実装・動作確認を続ける。その他、資料を読んでも解決しない不明点は作業を依頼した本人に相談する。\n着手前に不明点があれば既存資料から確認し、依存が未確定なら独立に進められる範囲を進めてください。"
+    "prompt": "私は久米です。https://github.com/yugakume/media-joho-programing の w03-kume を進めてください。\nAGENTS.md（ClaudeはCLAUDE.mdも）、docs/ai-workflow.md、planning/team.json、docs/contracts.md、ゲーム・技術要件を読んでください。\n対象：planning/tasks/kume.json の w03-kume。週：2026-12-18〜2026-12-24（JST・仮日程）。\n担当：進行・共有API・結合。GameModel・手番・選挙・政権・役職決定・収支・乱数・抽選を担当。効果の子クラスと画面を勝手に変えない。\n今週の全体ゴール：12月18日の授業で4人が基本の1期を試遊。以降は見つかったバグ修正と調整を優先し、未実装の必須機能も埋める。\n今回の成果物：当落、政権判定、役職決定、期末加算。全員落選・同点時の扱いも仕様化。\n具体的な手順：\n1. 当落・政権・役職・収支の処理順を確認し、同点・全員落選のルールをcontracts.mdに合意として記録する。\n2. 期末処理から次の期へ進める。役職条件・出自補正は金子のデータを呼び、UIの計算をModelへ集める。\n3. 当選、落選、政権交代、同点の例を確認し、収支が二重加算されないログを残す。\n完了条件：当選・落選・政権交代・同点の確認結果と、二重加算しない結果を記録する。\n依存：w02-kume（結合前に確認）\nまず最新の既定ブランチ、手元の変更、既存実装、依存タスクの記録を確認し、作業ブランチを用意してください。\nブランチ名の目安：work/kume/w03。既存ブランチに途中の作業があれば保護して継続してください。\n担当領域：src/souri/model/ の進行・共有型（Square/Card/Background/Post/Suspicion/Trivia/Quiz以外）、build.sh、jar.sh、test/core/、docs/report/kume.md、planning/tasks/kume.json、planning/generated/kume.js\n共有APIや他担当領域の変更は、先に変更案と影響を記録して関係者の合意を得てください。\n実装に応じた確認を行い、実行コマンド・環境・結果・未確認点を証拠として記録してください。\n終わったら自分のタスクJSONのstatus・evidence・handoff・nextAction・updatedAtを更新し、python3 scripts/planning.py build --owner kume と python3 scripts/planning.py check を実行してください。\n自分のブランチをpushして最新の既定ブランチ向けにPRを作成し、金子さんの確認待ちにしてください。人の確認前に完了扱い・自動マージをしないでください。\n授業の作業終了時は、タスクが途中でも docs/class-report.md に従い、当日の本人の実績から練習問題1の下書きを出してください。練習問題2は空欄で渡し、任意で本人が書くよう促してください。\nこの授業ではゲームの開発を進める。政治制度の説明、まめちしき、カードやマスの細かいネタで判断に迷ったら、チームで一番詳しい久米に具体的な案と確認点を伝えて相談する。回答待ちの間も、仮データなどで独立して進められる実装・動作確認を続ける。その他、資料を読んでも解決しない不明点は作業を依頼した本人に相談する。\n着手前に不明点があれば既存資料から確認し、依存が未確定なら独立に進められる範囲を進めてください。"
   },
   {
     "id": "w04-kume",

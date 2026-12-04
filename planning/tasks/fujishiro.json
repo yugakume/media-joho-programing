@@ -4,7 +4,7 @@
     {
       "id": "w01-fujishiro",
       "weekId": "w01",
-      "status": "未確認",
+      "status": "作業中",
       "steps": [
         "日本語を表示する小さなSwing画面を作り、IEDのjava -versionとjava -jarの結果を記録する。",
         "1280×720で盤面、4人の権力・資金、サイコロボタンを配置する。Model未接続なら仮データと明記する。",
@@ -16,13 +16,15 @@
           "kind": "integration"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        "久米が本日の画面作業を代行。Java 21のヘッドレス環境でJARのSwing描画・ボタン操作・日本語タイトルの字形を確認。Issue #3。"
+      ],
       "reviewedBy": null,
       "reviewedAt": null,
       "blocker": "",
-      "nextAction": "",
-      "handoff": "",
-      "updatedAt": null
+      "nextAction": "IEDでJava版と通常のウィンドウ起動を実機確認する。",
+      "handoff": "仮データの画面サンプルはprototypes/w01。モデル結合は未確認。",
+      "updatedAt": "2026-12-04"
     },
     {
       "id": "w02-fujishiro",

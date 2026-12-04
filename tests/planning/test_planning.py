@@ -72,7 +72,7 @@ class PlanningTest(unittest.TestCase):
             planning.load()
 
     def test_blocked_needs_reason_and_next_step(self):
-        self.edit('kume',lambda t:t.update(status='ブロック',blocker='IED未確認'))
+        self.edit('kume',lambda t:t.update(status='ブロック',blocker='IED未確認',nextAction=''))
         with self.assertRaisesRegex(ValueError,'理由と次の対応'):
             planning.load()
 
@@ -85,7 +85,7 @@ class PlanningTest(unittest.TestCase):
         self.command('check')
 
     def test_stale_generated_record_is_rejected(self):
-        self.edit('kume',lambda t:t.update(status='作業中'))
+        self.edit('kume',lambda t:t.update(handoff=t['handoff']+' 更新'))
         with self.assertRaisesRegex(ValueError,'最新では'):
             self.command('check')
 
