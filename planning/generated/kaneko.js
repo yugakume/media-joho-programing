@@ -37,7 +37,7 @@ window.TEAM_RECORDS["kaneko"] = [
   {
     "id": "w02-kaneko",
     "weekId": "w02",
-    "status": "未確認",
+    "status": "確認待ち",
     "steps": [
       "既存3カードの使用条件と効果を確認し、合計6種類以上へ増やす。",
       "役職の当選回数条件・権力・使用可能なカードをPost系のデータとして整理する。",
@@ -57,13 +57,19 @@ window.TEAM_RECORDS["kaneko"] = [
         "kind": "integration"
       }
     ],
-    "evidence": [],
+    "evidence": [
+      "仕様表：test/content/README.md（カード6種、役職Post系7種、w02追加の久米確認点2件）。",
+      "2026-12-11 Windows・Temurin 21.0.12、javac --release 8 -encoding UTF-8 で test/content を全件コンパイルし、java -cp \u003c出力先> content.ContentCheck resources/souri/data/trivia.txt を実行。コミット49e2ccf。",
+      "カード計6種（組織票・強行採決・週刊誌スクープ・応援演説・予算配分・裏金の誘惑）、役職7種（Post系）、疑惑マーク（SlushSuspicion）、まめちしき15件を確認。手札経由（playFromHand）で別党への応援演説、ヒラ議員や資金不足の予算配分が使用不可になり、手札枚数・資金・権力が変わらないことも含め全46件が通りOK。",
+      "未確認：IED・test/content/check.sh は未実行（同じjavac/javaコマンドを直接実行）。共有型（Politician・GameModel・GameEvent）とは未結合。",
+      "PR #8（下書き・確認待ち）：https://github.com/yugakume/media-joho-programing/pull/8 。PR先はwork/kaneko/w01（PR #7取り込み後に既定ブランチへ付け替え）。"
+    ],
     "reviewedBy": null,
     "reviewedAt": null,
-    "blocker": "",
-    "nextAction": "",
-    "handoff": "",
-    "updatedAt": null,
+    "blocker": "w01の共有型（Politician・GameModel・GameEvent）が未合意、かつ12/11は他メンバー不在のため、work/kaneko/w01から分岐した仮の型で確認している。src/souri/modelへの統合は久米の共有型PR・合意待ち。",
+    "nextAction": "久米にtest/content/README.mdの確認点（w01の7件＋w02の2件：応援演説の見返り資金・予算配分の数値、2人に効くEffect、幹事長の予算配分可否）を相談する。合意後にsrc/souri/model以下へ移し、藤代にレビューを依頼する。",
+    "handoff": "久米へ：Post7種（getRequiredWins, powerPerTerm, isMinisterOrAbove, isPrimeMinister）とSuspicion（SlushSuspicion）を追加。応援演説のように自分と相手の両方に効くEffect（powerDelta等＋targetPowerDelta等、addedSuspicion）の案をtest/content/Effect.javaに実装。藤代へ：カード6種の表示名・使用可否と、役職7種の表示名・特殊能力説明がそろった。PR #7取り込み後に本ブランチの成果も合わせて統合する。",
+    "updatedAt": "2026-12-11",
     "label": "カード6種・役職データ",
     "deliverable": "カードを計6種類以上に増やし、使用条件・対象・効果を確認。役職の条件と加点をデータ化。",
     "acceptance": "6種の成功例と使用不可例を記録し、使用不可なら手札・資金が変わらない。",
