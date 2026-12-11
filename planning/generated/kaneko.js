@@ -61,7 +61,8 @@ window.TEAM_RECORDS["kaneko"] = [
       "仕様表：test/content/README.md（カード6種、役職Post系7種、w02追加の久米確認点2件）。",
       "2026-12-11 Windows・Temurin 21.0.12、javac --release 8 -encoding UTF-8 で test/content を全件コンパイルし、java -cp \u003c出力先> content.ContentCheck resources/souri/data/trivia.txt を実行。コミット49e2ccf。",
       "カード計6種（組織票・強行採決・週刊誌スクープ・応援演説・予算配分・裏金の誘惑）、役職7種（Post系）、疑惑マーク（SlushSuspicion）、まめちしき15件を確認。手札経由（playFromHand）で別党への応援演説、ヒラ議員や資金不足の予算配分が使用不可になり、手札枚数・資金・権力が変わらないことも含め全46件が通りOK。",
-      "未確認：IED・test/content/check.sh は未実行（同じjavac/javaコマンドを直接実行）。共有型（Politician・GameModel・GameEvent）とは未結合。"
+      "未確認：IED・test/content/check.sh は未実行（同じjavac/javaコマンドを直接実行）。共有型（Politician・GameModel・GameEvent）とは未結合。",
+      "PR #8（下書き・確認待ち）：https://github.com/yugakume/media-joho-programing/pull/8 。PR先はwork/kaneko/w01（PR #7取り込み後に既定ブランチへ付け替え）。"
     ],
     "reviewedBy": null,
     "reviewedAt": null,
