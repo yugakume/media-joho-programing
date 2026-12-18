@@ -63,6 +63,8 @@ media-joho-programing/
 
 **最初に決めて、途中で変えるときは3人で合意する。** これが決まれば、3人が同時に作業を始められる。
 
+> 2026-12-18：下の表は当初の案。**実装済みの確定形は [contracts.md「12/18の共有API」](contracts.md)** を正とする（主な違い：`playCard(手札番号, 相手番号)`、`setElectionFund(playerIndex, amount)`、期末は `resolveTermEnd()`→`startNextTerm()`、`onDiceRolled(who, value)`、マスは `onLanded(PoliticianInfo, roll)` が `Effect` を返す、中身は `GameContent`／`PostCatalog` で差し込む）。
+
 ### 4.1 Model が外に見せる操作（`GameModel` の public メソッド）
 | メソッド（案） | 呼ぶ人 | 内容 |
 |---|---|---|

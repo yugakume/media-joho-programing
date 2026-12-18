@@ -23,12 +23,50 @@
 | 日付 | API・対象 | 決めた内容 | 久米 | 金子 | 藤代 | 対応するPR・コミット |
 |---|---|---|---|---|---|---|
 | — | 初回の接続仕様 | 未合意 | 未確認 | 未確認 | 未確認 | — |
+| 2026-12-18 | 金子の質問1〜9（下記「12/18の合意」） | 久米が推奨案で回答 | 合意 | 未確認 | — | work/kume/w03 |
+| 2026-12-18 | GameModel・共有型の実装（下記「12/18の共有API」） | src/souri/model に実装。test/core/CoreCheck で62件確認 | 実装 | 未確認 | 未確認 | work/kume/w03 |
+| 2026-12-18 | 金子 PR #9 の基底クラス変更を src に反映 | `Post.isEligible`・`isRonin`・`getDescription`、`Background` の初期補正・選挙補正・当選ボーナス・維持費、`Card.getDescription`・浪人は使用不可。GameModel から呼ぶ | 実装 | 未確認 | — | work/kume/w03 |
+| 2026-12-18 | 【仮】ルール（下記「仮で決めた動作」） | 実装済み。変える場合はこの表に1行追加 | 提案 | 未確認 | 未確認 | work/kume/w03 |
 
 ## 未決の動作
 
-- 同点、全員落選、総理の条件を満たす人がいない場合。
-- 期末処理中のカード使用、サイコロの二重押し、ターン終了の通知順。
 - ゲーム終了と再開始、表示モード、期数変更が有効になるタイミング。
+- 生まれガチャのレア度による重み（金子のデータ待ち。現状は均等）。
+- （同点・全員落選・総理不在・二重押し・通知順は「仮で決めた動作」で仮決定）
+
+## 12/18の合意（金子の質問への回答）
+
+| # | 質問 | 決定 |
+|---|---|---|
+| 1 | 効果の適用方法 | マス・カードは `Effect` を**返す**だけ。適用は `GameModel` が行う。`GameEvent` に `Effect` と `sourceId` を載せる |
+| 2 | マスの引数 | `Square.onLanded(PoliticianInfo p, int roll)`。マスはモデルを書き換えない |
+| 3 | 数値 | 仮の数値で進める。共通の数値は `souri.model.Balance` に集める（初期 権力10・資金20） |
+| 4 | 官僚「メディア半分」 | 倍率が1未満のときは**プラスの値にだけ**効く（マイナスは減らさない） |
+| 5 | 0未満 | 権力・資金は Model 内で0に止める（`Politician.addPower/addFunds`） |
+| 6 | 使えないカード | `canUse` が false なら何も変えず、`CARD_REJECTED` イベントで理由の文字列を通知。`play()` の例外は安全装置として残す |
+| 7 | まめちしき | おおむねOK。「本会議＝議員全員で構成され」、「総理の解散」は内閣の決定である旨に表現を弱める |
+| 8 | 応援演説・予算配分 | 応援演説 +5、予算配分 資金−10／権力+15 を仮採用。自分＋相手の `Effect` で表す |
+| 9 | 幹事長と予算配分 | 幹事長は `isMinisterOrAbove() == false`（予算配分は使えない）。金子の `SecretaryGeneralPost` を false に修正する |
+
+## 12/18の共有API（src/souri/model）
+
+- 読み取り専用 `PoliticianInfo`（View・マス・カードはこれだけを見る）。変更できるのは `Politician` のパッケージ内メソッドのみ。
+- 中身の差し込み口：`GameContent`（盤面・山札・出自候補・役職一覧）と `PostCatalog`。金子が実装し、`new GameModel(content, dice)` に渡す。
+- `Dice`：`new Dice(seed)` と固定出目 `Dice.fixed(…)`（デモ・確認用）。
+- 操作：`startGame(GameSettings)` → `drawBackground(i)`×4 → [`rollDice()` → `playCard(手札番号, 相手番号 or -1)` → `endTurn()`]×12 → `setElectionFund(i, 額)` → `resolveTermEnd()` → `startNextTerm()`。
+- フェーズ：`NOT_STARTED → GACHA → PLAYING → TERM_END → TERM_RESULT → (PLAYING | GAME_OVER)`。フェーズ外の操作は `IllegalStateException`（Controller はボタンを無効にして防ぐ）。
+- 通知 `GameListener`：`onDiceRolled` → `onMoved` → `onEvent` → `onStateChanged` の順。期末は `onTermEnded(TermResult)`、終了は `onGameOver(GameResult)`。
+
+## 仮で決めた動作【仮】
+
+- 党の割り振り：プレイヤー0・1が青空党（最初の与党）、2・3が若葉党。
+- 1ターン1回だけサイコロ。振る前の `endTurn` は不可。期末処理は1期に1回（2回目は例外＝二重加算なし）。
+- 期末の順番：①疑惑の判定（発覚→罰・没収・逮捕、マークを外す）②総選挙（2d6＋補正 ≧ 7。補正＝カード＋権力/20＋選挙資金/5＋浪人または現職+1）③政権（当選者の権力合計が多い党。**同点は現与党のまま**。交代したら新与党の当選者に+20）④役職 ⑤収入（権力＝役職の期ごと加算＋当選回数×2（当選者のみ）、資金＝5＋権力/10）。
+- 役職：各党の当選者を権力順（同点は番号順）に並べ、上から 総理→幹事長→大臣→委員長→ヒラ（野党は 党首→委員長→ヒラ）を試す。就けるかは金子の `Post.isEligible` が決める（総理・党首は党内1位のみ）。総理・幹事長・党首は1人まで。落選者は浪人。**党内1位が条件を満たさなければ総理・党首は空席**。**全員落選なら役職なし・与党はそのまま**。
+- 出自：開始時の権力・資金補正はガチャを引いた時に反映。選挙補正は `electionBonus(期番号)`、当選ボーナスと維持費は期末の収支に含める。
+- 浪人はカードを使えない（`isUsableWhenRonin()` が true のカードだけ使える）。
+- 手札の上限を超えたら一番古いカードを捨てる。山札が尽きたら捨て札を混ぜて戻す。
+- 最終順位：権力 → 資金 → プレイヤー番号の順。
 
 ゲーム仕様の新しい決定はrequirements.md、APIの確定内容はtech-requirements.mdへ反映し、この文書に合意の根拠を残す。
 

@@ -3,7 +3,7 @@ window.TEAM_RECORDS["kume"] = [
   {
     "id": "w01-kume",
     "weekId": "w01",
-    "status": "作業中",
+    "status": "確認待ち",
     "steps": [
       "tech-requirements.md第4章を開き、GameModelとGameListenerの引数・戻り値・通知順を3人で確認し、contracts.mdへ合意を残す。",
       "GameSettings、GameResult、GameEvent、TermResult、Politicianの最低限の項目をそろえ、共有型を先にPRにする。",
@@ -11,14 +11,17 @@ window.TEAM_RECORDS["kume"] = [
     ],
     "dependencies": [],
     "evidence": [
-      "Java 21で4人×3周、12ターン後の期末と追加操作拒否を確認。Issue #2。"
+      "Java 21で4人×3周、12ターン後の期末と追加操作拒否を確認。Issue #2。",
+      "2026-12-18：src/souri/model に共有型（PoliticianInfo・Politician・Party・Effect・GameSettings・GameEvent・TermResult・GameResult・GameListener・Phase・Dice・Balance）とGameModelを実装。",
+      "2026-12-18：sh scripts/check-core.sh で javac --release 8 とtest/core/CoreCheckを実行し OK（62件）。4人×3ターン→期末、サイコロ前の手番終了・二重サイコロ・期末中の操作の拒否、通知順を確認（Java 21.0.13）。",
+      "2026-12-18：contracts.md に金子の質問1〜9への回答・共有API・仮ルールを記録。"
     ],
     "reviewedBy": null,
     "reviewedAt": null,
     "blocker": "",
-    "nextAction": "金子と効果APIを確認してから提出用モデルを実装する。",
-    "handoff": "docs/contracts.mdに共有API案を記載。",
-    "updatedAt": "2026-12-04",
+    "nextAction": "金子・藤代が contracts.md の12/18の合意と共有APIを確認し、表の各自の欄を更新する。",
+    "handoff": "共有APIは docs/contracts.md「12/18の共有API」。確認は sh scripts/check-core.sh \u003c出力先>。jar.sh は藤代の souri.Main ができてから追加する。",
+    "updatedAt": "2026-12-18",
     "label": "進行API・1期の進行",
     "deliverable": "GameSettings・GameResultを含む共有型、GameModelとGameListenerの引数・戻り値・通知順を文書で確定。4人×3ターンの進行とbuild.sh・jar.shを用意。",
     "acceptance": "他の2人が共有型の使い方を説明でき、コンソールに12ターンと期末到達が表示される。",
@@ -28,7 +31,7 @@ window.TEAM_RECORDS["kume"] = [
   {
     "id": "w02-kume",
     "weekId": "w02",
-    "status": "未確認",
+    "status": "作業中",
     "steps": [
       "前週の3人のPRと接続仕様を確認し、統合に必要な共有型をそろえる。",
       "ControllerからrollDiceとendTurnを呼び、移動・状態変更・期末の通知を発行する。",
@@ -48,13 +51,15 @@ window.TEAM_RECORDS["kume"] = [
         "kind": "integration"
       }
     ],
-    "evidence": [],
+    "evidence": [
+      "2026-12-18：Model側の rollDice / endTurn と移動・状態変更・期末の通知を実装し、CoreCheckで通知順を確認。GUI結合は未実施。"
+    ],
     "reviewedBy": null,
     "reviewedAt": null,
     "blocker": "",
-    "nextAction": "",
-    "handoff": "",
-    "updatedAt": null,
+    "nextAction": "藤代の画面（souri.view）ができたら Controller から rollDice・endTurn を呼び、GUIで4人×3ターンを確認する。",
+    "handoff": "Controllerは GameModel の公開メソッドだけを呼ぶ。フェーズ外の操作は例外になるので、ボタンの有効・無効を getPhase()/hasRolled() で切り替える。",
+    "updatedAt": "2026-12-18",
     "label": "画面とModelの結合",
     "deliverable": "Controllerから進行APIを呼び、GameListenerで状態・移動・期末を通知。",
     "acceptance": "GUIで4人の12ターンを回し、画面とModelの現在プレイヤー・数値が一致する。",
@@ -64,7 +69,7 @@ window.TEAM_RECORDS["kume"] = [
   {
     "id": "w03-kume",
     "weekId": "w03",
-    "status": "未確認",
+    "status": "作業中",
     "steps": [
       "当落・政権・役職・収支の処理順を確認し、同点・全員落選のルールをcontracts.mdに合意として記録する。",
       "期末処理から次の期へ進める。役職条件・出自補正は金子のデータを呼び、UIの計算をModelへ集める。",
@@ -76,13 +81,17 @@ window.TEAM_RECORDS["kume"] = [
         "kind": "integration"
       }
     ],
-    "evidence": [],
+    "evidence": [
+      "2026-12-18：resolveTermEnd（疑惑→総選挙→政権→役職→収入）と startNextTerm を実装。CoreCheckで当選・逮捕による浪人・政権交代・同点維持・役職割当・二重処理の拒否・最終順位を確認。",
+      "2026-12-18：同点・全員落選・総理不在のルールを contracts.md「仮で決めた動作」に記録（3人の合意待ち）。",
+      "2026-12-18：金子 PR #9 の Post.isEligible・Background の補正・浪人のカード制限を src に反映し、CoreCheckで総理の空席・出自補正・浪人のカード拒否を確認。"
+    ],
     "reviewedBy": null,
     "reviewedAt": null,
     "blocker": "",
-    "nextAction": "",
-    "handoff": "",
-    "updatedAt": null,
+    "nextAction": "金子の GameContent / PostCatalog 実装で CoreCheck の仮データを置き換えて同じ確認を通す。",
+    "handoff": "仮ルールは【仮】として contracts.md に記載。変える場合は合意記録表に1行追加してから Balance / GameModel を直す。",
+    "updatedAt": "2026-12-18",
     "label": "選挙・政権・役職・収支",
     "deliverable": "当落、政権判定、役職決定、期末加算。全員落選・同点時の扱いも仕様化。",
     "acceptance": "当選・落選・政権交代・同点の確認結果と、二重加算しない結果を記録する。",
