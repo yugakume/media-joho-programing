@@ -10,6 +10,14 @@ public final class OrganizedVotesCard extends Card {
     }
 
     @Override
+    protected boolean isUsableWhenRonin() { return true; }
+
+    @Override
+    public String getDescription() {
+        return "次の総選挙の当選判定+" + ELECTION_BONUS;
+    }
+
+    @Override
     protected Effect effect(KariPlayer user, KariPlayer target) {
         return new Effect(getId(), user.getName() + "は団体の支援をとりつけた", false, 0, 0, ELECTION_BONUS);
     }

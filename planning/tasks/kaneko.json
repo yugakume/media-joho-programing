@@ -70,7 +70,7 @@
     {
       "id": "w03-kaneko",
       "weekId": "w03",
-      "status": "未確認",
+      "status": "確認待ち",
       "steps": [
         "出自の選挙補正と役職の当選回数条件を、久米の期末処理から呼べる形で接続する。",
         "浪人・与党・野党・役職別のカード使用条件を確認する。",
@@ -82,13 +82,19 @@
           "kind": "integration"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        "仕様表：test/content/README.md（出自全6種、追加3カード＝計9種、浪人制限、久米への確認点10〜11番を追加）。",
+        "2026-12-18 Windows・Temurin 21.0.12、javac --release 8 -encoding UTF-8 で test/content を全件コンパイルし、java -cp <出力先> content.ContentCheck resources/souri/data/trivia.txt を実行。コミットe501a9a。",
+        "出自全6種（選挙補正・初期補正・維持費含む）、役職7種のisEligible（当選回数・与野党・1位/2位・落選の境界値）、カード9種（解散・内閣不信任決議案・引き抜き追加）の浪人・役職・当選回数境界値、説明文と効果数値の照合、まめちしき22件の全75件が通りOK。",
+        "未確認：IED・test/content/check.sh は未実行。久米の期末処理とは未結合（仮の型での確認）。",
+        "PR #9（下書き・確認待ち）：https://github.com/yugakume/media-joho-programing/pull/9 。PR先はwork/kaneko/w02（PR #7・#8取り込み後に既定ブランチへ付け替え）。"
+      ],
       "reviewedBy": null,
       "reviewedAt": null,
-      "blocker": "",
-      "nextAction": "",
-      "handoff": "",
-      "updatedAt": null
+      "blocker": "w01・w02の共有型および期末処理が未結合のため、work/kaneko/w02から分岐した仮の型で境界値と照合を確認している。src/souri/modelへの統合・期末処理との接続は久米の実装合意待ち。",
+      "nextAction": "久米にtest/content/README.mdの確認点10〜11番（浪人中のカード使用制限、出自6種の仮数値、Background.electionBonus・Post.isEligibleの接続形式）を相談し、合意後にsrc/souri/modelへ移して結合する。藤代にPRのレビューを依頼する。",
+      "handoff": "久米へ：期末処理からBackground.electionBonus(electionNumber)、winPowerBonus()、termMaintenanceCost()と、Post.isEligible(wins, elected, ruling, topInParty)を呼べる形で用意した。藤代へ：カード9種・出自6種・役職7種すべてのgetDescription()とまめちしき22件がそろい、効果数値との照合も確認済み。",
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "w04-kaneko",

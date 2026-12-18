@@ -8,6 +8,11 @@ public final class ActivistBackground extends Background {
     }
 
     @Override
+    public String getDescription() {
+        return "演説マスの効果が2倍、支援者の集まりマスの効果が半分";
+    }
+
+    @Override
     protected double multiplierFor(String squareId) {
         if ("speech".equals(squareId)) {
             return 2.0;

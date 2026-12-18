@@ -6,4 +6,9 @@ public final class RankAndFilePost extends Post {
     public RankAndFilePost() {
         super("rank_and_file", "ヒラ議員", 0, 2);
     }
+
+    @Override
+    public boolean isEligible(int wins, boolean elected, boolean ruling, boolean topInParty) {
+        return elected;
+    }
 }

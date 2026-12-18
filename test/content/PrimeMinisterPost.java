@@ -8,6 +8,11 @@ public final class PrimeMinisterPost extends Post {
     }
 
     @Override
+    public boolean isEligible(int wins, boolean elected, boolean ruling, boolean topInParty) {
+        return elected && ruling && topInParty && wins >= getRequiredWins();
+    }
+
+    @Override
     public boolean isMinisterOrAbove() { return true; }
 
     @Override

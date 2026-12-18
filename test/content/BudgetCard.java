@@ -16,6 +16,11 @@ public final class BudgetCard extends Card {
     }
 
     @Override
+    public String getDescription() {
+        return "大臣以上：資金-" + COST_FUNDS + "で権力+" + POWER_GAIN;
+    }
+
+    @Override
     protected boolean canUseBy(KariPlayer user, KariPlayer target) {
         return user.getPost() != null
                 && user.getPost().isMinisterOrAbove()

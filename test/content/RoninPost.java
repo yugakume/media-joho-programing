@@ -8,6 +8,14 @@ public final class RoninPost extends Post {
     }
 
     @Override
+    public boolean isEligible(int wins, boolean elected, boolean ruling, boolean topInParty) {
+        return !elected;
+    }
+
+    @Override
+    public boolean isRonin() { return true; }
+
+    @Override
     public String getAbilityDescription() {
         return "「地元回り」で次の選挙が有利になる";
     }

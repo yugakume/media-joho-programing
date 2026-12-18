@@ -8,6 +8,11 @@ public final class BureaucratBackground extends Background {
     }
 
     @Override
+    public String getDescription() {
+        return "委員会マスの効果が2倍、メディアマスの効果が半分";
+    }
+
+    @Override
     protected double multiplierFor(String squareId) {
         if ("committee".equals(squareId)) {
             return 2.0;
