@@ -95,7 +95,8 @@ window.TEAM_RECORDS["kaneko"] = [
       "仕様表：test/content/README.md（出自全6種、追加3カード＝計9種、浪人制限、久米への確認点10〜11番を追加）。",
       "2026-12-18 Windows・Temurin 21.0.12、javac --release 8 -encoding UTF-8 で test/content を全件コンパイルし、java -cp \u003c出力先> content.ContentCheck resources/souri/data/trivia.txt を実行。コミットe501a9a。",
       "出自全6種（選挙補正・初期補正・維持費含む）、役職7種のisEligible（当選回数・与野党・1位/2位・落選の境界値）、カード9種（解散・内閣不信任決議案・引き抜き追加）の浪人・役職・当選回数境界値、説明文と効果数値の照合、まめちしき22件の全75件が通りOK。",
-      "未確認：IED・test/content/check.sh は未実行。久米の期末処理とは未結合（仮の型での確認）。"
+      "未確認：IED・test/content/check.sh は未実行。久米の期末処理とは未結合（仮の型での確認）。",
+      "PR #9（下書き・確認待ち）：https://github.com/yugakume/media-joho-programing/pull/9 。PR先はwork/kaneko/w02（PR #7・#8取り込み後に既定ブランチへ付け替え）。"
     ],
     "reviewedBy": null,
     "reviewedAt": null,
