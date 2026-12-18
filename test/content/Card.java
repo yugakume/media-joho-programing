@@ -19,11 +19,18 @@ public abstract class Card {
     public String getId() { return id; }
     /** 表示名（表示モード対応は後で getName(mode) に広げる）。 */
     public String getName() { return name; }
+    /** 画面や照合チェックに使うカードの説明文。 */
+    public abstract String getDescription();
     /** 相手を指定するカードなら true。 */
     public boolean needsTarget() { return needsTarget; }
+    /** 浪人中でも使えるカードなら true（標準は false：議員のみ【仮】）。 */
+    protected boolean isUsableWhenRonin() { return false; }
 
     /** 使えるかどうか。target は対象（不要なら null）。 */
     public final boolean canUse(KariPlayer user, KariPlayer target) {
+        if (user.isRonin() && !isUsableWhenRonin()) {
+            return false;
+        }
         if (needsTarget && (target == null || target == user)) {
             return false;
         }

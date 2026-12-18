@@ -8,6 +8,11 @@ public final class OppositionLeaderPost extends Post {
     }
 
     @Override
+    public boolean isEligible(int wins, boolean elected, boolean ruling, boolean topInParty) {
+        return elected && !ruling && topInParty && wins >= getRequiredWins();
+    }
+
+    @Override
     public String getAbilityDescription() {
         return "「内閣不信任決議案」の成功率が上がる";
     }

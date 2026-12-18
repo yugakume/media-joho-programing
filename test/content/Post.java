@@ -27,10 +27,26 @@ public abstract class Post {
     /** 1期あたりに加算される権力ポイント。 */
     public int powerPerTerm() { return powerPerTerm; }
 
+    /**
+     * 期末の役職決定で、この役職の条件を満たすか判定する（久米の期末処理から呼ぶ想定）。
+     * @param wins 当選回数
+     * @param elected 今回の総選挙に当選したか（false なら浪人）
+     * @param ruling 与党かどうか
+     * @param topInParty 所属党の中で権力1位かどうか
+     */
+    public abstract boolean isEligible(int wins, boolean elected, boolean ruling, boolean topInParty);
+
+    /** 浪人状態か（議員でないため一部カードが使えない判定に使う）。 */
+    public boolean isRonin() { return false; }
     /** 大臣以上の役職か（「予算配分」「天下りのあっせん」の使用条件に使う）。 */
     public boolean isMinisterOrAbove() { return false; }
     /** 総理大臣か（「解散」の使用条件に使う）。 */
     public boolean isPrimeMinister() { return false; }
     /** 特殊能力の説明文。 */
     public String getAbilityDescription() { return "なし"; }
+    /** 条件と権力を含む説明文（照合チェック用）。 */
+    public String getDescription() {
+        return String.format("%s：必要当選%d回、1期権力+%d（%s）",
+                name, requiredWins, powerPerTerm, getAbilityDescription());
+    }
 }

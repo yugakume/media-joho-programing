@@ -15,6 +15,14 @@ public final class SupportSpeechCard extends Card {
     }
 
     @Override
+    protected boolean isUsableWhenRonin() { return true; }
+
+    @Override
+    public String getDescription() {
+        return "同じ党の相手の選挙判定+" + TARGET_ELECTION_BONUS + "、自分の資金+" + REWARD_FUNDS;
+    }
+
+    @Override
     protected boolean canUseBy(KariPlayer user, KariPlayer target) {
         return user.isRuling() == target.isRuling();
     }

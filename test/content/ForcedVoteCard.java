@@ -12,6 +12,11 @@ public final class ForcedVoteCard extends Card {
     }
 
     @Override
+    public String getDescription() {
+        return "与党のみ：権力+" + POWER + "、次の選挙判定" + ELECTION_PENALTY;
+    }
+
+    @Override
     protected boolean canUseBy(KariPlayer user, KariPlayer target) {
         return user.isRuling();
     }

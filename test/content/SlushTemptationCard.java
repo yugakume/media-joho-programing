@@ -13,6 +13,14 @@ public final class SlushTemptationCard extends Card {
     }
 
     @Override
+    protected boolean isUsableWhenRonin() { return true; }
+
+    @Override
+    public String getDescription() {
+        return "資金+" + FUNDS_GAIN + "、裏金疑惑マークがつく";
+    }
+
+    @Override
     protected Effect effect(KariPlayer user, KariPlayer target) {
         return new Effect(getId(),
                 user.getName() + "が裏金の誘惑に負けた（裏金疑惑がついた）",

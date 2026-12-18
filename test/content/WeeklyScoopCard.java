@@ -11,6 +11,14 @@ public final class WeeklyScoopCard extends Card {
     }
 
     @Override
+    protected boolean isUsableWhenRonin() { return true; }
+
+    @Override
+    public String getDescription() {
+        return "相手の権力" + POWER + "（1位なら" + TOP_POWER + "）";
+    }
+
+    @Override
     protected Effect effect(KariPlayer user, KariPlayer target) {
         int delta = target.isTopPower() ? TOP_POWER : POWER;
         return new Effect(getId(), target.getName() + "の記事が週刊誌に載った", true, delta, 0, 0);

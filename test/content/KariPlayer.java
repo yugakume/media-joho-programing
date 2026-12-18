@@ -20,6 +20,7 @@ public final class KariPlayer {
     private final boolean ruling;
     private final Background background;
     private Post post = new RankAndFilePost();
+    private int wins;
     private int power = INITIAL_POWER;
     private int funds = INITIAL_FUNDS;
     private int electionBonus;
@@ -32,6 +33,10 @@ public final class KariPlayer {
         this.name = name;
         this.ruling = ruling;
         this.background = background;
+        if (background != null) {
+            this.power += background.initialPowerBonus();
+            this.funds += background.initialFundsDelta();
+        }
     }
 
     /** 自分側の効果を反映する（本番では GameModel が行う処理の代わり）。 */
@@ -73,6 +78,10 @@ public final class KariPlayer {
     public Background getBackground() { return background; }
     public Post getPost() { return post; }
     public void setPost(Post post) { this.post = post; }
+    /** 浪人状態かどうか。 */
+    public boolean isRonin() { return post != null && post.isRonin(); }
+    public int getWins() { return wins; }
+    public void setWins(int wins) { this.wins = wins; }
     public int getPower() { return power; }
     public void setFunds(int funds) { this.funds = funds; }
     public int getFunds() { return funds; }
