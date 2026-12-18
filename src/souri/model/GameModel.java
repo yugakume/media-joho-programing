@@ -112,6 +112,8 @@ public final class GameModel {
         }
         Background bg = candidates.get(dice.nextInt(candidates.size()));
         p.setBackground(bg);
+        p.addPower(bg.initialPowerBonus());
+        p.addFunds(bg.initialFundsDelta());
         fireEvent(new GameEvent(GameEvent.Kind.GACHA, p, null, bg.getId(),
                 p.getName() + "の出自は「" + bg.getName() + "」（" + bg.getCharacter() + "）", null));
         boolean allDrawn = true;
@@ -255,6 +257,7 @@ public final class GameModel {
             int i = p.getIndex();
             int fund = p.getElectionFund();
             int bonus = p.getElectionBonus()
+                    + p.getBackground().electionBonus(term)
                     + p.getPower() / Balance.POWER_PER_ELECTION_BONUS
                     + fund / Balance.FUNDS_PER_ELECTION_BONUS
                     + (p.isRonin() ? Balance.RONIN_BONUS : (p.getWins() > 0 ? Balance.INCUMBENT_BONUS : 0));
@@ -310,12 +313,14 @@ public final class GameModel {
             int i = p.getIndex();
             int powerGain = 0;
             if (elected[i]) {
-                powerGain = p.getPost().powerPerTerm() + p.getWins() * Balance.POWER_PER_WIN;
+                powerGain = p.getPost().powerPerTerm() + p.getWins() * Balance.POWER_PER_WIN
+                        + p.getBackground().winPowerBonus();
                 if (regimeChanged && p.getParty() == rulingParty) {
                     powerGain += Balance.REGIME_CHANGE_BONUS;
                 }
             }
-            int fundsGain = Balance.BASE_INCOME + p.getPower() / Balance.POWER_PER_INCOME;
+            int fundsGain = Balance.BASE_INCOME + p.getPower() / Balance.POWER_PER_INCOME
+                    - p.getBackground().termMaintenanceCost();
             p.addPower(powerGain);
             p.addFunds(fundsGain);
             entries.add(new TermResult.Entry(p, elected[i], rolls[i], bonuses[i], exposed.get(i),
@@ -462,8 +467,9 @@ public final class GameModel {
 
     /**
      * 役職を決める【仮のルール。docs/contracts.md に記録】。
-     * 与党：当選回数の条件を満たす人のうち権力が一番大きい人が総理。残りは幹事長（1人）→大臣→委員長→ヒラの順。
-     * 野党：条件を満たす人のうち権力が一番大きい人が党首。残りは委員長→ヒラ。落選した人は浪人。
+     * 各党の当選者を権力順（同点は番号順）に並べ、上から 総理→幹事長→大臣→委員長→ヒラ（野党は 党首→委員長→ヒラ）を試す。
+     * 就けるかどうかは Post.isEligible（金子の役職データ）が決める。総理・党首は党内1位のみ（条件を満たさなければ空席）。
+     * 総理・幹事長・党首は1人まで。落選した人は浪人。
      */
     private void assignPosts(boolean[] elected) {
         PostCatalog pc = content.postCatalog();
@@ -472,7 +478,10 @@ public final class GameModel {
         for (Politician p : players) {
             if (!elected[p.getIndex()]) {
                 p.setPost(pc.ronin());
-            } else if (p.isRuling()) {
+                continue;
+            }
+            p.setPost(pc.rankAndFile()); // 前の期の役職を外してから決め直す
+            if (p.isRuling()) {
                 ruling.add(p);
             } else {
                 opposition.add(p);
@@ -490,36 +499,45 @@ public final class GameModel {
         Collections.sort(ruling, byPower);
         Collections.sort(opposition, byPower);
 
-        boolean pmTaken = false;
-        boolean sgTaken = false;
-        for (Politician p : ruling) {
-            int w = p.getWins();
-            if (!pmTaken && w >= pc.primeMinister().getRequiredWins()) {
-                p.setPost(pc.primeMinister());
-                pmTaken = true;
-            } else if (!sgTaken && w >= pc.secretaryGeneral().getRequiredWins()) {
-                p.setPost(pc.secretaryGeneral());
-                sgTaken = true;
-            } else if (w >= pc.minister().getRequiredWins()) {
-                p.setPost(pc.minister());
-            } else if (w >= pc.committeeChair().getRequiredWins()) {
-                p.setPost(pc.committeeChair());
-            } else {
-                p.setPost(pc.rankAndFile());
+        // 役職の条件は Post.isEligible（金子）に任せる。1人しか就けない役職は権力順に先着。
+        for (int i = 0; i < ruling.size(); i++) {
+            Politician p = ruling.get(i);
+            p.setPost(firstEligible(p, true, i == 0, pc.primeMinister(), pc.secretaryGeneral(),
+                    pc.minister(), pc.committeeChair(), pc.rankAndFile()));
+        }
+        for (int i = 0; i < opposition.size(); i++) {
+            Politician p = opposition.get(i);
+            p.setPost(firstEligible(p, false, i == 0, pc.oppositionLeader(),
+                    pc.committeeChair(), pc.rankAndFile()));
+        }
+    }
+
+    /** 候補を上から順に試し、条件を満たし空いている最初の役職を返す（総理・幹事長・党首は1人まで）。 */
+    private Post firstEligible(Politician p, boolean ruling, boolean topInParty, Post... candidates) {
+        for (Post post : candidates) {
+            if (!post.isEligible(p.getWins(), true, ruling, topInParty)) {
+                continue;
+            }
+            if (isSingleSeat(post) && isTaken(post)) {
+                continue;
+            }
+            return post;
+        }
+        return content.postCatalog().rankAndFile();
+    }
+
+    private boolean isSingleSeat(Post post) {
+        PostCatalog pc = content.postCatalog();
+        return post == pc.primeMinister() || post == pc.secretaryGeneral() || post == pc.oppositionLeader();
+    }
+
+    private boolean isTaken(Post post) {
+        for (Politician q : players) {
+            if (q.getPost() == post) {
+                return true;
             }
         }
-        boolean leaderTaken = false;
-        for (Politician p : opposition) {
-            int w = p.getWins();
-            if (!leaderTaken && w >= pc.oppositionLeader().getRequiredWins()) {
-                p.setPost(pc.oppositionLeader());
-                leaderTaken = true;
-            } else if (w >= pc.committeeChair().getRequiredWins()) {
-                p.setPost(pc.committeeChair());
-            } else {
-                p.setPost(pc.rankAndFile());
-            }
-        }
+        return false;
     }
 
     private void updateTopPower() {

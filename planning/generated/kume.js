@@ -13,7 +13,7 @@ window.TEAM_RECORDS["kume"] = [
     "evidence": [
       "Java 21で4人×3周、12ターン後の期末と追加操作拒否を確認。Issue #2。",
       "2026-12-18：src/souri/model に共有型（PoliticianInfo・Politician・Party・Effect・GameSettings・GameEvent・TermResult・GameResult・GameListener・Phase・Dice・Balance）とGameModelを実装。",
-      "2026-12-18：sh scripts/check-core.sh で javac --release 8 とtest/core/CoreCheckを実行し OK（53件）。4人×3ターン→期末、サイコロ前の手番終了・二重サイコロ・期末中の操作の拒否、通知順を確認（Java 21.0.13）。",
+      "2026-12-18：sh scripts/check-core.sh で javac --release 8 とtest/core/CoreCheckを実行し OK（62件）。4人×3ターン→期末、サイコロ前の手番終了・二重サイコロ・期末中の操作の拒否、通知順を確認（Java 21.0.13）。",
       "2026-12-18：contracts.md に金子の質問1〜9への回答・共有API・仮ルールを記録。"
     ],
     "reviewedBy": null,
@@ -83,7 +83,8 @@ window.TEAM_RECORDS["kume"] = [
     ],
     "evidence": [
       "2026-12-18：resolveTermEnd（疑惑→総選挙→政権→役職→収入）と startNextTerm を実装。CoreCheckで当選・逮捕による浪人・政権交代・同点維持・役職割当・二重処理の拒否・最終順位を確認。",
-      "2026-12-18：同点・全員落選・総理不在のルールを contracts.md「仮で決めた動作」に記録（3人の合意待ち）。"
+      "2026-12-18：同点・全員落選・総理不在のルールを contracts.md「仮で決めた動作」に記録（3人の合意待ち）。",
+      "2026-12-18：金子 PR #9 の Post.isEligible・Background の補正・浪人のカード制限を src に反映し、CoreCheckで総理の空席・出自補正・浪人のカード拒否を確認。"
     ],
     "reviewedBy": null,
     "reviewedAt": null,

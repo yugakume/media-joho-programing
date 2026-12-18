@@ -43,6 +43,8 @@ public final class CoreCheck {
             checkSuspicionArrest();
             checkDissolution();
             checkGameOver();
+            checkBackgroundAndRonin();
+            checkVacantPrimeMinister();
         } catch (RuntimeException e) {
             e.printStackTrace();
             System.out.println("NG: " + e.getMessage());
@@ -214,6 +216,39 @@ public final class CoreCheck {
         log("ゲーム終了と順位");
     }
 
+    /** 出自の補正（開始時・期末の維持費）と、浪人はカードを使えないこと。 */
+    private static void checkBackgroundAndRonin() {
+        GameModel m = newGame(Dice.fixed(1), 3, 0, "bribe", BOSS);
+        PoliticianInfo me = m.getCurrentPlayer();
+        expect(me.getPower() == 15, "領袖は開始時の権力+5（" + me.getPower() + "）");
+        m.playCard(indexOf(me, "bribe"), -1); // 期末に逮捕されて浪人になる
+        playTerm(m);
+        TermResult r = m.resolveTermEnd();
+        PoliticianInfo other = m.getPlayers().get(1);
+        TermResult.Entry eo = r.getEntries().get(1);
+        int expectedFunds = 5 + (other.getPower() - eo.getPowerGain()) / 10 - 3;
+        expect(eo.getFundsGain() == expectedFunds, "期末の資金＝5＋権力/10−維持費3（" + eo.getFundsGain() + "）");
+        m.startNextTerm();
+        // 1期目の最初の手番は0番（逮捕された人）なので、2期目も0番から
+        expect(m.getCurrentPlayer().getIndex() == me.getIndex() && me.isRonin(), "浪人の手番");
+        int hand = me.getHand().size();
+        expect(!m.playCard(indexOf(me, "bribe"), -1), "浪人はカードを使えない");
+        expect(me.getHand().size() == hand, "使えなかったら手札は減らない");
+        log("出自の補正と浪人");
+    }
+
+    /** 与党の権力1位が当選回数の条件を満たさないと、総理は空席になる。 */
+    private static void checkVacantPrimeMinister() {
+        // 当選回数0から → 当選して1回。総理（6回）も幹事長（5回）も大臣（4回）も委員長（2回）も無理 → 全員ヒラ
+        GameModel m = newGame(Dice.fixed(6), 3, 0);
+        playTerm(m);
+        m.resolveTermEnd();
+        for (PoliticianInfo p : m.getPlayers()) {
+            expect(p.getPost().getName().equals("ヒラ議員"), p.getName() + "はヒラ（" + p.getPost().getName() + "）");
+        }
+        log("総理の空席");
+    }
+
     // ---------------- 確認用の仮の中身 ----------------
 
     private static GameModel newGame(Dice dice, int terms, int initialWins) {
@@ -222,7 +257,11 @@ public final class CoreCheck {
 
     /** 山札を cardId のカードだけで作る（混ぜても手札の中身が決まるように）。 */
     private static GameModel newGame(Dice dice, int terms, int initialWins, String cardId) {
-        GameModel m = new GameModel(new StubContent(cardId), dice);
+        return newGame(dice, terms, initialWins, cardId, PLAIN);
+    }
+
+    private static GameModel newGame(Dice dice, int terms, int initialWins, String cardId, Background bg) {
+        GameModel m = new GameModel(new StubContent(cardId, bg), dice);
         m.startGame(new GameSettings(Arrays.asList("あ", "い", "う", "え"), terms, initialWins));
         for (int i = 0; i < 4; i++) {
             m.drawBackground(i);
@@ -250,9 +289,11 @@ public final class CoreCheck {
     /** 盤面：0=スタート（何もなし）、1=演説（権力+3）、2〜5=何もなし。山札：各人に配る固定の手札。 */
     private static final class StubContent implements GameContent {
         private final String cardId;
+        private final Background background;
 
-        StubContent(String cardId) {
+        StubContent(String cardId, Background background) {
             this.cardId = cardId;
+            this.background = background;
         }
 
         @Override
@@ -292,7 +333,7 @@ public final class CoreCheck {
         @Override
         public List<Background> backgroundCandidates() {
             List<Background> list = new ArrayList<Background>();
-            list.add(new Background("plain", "ふつう", "名無し 太郎") { });
+            list.add(background);
             return list;
         }
 
@@ -314,6 +355,8 @@ public final class CoreCheck {
     private static Card slash() {
         return new Card("slash", "大打撃", true) {
             @Override
+            public String getDescription() { return "確認用"; }
+            @Override
             protected Effect effect(PoliticianInfo u, PoliticianInfo t) {
                 return new Effect(getId(), t.getName() + "に大打撃", true, -50, 0, 0);
             }
@@ -322,6 +365,8 @@ public final class CoreCheck {
 
     private static Card boost() {
         return new Card("boost", "大躍進", false) {
+            @Override
+            public String getDescription() { return "確認用"; }
             @Override
             protected Effect effect(PoliticianInfo u, PoliticianInfo t) {
                 return Effect.self(getId(), u.getName() + "が大躍進", 40, 0);
@@ -332,6 +377,8 @@ public final class CoreCheck {
     private static Card bribe() {
         return new Card("bribe", "賄賂の誘惑", false) {
             @Override
+            public String getDescription() { return "確認用"; }
+            @Override
             protected Effect effect(PoliticianInfo u, PoliticianInfo t) {
                 return new Effect(getId(), "賄賂を受け取った", false, 10, 15, 0, 0, 0, 0, ARREST);
             }
@@ -340,6 +387,8 @@ public final class CoreCheck {
 
     private static Card dissolve() {
         return new Card("dissolve", "解散", false) {
+            @Override
+            public String getDescription() { return "確認用"; }
             @Override
             protected Effect effect(PoliticianInfo u, PoliticianInfo t) {
                 return Effect.dissolve(getId(), "解散");
@@ -356,20 +405,44 @@ public final class CoreCheck {
         @Override public boolean causesImmediateRonin() { return true; }
     };
 
-    private static Post post(final String name, int wins, int power, final boolean minister) {
+    /** 補正なしの出自。 */
+    private static final Background PLAIN = new Background("plain", "ふつう", "名無し 太郎") {
+        @Override public String getDescription() { return "補正なし"; }
+    };
+
+    /** 派閥領袖ふう：開始時の権力+5、期末の維持費3。 */
+    private static final Background BOSS = new Background("boss", "領袖", "名無し 次郎") {
+        @Override public String getDescription() { return "確認用"; }
+        @Override public int initialPowerBonus() { return 5; }
+        @Override public int termMaintenanceCost() { return 3; }
+    };
+
+    /**
+     * 確認用の役職。条件は金子の isEligible と同じ形にする。
+     * ruling：null＝与野党どちらでも、top：党内1位が必要か。
+     */
+    private static Post post(final String name, int wins, int power, final boolean minister,
+            final Boolean ruling, final boolean top) {
         return new Post(name, name, wins, power) {
             @Override public boolean isMinisterOrAbove() { return minister; }
+            @Override public boolean isEligible(int w, boolean elected, boolean isRuling, boolean topInParty) {
+                return elected && (ruling == null || ruling == isRuling) && (!top || topInParty)
+                        && w >= getRequiredWins();
+            }
         };
     }
 
     private static final PostCatalog CATALOG = new PostCatalog() {
-        private final Post pm = post("総理大臣", 6, 30, true);
-        private final Post sg = post("幹事長", 5, 15, false);
-        private final Post mi = post("大臣", 4, 12, true);
-        private final Post ol = post("野党党首", 4, 15, false);
-        private final Post cc = post("委員長", 2, 6, false);
-        private final Post rf = post("ヒラ議員", 0, 2, false);
-        private final Post rn = post("浪人", 0, 0, false);
+        private final Post pm = post("総理大臣", 6, 30, true, Boolean.TRUE, true);
+        private final Post sg = post("幹事長", 5, 15, false, Boolean.TRUE, false);
+        private final Post mi = post("大臣", 4, 12, true, Boolean.TRUE, false);
+        private final Post ol = post("野党党首", 4, 15, false, Boolean.FALSE, true);
+        private final Post cc = post("委員長", 2, 6, false, null, false);
+        private final Post rf = post("ヒラ議員", 0, 2, false, null, false);
+        private final Post rn = new Post("浪人", "浪人", 0, 0) {
+            @Override public boolean isRonin() { return true; }
+            @Override public boolean isEligible(int w, boolean elected, boolean r, boolean t) { return !elected; }
+        };
         @Override public Post primeMinister() { return pm; }
         @Override public Post secretaryGeneral() { return sg; }
         @Override public Post minister() { return mi; }
